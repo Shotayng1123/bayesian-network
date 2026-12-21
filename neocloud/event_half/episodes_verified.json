@@ -1,0 +1,664 @@
+[
+  {
+    "company": "Enron",
+    "part": "A",
+    "filing_date": "2001-12-02",
+    "weekday": "Sunday",
+    "amount_usd_bn": 31.2,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": true,
+    "sector_boom": "Merchant energy and trading (late 1990s-2001)",
+    "sources": [
+      "https://www.pbs.org/newshour/economy/business-july-dec01-enron_12-03",
+      "https://www.ogj.com/home/article/17220994/company-news-enrons-fall-sends-tremors-through-energy-industry",
+      "https://corpwatch.org/article/enron-pulling-plug-global-power-broker",
+      "https://www.nysb.uscourts.gov/node/1491",
+      "https://mondovisione.com/news/nyse-suspends-trading-in-enron-corp-and-related-securities-and-moves-to-remove-f-2011124"
+    ],
+    "notes": "Filed Sunday; first trading day after is Monday 3 Dec 2001. Sources disagree on size: $31.2bn debt (PBS, CorpWatch), $30.1bn liabilities (PBS), $31.1bn liabilities excluding off-balance-sheet deals (Oil & Gas Journal); assets about $49.8-50bn. All figures exclude off-balance-sheet debt. Petition itself not read. r2/r5 caveat: owned pipelines, power plants and a broadband network, but much of the business was trading, so the collapse was partly a counterparty run. NYSE-listed until suspension on 15 Jan 2002. Accounting fraud revealed Oct-Nov 2001."
+  },
+  {
+    "company": "Global Crossing",
+    "part": "A",
+    "filing_date": "2002-01-28",
+    "weekday": "Monday",
+    "amount_usd_bn": 12.4,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": true,
+    "sector_boom": "Long-haul and undersea fibre networks (1997-2001)",
+    "sources": [
+      "https://benzinga.com/z/19369738",
+      "https://money.cnn.com/2002/01/28/companies/globalcrossing/",
+      "https://www.lopucki.law.ufl.edu/Professional_Fees/Fee%20applications%20and%20orders/Global%20Crossing/Ernst%20Young/New%20York%20Southern%20Live%20System%20-%20Docket%20Report.txt",
+      "https://mondovisione.com/news/nyse-suspends-trading-in-global-crossing-ltd-moves-to-remove-from-the-list-2011124",
+      "https://www.internetnews.com/it-management/sec-opens-global-crossing-probe"
+    ],
+    "notes": "Sources disagree on size: $12.4bn debt and $22.4bn assets (Benzinga, Information Age) versus $14.6bn liabilities and $25.5bn assets (CNN/Reuters, seen in search summary only; the CNN page returned an error when fetched). Both are above $10bn. Bermuda company, NYSE-listed (GX); NYSE suspended trading the same day. fraud_flag is true for accounting allegations, not a fraud conviction: a former finance VP alleged capacity-swap revenue inflation and the SEC opened a probe in February 2002, just after the filing. The protocol table did not flag this."
+  },
+  {
+    "company": "NTL Incorporated",
+    "part": "A",
+    "filing_date": "2002-05-08",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 10.6,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": false,
+    "sector_boom": "Cable and fibre build-out (UK and Ireland operations, US holding company), 1998-2001",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0000906347/000095017202000938/s368980.txt",
+      "https://www.sec.gov/Archives/edgar/data/0000906347/000095012303003641/y84940e10vk.htm",
+      "https://www.sec.gov/Archives/edgar/data/906347/000095017202000938/0000950172-02-000938.txt"
+    ],
+    "notes": "Protocol gave only 'May 2002'; the date is 8 May 2002. $10.6bn is the debt the prearranged plan converted to equity (company 8-K). Total liabilities at filing not verified (Wikipedia says debts of about $18bn, not checked against a filing). Operating subsidiaries were not in the filing. r4: US-incorporated SEC registrant; at filing its shares were quoted on the OTC Bulletin Board (NTLD) and Nasdaq Europe, so it traded in the US but was no longer exchange-listed; the date of the earlier NYSE delisting was not verified. Prearranged filing, announced in advance."
+  },
+  {
+    "company": "Adelphia Communications",
+    "part": "A",
+    "filing_date": "2002-06-25",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 18.6,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": true,
+    "sector_boom": "Cable systems (acquisition and upgrade boom, 1998-2001)",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/796486/000103221002001040/0001032210-02-001040.txt",
+      "https://www.sec.gov/litigation/litreleases/2002/lr17627.htm",
+      "https://www.cfo.com/news/adelphia-claims-top-3-trillion/679265/",
+      "https://www.sec.gov/news/press/2002-110.htm",
+      "https://www.cbsnews.com/news/another-corporate-belly-flop/"
+    ],
+    "notes": "Date from the company's 8-K and SEC litigation release (25 June 2002, filed Tuesday night). Wikipedia gives 26 June; the SEC documents are preferred. $18.6bn debt and $24.4bn assets come from trade-press reports of the filing (CFO.com), not from the petition, which was not read. Nasdaq delisted the stock on 3 June 2002; it traded over the counter at filing. Fraud: $2.3bn of off-balance-sheet debt disclosed 27 March 2002; SEC charged the company and the Rigas family in July 2002. OVERLAP: WorldCom filed 26 calendar days later, inside 21 trading days, so the protocol's overlap rule merges the two."
+  },
+  {
+    "company": "WorldCom",
+    "part": "A",
+    "filing_date": "2002-07-21",
+    "weekday": "Sunday",
+    "amount_usd_bn": 41.0,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": true,
+    "sector_boom": "Telecom and fibre (1996-2001)",
+    "sources": [
+      "https://money.cnn.com/2002/07/19/news/worldcom_bankruptcy/",
+      "https://www.dawn.com/news/49114",
+      "https://www.lightreading.com/business-management/worldcom-files-for-bankruptcy",
+      "https://www.computerworld.com/article/1574847/nasdaq-delists-worldcom.html",
+      "https://www.pbs.org/newshour/economy/business-july-dec02-worldcom_07-2"
+    ],
+    "notes": "Filed Sunday evening; first trading day after is Monday 22 July 2002. $41bn is debt ($24bn of it bonds) with $107bn assets as of 31 March 2002. Light Reading and the Lawrence Journal-World report 'more than $65bn in liabilities'; that broader figure was not reconciled. The CNN page returned an error when fetched; figures are from search summaries of it and from Dawn/PBS. Nasdaq-listed (WCOM), delisted 30 July 2002. Fraud: $3.8bn of misbooked expenses disclosed 25 June 2002. OVERLAP with Adelphia (see that entry)."
+  },
+  {
+    "company": "NRG Energy",
+    "part": "A",
+    "filing_date": "2003-05-14",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 11.6,
+    "amount_kind": "liabilities",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": false,
+    "sector_boom": "Merchant power generation (1998-2002)",
+    "sources": [
+      "https://investors.nrg.com/node/10256",
+      "https://www.sec.gov/Archives/edgar/data/0001013871/000095013404003612/c83399e10vk.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001013871/000095013403008318/c77254e8vk.htm",
+      "https://www.govinfo.gov/link/fr/68/47374"
+    ],
+    "notes": "Protocol gave only 'May 2003'; the date is 14 May 2003 (company 10-K and press release; a GE press release says 15 May). $11.6bn is consolidated liabilities at 31 Dec 2002 including non-filing entities (assets $10.9bn), from the company press release. The plan eliminated about $5.2bn of corporate bank and bond debt plus $1.3bn of other claims, so on corporate-level debt alone it is below $10bn. r4 caveat: NRG had no listed shares at filing; Xcel Energy (NYSE: XEL) had bought back the public minority in 2002 and owned 100%. NRG was an SEC registrant with rated public senior notes, which is the basis for 'meets'; if the rule is read as needing listed equity, it fails. No fraud found in the sources consulted."
+  },
+  {
+    "company": "Mirant",
+    "part": "A",
+    "filing_date": "2003-07-14",
+    "weekday": "Monday",
+    "amount_usd_bn": 11.4,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": true,
+    "sector_boom": "Merchant power generation and energy trading (1998-2002)",
+    "sources": [
+      "https://www.naturalgasintel.com/mirant-takes-plunge-into-bankruptcy/",
+      "https://www.power-eng.com/2003/07/15/mirant-succumbs-to-bankruptcy/",
+      "https://www.txnb.uscourts.gov/sites/txnb/files/opinions/2003-46590-Mirant_Corporation_12_9_2005.pdf",
+      "https://www.sec.gov/Archives/edgar/data/0001010775/000104746904012436/a2132966z10-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001010775/000095014403005775/g82217e10vk.txt"
+    ],
+    "notes": "Protocol gave only 'July 2003'; first petitions 14 July 2003, more on 15 July. Listed $20.57bn assets and $11.4bn consolidated debt (AP, NGI). A later NGI article says about $8.6bn of debt at the start of the case; not reconciled. NYSE-listed (MIR); NYSE suspended trading 15 July 2003. fraud_flag is true for accounting misstatement, not a fraud charge: errors disclosed August 2002, SEC informal inquiry, 2000-2001 statements restated in the 10-K filed spring 2003. The protocol table did not flag this."
+  },
+  {
+    "company": "Calpine",
+    "part": "A",
+    "filing_date": "2005-12-20",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 22.5,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": false,
+    "sector_boom": "Merchant gas-fired power generation (1999-2002)",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0000916457/000091645705000107/i22305.txt",
+      "https://www.nbcnews.com/id/wbna10557167",
+      "https://www.deseret.com/2005/12/22/19928995/calpine-s-fall-began-during-brightest-time",
+      "https://www.sec.gov/files/rules/delist/2006/1-12079_031406.pdf"
+    ],
+    "notes": "Protocol gave only 'December 2005'; the date is 20 December 2005 (company 8-K). Petition listed about $26.6bn assets and $22.5bn debts; Fox News reported $17bn of debt. r2 caveat: the build-out boom ended in 2002, more than three years before the filing; marked 'meets' because the debt was the boom-era debt. NYSE suspended the stock (CPN) on 6 Dec 2005 for low price, so it traded over the counter at filing. No fraud found in the sources consulted."
+  },
+  {
+    "company": "SunEdison",
+    "part": "A",
+    "filing_date": "2016-04-21",
+    "weekday": "Thursday",
+    "amount_usd_bn": 16.1,
+    "amount_kind": "liabilities",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": false,
+    "sector_boom": "Solar and wind project development / yieldco boom (2013-2015)",
+    "sources": [
+      "https://fortune.com/2016/04/21/sunedison-files-bankruptcy-protection/",
+      "https://www.bloomberg.com/news/articles/2016-04-21/sunedison-files-for-bankruptcy-after-acquisition-binge-inabynk3",
+      "https://ir.theice.com/press/news-details/2016/NYSE-to-Suspend-Trading-Immediately-in-SunEdison-Inc-SUNE-and-Commence-Delisting-Proceedings/default.aspx",
+      "https://fortune.com/2016/03/29/sunedison-sec-investigation/",
+      "https://utilitydive.com/news/sunedison-files-for-chapter-11-bankruptcy/417874"
+    ],
+    "notes": "Petition listed $20.7bn assets and $16.1bn liabilities as of 30 Sept 2015 (Reuters via Fortune); Bloomberg calls the $16.1bn 'debt'. TerraForm Power and TerraForm Global were not in the filing. NYSE-listed (SUNE), suspended the same day. fraud_flag false, with a caveat: SEC and DOJ were investigating its liquidity disclosures and the audit committee reported weak cash-forecasting controls, but found no substantial evidence of fraud or wilful misconduct (8-K of 14 April 2016)."
+  },
+  {
+    "company": "Chesapeake Energy",
+    "part": "A",
+    "filing_date": "2020-06-28",
+    "weekday": "Sunday",
+    "amount_usd_bn": 11.8,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "US shale drilling (boom 2008-2014; filing came in the 2020 pandemic oil-price collapse)",
+    "sources": [
+      "https://www.eenews.net/articles/google-of-oil-and-gas-files-for-bankruptcy/",
+      "https://fortune.com/2020/06/29/chesapeake-energy-bankruptcy/",
+      "https://law360.com/articles/1287455",
+      "https://ir.theice.com/press/news-details/2020/NYSE-to-Suspend-Trading-Immediately-in-Chesapeake-Energy-Corporation-CHK-and-Commence-Delisting-Proceedings/default.aspx"
+    ],
+    "notes": "Filed Sunday; first trading day after is Monday 29 June 2020. Court filings: $16.2bn assets and $11.8bn debts (E&E News); Law360 'nearly $12bn in total debt'; petition range $10-50bn; funded debt was about $9bn and the plan eliminated about $7bn. r2 unclear: debt-funded and capital-intensive, but wells and acreage are not infrastructure in the network or power-plant sense, the shale boom ended about six years earlier, and the trigger was the pandemic price collapse. NYSE-listed (CHK). No fraud found."
+  },
+  {
+    "company": "WeWork",
+    "part": "A",
+    "filing_date": "2023-11-06",
+    "weekday": "Monday",
+    "amount_usd_bn": 18.66,
+    "amount_kind": "liabilities",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "Shared offices (boom 2017-2019; over by 2023)",
+    "sources": [
+      "https://www.costar.com/article/2075463430/wework-company-credited-with-popularizing-coworking-space-files-for-bankruptcy",
+      "https://www.npr.org/2023/11/06/1209917988/wework-bankruptcy",
+      "https://www.orrick.com/en/Insights/2023/11/WeWork-Bankruptcy-The-Basics",
+      "https://www.bloomberg.com/news/articles/2023-11-07/wework-goes-bankrupt-capping-co-working-company-s-downfall",
+      "https://www.businesswire.com/news/home/20231107512611/en"
+    ],
+    "notes": "Petition listed $18.66bn debts/liabilities and $15.06bn assets as of 30 June 2023 (CoStar; Bloomberg rounds to $19bn). Funded debt was only about $4.2bn (Orrick); most of the liabilities were lease obligations. r2 fails: it leased rather than built its sites, was funded mainly by equity (SoftBank) and leases rather than debt, and the co-working boom had ended four years earlier. r3 is met only on total liabilities. NYSE-listed (WE). No fraud found."
+  },
+  {
+    "company": "Sunnova Energy International",
+    "part": "B",
+    "filing_date": "2025-06-08",
+    "weekday": "Sunday",
+    "amount_usd_bn": 10.67,
+    "amount_kind": "liabilities",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": true,
+    "fraud_flag": false,
+    "sector_boom": "US residential solar and storage (boom 2020-2022, bust 2023-2025)",
+    "sources": [
+      "https://www.bloomberg.com/news/articles/2025-06-09/sunnova-files-for-bankruptcy-amid-rooftop-solar-struggles",
+      "https://www.law360.com/bankruptcy-authority/articles/2350836",
+      "https://www.sec.gov/Archives/edgar/data/1772695/000177269525000020/nova-20241231.htm",
+      "https://pv-magazine-usa.com/2025/06/10/sunnova-files-for-bankruptcy"
+    ],
+    "notes": "Filed Sunday 8 June 2025 in the Southern District of Texas (one source says 9 June; a subsidiary filed 1 June); first trading day after is Monday 9 June 2025. Size is marginal and sources differ: total liabilities $10.67bn at 31 Dec 2024 (10-K) and petition range $10-50bn, but Law360 reports $8.9bn of debt and pv magazine $8.5bn. It meets rule 3 on total liabilities only. r2 caveat: rooftop solar systems financed by securitisations, tax equity and corporate debt, not central infrastructure. NYSE-listed (NOVA). Not on the protocol list. No fraud found."
+  },
+  {
+    "company": "Brightspeed (Connect Holding II LLC)",
+    "part": "B",
+    "filing_date": "2026-12-15",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 12.0,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "meets",
+      "r3": "meets",
+      "r4": "unclear",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "US fibre broadband build-out (2021-2025)",
+    "sources": [
+      "https://lightreading.com/broadband/brightspeed-files-chapter-11-with-2-5b-lifeline",
+      "https://news.bgov.com/bankruptcy-law/brightspeed-files-for-chapter-11-bankruptcy-in-texas-1",
+      "https://ionanalytics.com/insights/debtwire/brightspeed-enters-bankruptcy-with-rsa-usd-2-5bn-dip-financing-and-anticipated-prepetition-lender-credit-bid-case-profile/",
+      "https://bondoro.com/brightspeed-filing-alert/"
+    ],
+    "notes": "Filed Tuesday 15 December 2026, Southern District of Texas, case 26-90841, about $12bn funded debt (petition range $10-50bn). r4 unclear: privately owned by Apollo affiliates, no listed shares; it has secured notes and term loans but US trading of them was not verified. TOO RECENT: only four trading days have passed by 21 Dec 2026, so the protocol's 21-day window cannot be measured yet. Optimum filed the next day, so the overlap rule would merge the two. Found by search and confirmed on several outlets; court docket not read."
+  },
+  {
+    "company": "Optimum Communications (formerly Altice USA)",
+    "part": "B",
+    "filing_date": "2026-12-16",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 25.3,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "US cable broadband; debt mostly from 2015-2016 leveraged acquisitions rather than a build-out boom",
+    "sources": [
+      "https://finviz.com/news/434503/optimum-reaches-historic-agreement-to-reduce-debt-by-179-billion-materially-strengthening-operational-and-financial-flexibility-and-positioning-the-company-for-long-term-growth",
+      "https://stockanalysis.com/news/optimum-files-chapter-11-cuts-debt/",
+      "https://finance.yahoo.com/media-advertising/articles/giant-cable-tv-internet-provider-220958475.html",
+      "https://www.sec.gov/Archives/edgar/data/0001702780/000121390026130300/ea031577601ex99-1.htm",
+      "https://lightreading.com/finance/optimum-files-chapter-11-with-plan-to-slash-debt-by-18b"
+    ],
+    "notes": "Prepackaged Chapter 11, Southern District of Texas. Petition date 16 December 2026 (Wednesday) per StockAnalysis and TheStreet citing court records; the company press release went out at 00:13 on 17 Dec and several outlets date the story 17 Dec (Thursday), so the news reached the market after the close on the 16th. Case number reported as 26-90925 by one source and 26-90927 by another; not verified. Total funded debt about $25.3bn, of which over $21.9bn at CSC Holdings. NYSE-listed (OPTU). r2 unclear: capital-intensive and debt-laden, but the debt came mainly from leveraged buyouts of Cablevision and Suddenlink, not a boom-time build. TOO RECENT for the 21-day window (three trading days by 21 Dec 2026)."
+  },
+  {
+    "company": "DISH DBS Corporation and DISH Wireless (EchoStar subsidiaries)",
+    "part": "B",
+    "filing_date": "2026-06-30",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 10.0,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "Satellite pay-TV (in decline) and a 5G wireless network build",
+    "sources": [
+      "https://www.lightreading.com/finance/dish-turns-to-chapter-11",
+      "https://satnews.com/2026/07/01/echostars-dish-dbs-initiates-prepackaged-chapter-11-restructuring-to-resolve-impending-senior-note-maturities/",
+      "https://news.bloomberglaw.com/bankruptcy-law/echostar-unit-dish-files-for-bankruptcy-to-help-debt-repayment",
+      "https://www.law360.com/articles/2495857"
+    ],
+    "notes": "Prepackaged Chapter 11 announced and filed Tuesday 30 June 2026, Southern District of Texas, case 26-90627. Size differs by source: about $10bn of subsidiary debt (SatNews), $9bn (Telecoms.com), $14bn (Law360); petition range for liabilities $10-50bn (Bloomberg Law). Subsidiary filing only; parent EchoStar (Nasdaq: SATS), Hughes and Boost stayed out. r2 unclear: the trigger was a delayed $20.25bn spectrum sale to AT&T ahead of a $2bn note maturity, with creditors expecting repayment; it is a timing default by a subsidiary of a solvent parent rather than a boom-sector collapse. Sources disagree on whether Dish TV and Sling TV entities are in the cases."
+  },
+  {
+    "company": "Seadrill Limited",
+    "part": "B",
+    "filing_date": "2017-09-12",
+    "weekday": "Tuesday",
+    "amount_usd_bn": null,
+    "amount_kind": null,
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "unclear",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "Offshore drilling rig newbuilding (2010-2014)",
+    "sources": [
+      "https://fortune.com/2017/09/13/seadrill-chapter-11-bankruptcy/",
+      "https://www.worldoil.com/news/2017/9/13/seadrill-files-for-bankruptcy-in-effort-to-shrink-debt-burden",
+      "https://marketscreener.com/quote/stock/SEADRILL-LIMITED-134161509/news/SeaDrill-Limited-Filed-for-Bankruptcy-34967474",
+      "https://www.ogj.com/general-interest/article/17288894/seadrill-files-chapter-11-enters-restructuring"
+    ],
+    "notes": "Filed Tuesday 12 September 2017, Southern District of Texas. No point figure verified: petition range $10-50bn for assets and liabilities; reports give more than $8bn of funded debt plus about $3bn contingent, and one headline about $10bn. r2 unclear for the same reason as Chesapeake (oil and gas equipment, filing three years after the boom ended). r4: reported to have a secondary US listing; the exchange (NYSE) was not confirmed from a source."
+  },
+  {
+    "company": "Charter Communications",
+    "part": "B",
+    "filing_date": "2009-03-27",
+    "weekday": "Friday",
+    "amount_usd_bn": 21.7,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "Cable (acquisition boom 1998-2001; filing came in the 2008-2009 credit crisis)",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001091667/000109166709000085/exhibit99_1.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001091667/000109166709000086/body.htm"
+    ],
+    "notes": "Prearranged Chapter 11, 27 March 2009, SDNY case 09-11435. About $21.7bn debt at end-2008 ($21.6bn at 31 March 2009). r2 unclear: the debt dated from the 1998-2001 cable acquisition boom, but the filing came eight years later during the financial crisis, in a general market panic rather than a sector bust."
+  },
+  {
+    "company": "Energy Future Holdings",
+    "part": "B",
+    "filing_date": "2014-04-29",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 35.1,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "None: 2007 leveraged buyout of an existing Texas utility",
+    "sources": [
+      "https://sec.gov/Archives/edgar/data/1023291/000102329114000015/efh-6302014x10q.htm",
+      "https://sec.gov/Archives/edgar/data/1023291/000102329114000008/efh-12312013x10k.htm"
+    ],
+    "notes": "Filed 29 April 2014, District of Delaware. $35.1bn is pre-petition debt per the FY2014 10-K ($37.4bn liabilities subject to compromise); the total-liabilities figure on the petition was not verified. r2 fails: buyout debt on existing plants, not a boom build-out. Privately owned, with SEC-registered public bonds."
+  },
+  {
+    "company": "PG&E Corporation (2019)",
+    "part": "B",
+    "filing_date": "2019-01-29",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 51.7,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "None: regulated utility; wildfire liabilities",
+    "sources": [
+      "https://sec.gov/Archives/edgar/data/75488/000119312519019657/0001193125-19-019657.txt",
+      "https://www.bloomberg.com/news/articles/2019-01-29/pg-e-files-for-bankruptcy-while-facing-billions-in-fire-damages",
+      "https://www.kqed.org/news/11721861/pge-files-for-chapter-11-bankruptcy-protection"
+    ],
+    "notes": "Filed 29 January 2019. Listed $51.7bn total debts and $71.4bn assets. r2 fails: a regulated utility brought down by wildfire claims, not boom-time borrowing."
+  },
+  {
+    "company": "Frontier Communications",
+    "part": "B",
+    "filing_date": "2020-04-14",
+    "weekday": "Tuesday",
+    "amount_usd_bn": 17.5,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "None: declining copper telephone network; acquisition debt",
+    "sources": [
+      "https://www.puc.pa.gov/pcdocs/1668404.pdf",
+      "https://channelfutures.com/unified-communications/frontier-communications-files-chapter-11-bankruptcy"
+    ],
+    "notes": "Filed 14 April 2020, SDNY, $17.5bn debt. r2 fails: debt from buying legacy lines, no sector boom; pandemic period."
+  },
+  {
+    "company": "Intelsat",
+    "part": "B",
+    "filing_date": "2020-05-13",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 14.8,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "None: satellite operator with legacy buyout debt",
+    "sources": [
+      "https://space.com/intelsat-satellite-operator-files-for-bankruptcy.html",
+      "https://law360.com/articles/1273577",
+      "https://fortune.com/2020/05/14/intelsat-bankruptcy-chapter-11/"
+    ],
+    "notes": "Filed Wednesday 13 May 2020, Eastern District of Virginia (Space.com, Fortune); Law360 says 'early Thursday' 14 May. About $14.8-15bn debt. r2 fails: legacy leveraged-buyout debt, no boom; pandemic period."
+  },
+  {
+    "company": "Windstream Holdings",
+    "part": "B",
+    "filing_date": "2019-02-25",
+    "weekday": "Monday",
+    "amount_usd_bn": null,
+    "amount_kind": null,
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "unclear",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "None: legacy rural telecom; filing triggered by a court ruling on a bond covenant",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1282266/000128226619000005/exhibit991pressreleasedate.htm",
+      "https://news.windstream.com/news/news-details/2019/Windstream-Holdings-Inc-Files-for-Voluntary-Reorganization-Under-Chapter-11-of-the-US-Bankruptcy-Code-Following-Judge-Furmans-Decision/default.aspx"
+    ],
+    "notes": "Filed 25 February 2019, SDNY case 19-22312. Liability figure at filing not verified. r2 fails."
+  },
+  {
+    "company": "Peabody Energy",
+    "part": "B",
+    "filing_date": "2016-04-13",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 10.1,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "meets",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "Coal mining (not infrastructure)",
+    "sources": [
+      "https://www.jonesday.com/en/insights/2017/01/top-10-bankruptcies-of-2016",
+      "https://www.sec.gov/Archives/edgar/data/1064728/000106472816000197/btu_2016063010q.htm"
+    ],
+    "notes": "Filed 13 April 2016, Eastern District of Missouri; $11bn assets and $10.1bn debt (Jones Day); total liabilities $10.03bn at end-2015 (10-Q). r2 fails: a mining company. Eight days before SunEdison, so it would fall inside SunEdison's run-up window."
+  },
+  {
+    "company": "Linn Energy",
+    "part": "B",
+    "filing_date": "2016-05-11",
+    "weekday": "Wednesday",
+    "amount_usd_bn": 8.3,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "meets",
+      "r2": "unclear",
+      "r3": "fails",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "US shale and conventional oil and gas",
+    "sources": [
+      "https://sec.gov/Archives/edgar/data/1326428/000132642817000026/0001326428-17-000026.txt",
+      "https://www.jonesday.com/en/insights/2017/01/top-10-bankruptcies-of-2016"
+    ],
+    "notes": "Filed 11 May 2016, Southern District of Texas; $8.3bn of debt to be restructured. Below $10bn on debt; total liabilities not verified."
+  },
+  {
+    "company": "New Fortress Energy (NFE Global Holdings)",
+    "part": "B",
+    "filing_date": null,
+    "weekday": null,
+    "amount_usd_bn": 5.8,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "fails",
+      "r2": "meets",
+      "r3": "fails",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "LNG import and power infrastructure (2019-2023)",
+    "sources": [
+      "https://www.skadden.com/about/news-and-rankings/news/2026/09/new-fortress-energy-successfully-completes-restructuring",
+      "https://www.kirkland.com/publications/kirkland-alert/2026/07/new-fortress-energy-sdny-recognizes-uk-restructuring-plans",
+      "https://www.businesswire.com/news/home/20260317114358/en/"
+    ],
+    "notes": "Not a bankruptcy filing: restructured through English Restructuring Plans in 2026 (support agreement announced 17 March 2026, sanctioned by the High Court in June 2026, recognised by the SDNY bankruptcy court the same month). About $5.8bn of debt per the company; one law-firm note calls it a $9.6bn restructuring. Below $10bn either way. No single filing date verified. Nasdaq-listed (NFE)."
+  },
+  {
+    "company": "Character.AI",
+    "part": "B",
+    "filing_date": "2026-10-12",
+    "weekday": "Monday",
+    "amount_usd_bn": 0.1,
+    "amount_kind": "liabilities",
+    "rules": {
+      "r1": "meets",
+      "r2": "fails",
+      "r3": "fails",
+      "r4": "fails",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "AI applications (a buyer of compute, not an infrastructure builder)",
+    "sources": [
+      "https://www.amcompute.com/gpu-risk/defaults"
+    ],
+    "notes": "Chapter 11 in Delaware on 12 October 2026 to sell its assets; assets and liabilities each estimated at $50-100m (amount_usd_bn shows the top of that range). Private chatbot company. Listed here only because it is the nearest AI-sector bankruptcy; it is not an AI data-centre or neocloud company. Taken from a tracker page that cites CBS News and Bloomberg Law; those were not read directly."
+  },
+  {
+    "company": "SOAR AI (formerly Volato)",
+    "part": "B",
+    "filing_date": null,
+    "weekday": null,
+    "amount_usd_bn": 0.0063,
+    "amount_kind": "debt",
+    "rules": {
+      "r1": "fails",
+      "r2": "unclear",
+      "r3": "fails",
+      "r4": "meets",
+      "r5": "meets"
+    },
+    "qualifies": false,
+    "fraud_flag": false,
+    "sector_boom": "AI infrastructure development",
+    "sources": [
+      "https://www.amcompute.com/gpu-risk/defaults",
+      "https://mystockresearch.substack.com/p/will-an-ai-infrastructure-company"
+    ],
+    "notes": "Not a bankruptcy: a payment default on $6.3m of related-party bridge notes on 11 September 2026, later waived by the lenders. This is the only debt payment default by an AI-infrastructure company found for 2025-2026. Source is a tracker page citing the company's SEC 10-Q; the 10-Q itself was not read."
+  }
+]
