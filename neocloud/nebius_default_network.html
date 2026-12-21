@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebius default: event-impact network</title>
+<style>
+:root{
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --pos:#257de0; --neg:#ec4647; --mid:#efefef; --accent:#257de0; --warnbg:#fff6df; --warnbd:#e0b040;
+  --fixed:#6a4ce2; --chip:#f1f1f1;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --pos:#338ced; --neg:#eb6263; --mid:#383838; --accent:#338ced; --warnbg:#2c2410; --warnbd:#8a6a1a;
+    --fixed:#9887ef; --chip:#262626; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 10px} h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px} .sub{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px 18px;margin:16px 0}
+.banner{background:var(--warnbg);border:1px solid var(--warnbd);border-radius:10px;padding:12px 16px;margin:14px 0}
+.banner b{display:block;margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.card{min-width:0}
+#diagram{overflow-x:auto}
+#diagram svg{min-width:760px}
+svg{display:block;width:100%;height:auto}
+.node rect.box{fill:var(--surface);stroke:var(--axis);stroke-width:1.2;cursor:pointer}
+.node.sel rect.box{stroke:var(--accent);stroke-width:2.5}
+.node.fix rect.box{stroke:var(--fixed);stroke-width:2.5}
+.node text{fill:var(--ink);font-size:12px;pointer-events:none}
+.node text.t{font-weight:600;font-size:13px}
+.node text.s{fill:var(--ink2);font-size:11px}
+.node rect.bar{fill:var(--accent)} .node rect.track{fill:var(--mid)}
+.edge{stroke:var(--axis);stroke-width:1.5;fill:none} .edge.m{stroke-dasharray:4 4}
+.mk rect{fill:var(--chip);stroke:var(--axis);stroke-dasharray:4 4}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number]{width:74px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:right}
+button{font:inherit;padding:5px 10px;border:1px solid var(--axis);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+button.on{background:var(--fixed);border-color:var(--fixed);color:#fff}
+button:focus-visible,input:focus-visible,.node:focus-visible rect.box{outline:2px solid var(--accent);outline-offset:2px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:20px;background:var(--chip);color:var(--ink2)}
+.tag.you{background:var(--fixed);color:#fff}
+.rowwarn{color:var(--neg);font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:4px 0 12px}
+.stat div b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat div span{color:var(--ink2);font-size:12.5px}
+.chart{position:relative}
+.chart text{fill:var(--ink);font-size:12.5px} .chart text.ax{fill:var(--ink2);font-size:11.5px}
+.chart line.g{stroke:var(--grid)} .chart line.z{stroke:var(--axis);stroke-width:1.2}
+.chart rect.p{fill:var(--pos)} .chart rect.n{fill:var(--neg)} .chart line.r{stroke:var(--ink);stroke-width:1.5}
+.chart rect.hit{fill:transparent}
+#tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:300px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;z-index:5}
+#tip b{display:block;margin-bottom:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:12.5px;margin:2px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.legend i.l{width:16px;height:2px;border-radius:0;background:var(--ink);vertical-align:3px}
+details{margin-top:8px} summary{cursor:pointer;color:var(--ink2)}
+ul{margin:0 0 10px 18px;padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>What if Nebius defaults?</h1>
+<p class="sub">Event-impact network, built 21 December 2026. Horizon: about one month. Click any box to see and change its numbers.</p>
+
+<div class="banner">
+<b>No probability on this page has been estimated.</b>
+Every event probability starts at equal weights, or at 100% where it follows from how the box is defined. The page opens with "Nebius default" fixed at "Default", so the results answer "what if it happens" and do not say how likely it is. Only the links from market drivers to asset prices are measured from data.
+</div>
+
+<div class="grid2">
+  <section class="card" aria-label="Network diagram">
+    <h2>1. The network</h2>
+    <p class="sub">Arrows run from cause to effect. Bars inside a box show the current probability of each state. Purple outline: fixed by hand.</p>
+    <div id="diagram"></div>
+  </section>
+  <section class="card" aria-label="Selected box">
+    <h2 id="panelTitle">Box</h2>
+    <div id="panel"></div>
+  </section>
+</div>
+
+<section class="card">
+  <h2>2. Impact on asset prices</h2>
+  <div class="stat" id="stats"></div>
+  <p class="sub">These figures use the probabilities and shock sizes currently on the page. With the starting values they are an illustration of the arithmetic, not a forecast.</p>
+  <div class="legend"><span><i style="background:var(--pos)"></i>Rise</span><span><i style="background:var(--neg)"></i>Fall</span><span><i class="l"></i>5th to 95th percentile across scenarios</span></div>
+  <h3>Prices, % change</h3>
+  <div class="chart" id="chartPct"></div>
+  <h3 style="margin-top:14px">US Treasury yields, change in basis points</h3>
+  <div class="chart" id="chartBp"></div>
+  <p class="sub" style="margin-top:10px">The range covers the scenarios in the network only. It does not include ordinary day-to-day variation, so the true spread of outcomes is wider.</p>
+  <details open><summary>Table view, with the route of each move</summary>
+    <div style="overflow-x:auto"><table id="resTable"></table></div>
+    <p class="sub" style="margin-top:8px">"Via" columns split the expected move by driver, in log points, so they add up to the total before conversion to a simple percentage. "Fit" is the share of the asset's ordinary daily variation that the five drivers explain together.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>3. How big is each shock?</h2>
+  <p class="sub">Each consequence box moves one market driver. The starting sizes are a rule applied to the sample, not an estimate of what a default would do: "moderate" is the driver's 5th-percentile one-month move, "severe" is its worst one-month move, both from 1 April 2025 to 18 December 2026. Change them freely.</p>
+  <div style="overflow-x:auto"><table id="shockTable"></table></div>
+</section>
+
+<section class="card">
+  <h2>4. Where every number comes from</h2>
+  <div style="overflow-x:auto"><table id="basisTable"></table></div>
+</section>
+
+<section class="card">
+  <h2>5. Nebius figures behind the first three boxes</h2>
+  <p class="sub">From the company's third-quarter 2026 results release and shareholder letter, filed with the SEC on 12 November 2026. They are shown for context; they are not wired into any probability.</p>
+  <div style="overflow-x:auto"><table id="factsTable"></table></div>
+</section>
+
+<section class="card">
+  <h2>6. What this page cannot tell you</h2>
+  <ul>
+    <li>How likely a default is. No rating, credit spread or default history for Nebius was found in public sources.</li>
+    <li>How markets behave in an actual default. The asset links are measured on 363 ordinary trading days that contain no default.</li>
+    <li>Effects through channels that are not boxes here, such as losses at named lenders or customers.</li>
+    <li>Treasury yields, investment-grade bonds, gold, oil and the dollar: the five drivers explain little of their daily variation (fit below 0.3 in the table), so their bars carry little information.</li>
+  </ul>
+  <button id="reset">Reset everything to the starting values</button>
+</section>
+</main>
+<div id="tip" role="status"></div>
+
+<script>
+const DATA = {"rows_daily": 363, "first": "2025-04-01", "last": "2026-12-18", "windows_21d": 343, "drivers": ["NBIS", "CRWV", "SOX", "HYX", "VIX"], "daily": {"SP500": {"beta": {"NBIS": 0.0, "CRWV": 0.0088, "SOX": 0.0955, "HYX": 0.7868, "VIX": -0.2535}, "t": {"NBIS": -0.5, "CRWV": 2.3, "SOX": 9.3, "HYX": 7.3, "VIX": -15.1}, "r2": 0.89, "resid_sd": 0.406}, "NASDAQ": {"beta": {"NBIS": 0.0, "CRWV": 0.0153, "SOX": 0.1933, "HYX": 0.9548, "VIX": -0.2353}, "t": {"NBIS": 0.9, "CRWV": 2.9, "SOX": 13.6, "HYX": 6.4, "VIX": -10.2}, "r2": 0.88, "resid_sd": 0.56}, "NVDA": {"beta": {"NBIS": 0.0, "CRWV": 0.0435, "SOX": 0.4955, "HYX": 0.0, "VIX": -0.3682}, "t": {"NBIS": 1.2, "CRWV": 2.1, "SOX": 8.9, "HYX": -1.1, "VIX": -4.1}, "r2": 0.57, "resid_sd": 2.18}, "HY": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 0.6916, "VIX": -0.0257}, "t": {"NBIS": -0.7, "CRWV": -0.6, "SOX": -0.3, "HYX": 16.1, "VIX": -3.8}, "r2": 0.76, "resid_sd": 0.162}, "IG": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 0.2634, "VIX": -0.0426}, "t": {"NBIS": -1.1, "CRWV": -0.2, "SOX": -0.1, "HYX": 2.5, "VIX": -2.6}, "r2": 0.16, "resid_sd": 0.392}, "UST2Y": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 9.3355, "VIX": 0.7254}, "t": {"NBIS": 0.9, "CRWV": 0.6, "SOX": -0.2, "HYX": 6.9, "VIX": 3.4}, "r2": 0.17, "resid_sd": 5.089}, "UST10Y": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 5.2326, "VIX": 0.7174}, "t": {"NBIS": 1.3, "CRWV": 0.3, "SOX": 0.1, "HYX": 4.0, "VIX": 3.5}, "r2": 0.06, "resid_sd": 4.965}, "GOLD": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 0.0, "VIX": -0.1771}, "t": {"NBIS": -0.1, "CRWV": 0.3, "SOX": 1.8, "HYX": -1.3, "VIX": -2.4}, "r2": 0.07, "resid_sd": 1.808}, "BRENT": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 0.0, "VIX": 0.297}, "t": {"NBIS": 0.1, "CRWV": -0.1, "SOX": -0.8, "HYX": 1.9, "VIX": 2.1}, "r2": 0.02, "resid_sd": 3.402}, "USD": {"beta": {"NBIS": 0.0, "CRWV": 0.0, "SOX": 0.0, "HYX": 0.0, "VIX": 0.0}, "t": {"NBIS": 1.1, "CRWV": -1.8, "SOX": 1.2, "HYX": -1.6, "VIX": 0.1}, "r2": 0.03, "resid_sd": 0.428}}, "anchors_simple": {"NBIS": {"moderate": -40.4, "severe": -52.2, "severe_window_end": "2026-11-20"}, "CRWV": {"moderate": -41.3, "severe": -51.2, "severe_window_end": "2025-11-20"}, "SOX": {"moderate": -17.4, "severe": -28.7, "severe_window_end": "2026-11-05"}, "HYX": {"moderate": -0.9, "severe": -1.6, "severe_window_end": "2026-11-02"}, "VIX": {"moderate": 6.9, "severe": 17.5, "severe_window_end": "2026-11-20"}}, "facts": [["Debt at 30 Sep 2026", "$187.5 million current + $14,003.3 million non-current (about $14.2 billion in total, added here)", "Results release, 12 Nov 2026"], ["Cash and cash equivalents at 30 Sep 2026", "$7,425.6 million", "Results release, 12 Nov 2026"], ["Interest expense, Q3 2026", "$112.5 million (Q3 2025: $14.7 million); $295.3 million for the nine months", "Results release, 12 Nov 2026"], ["Interest income, Q3 2026", "$30.2 million", "Results release, 12 Nov 2026"], ["Income from operations, Q3 2026", "$50.4 million", "Results release, 12 Nov 2026"], ["Adjusted EBITDA, Q3 2026", "$465.8 million (the company's own non-GAAP measure)", "Results release, 12 Nov 2026"], ["Interest cover, Q3 2026 (computed here)", "Income from operations is 0.45 times interest expense; adjusted EBITDA is 4.1 times", "Computed from the two lines above"], ["Net loss, Q3 2026", "$37.5 million", "Results release, 12 Nov 2026"], ["Revenue, Q3 2026", "$980.8 million", "Results release, 12 Nov 2026"], ["Cash used in operating activities, Q3 2026", "$273.0 million", "Results release, 12 Nov 2026"], ["Purchases of property, equipment and intangibles, Q3 2026", "$7,300.4 million", "Results release, 12 Nov 2026"], ["Convertible notes issued", "$5,750.0 million in Q3 2026; $10,087.5 million in the nine months", "Results release, 12 Nov 2026"], ["Capital spending guidance", "About $27 billion for 2026; $40 to 45 billion for 2027", "Shareholder letter, 12 Nov 2026"], ["Planned funding of 2027 capital spending", "Customer prepayments and asset-backed financing expected to cover 75 to 85%", "Shareholder letter, 12 Nov 2026"], ["Coupons and maturities of the notes; credit rating", "Not stated in either document", "Not found"]], "dropped": 29, "total_links": 50};
+const SVGNS = "http://www.w3.org/2000/svg";
+const EQ = "Not estimated: equal weights", DEF = "By definition", YOU = "Set by you";
+
+// ---------- model ----------
+function eq(n){ return Array(n).fill(1/n); }
+function makeNodes(){
+  const three = ["None","Moderate","Severe"];
+  return [
+    {id:"funding", title:"Funding access", states:["Open","Tight","Shut"], parents:[], x:10, y:40,
+     what:"Whether Nebius can still raise money: new convertible notes, secured loans and customer prepayments.",
+     cpt:[eq(3)], tags:[EQ]},
+    {id:"revenue", title:"Revenue ramp", states:["On plan","Delayed"], parents:[], x:10, y:215,
+     what:"Whether contracted capacity is delivered and billed on schedule.",
+     cpt:[eq(2)], tags:[EQ]},
+    {id:"service", title:"Debt service", states:["Affordable","Strained","Not affordable"], parents:["funding","revenue"], x:205, y:125,
+     what:"Whether interest and repayments can be met from cash, earnings and new funding.",
+     cpt:Array.from({length:6},()=>eq(3)), tags:Array(6).fill(EQ)},
+    {id:"default", title:"Nebius default", states:["No default","Default"], parents:["service"], x:400, y:125,
+     what:"A missed payment, distressed exchange or bankruptcy filing within the horizon.", driver:"NBIS",
+     cpt:Array.from({length:3},()=>eq(2)), tags:Array(3).fill(EQ)},
+    {id:"peer", title:"Peer contagion", states:three, parents:["default"], x:595, y:5,
+     what:"Investors mark down other GPU-cloud companies after the default.", driver:"CRWV",
+     cpt:[[1,0,0],eq(3)], tags:[DEF,EQ]},
+    {id:"capex", title:"AI spending doubt", states:three, parents:["default"], x:595, y:125,
+     what:"Doubt that AI infrastructure spending continues at the planned pace, which hits chip suppliers.", driver:"SOX",
+     cpt:[[1,0,0],eq(3)], tags:[DEF,EQ]},
+    {id:"credit", title:"Credit market stress", states:three, parents:["default"], x:595, y:245,
+     what:"Lower-rated corporate debt loses value against Treasuries as lenders reassess similar borrowers.", driver:"HYX",
+     cpt:[[1,0,0],eq(3)], tags:[DEF,EQ]},
+    {id:"riskoff", title:"Broad risk-off", states:three, parents:["capex","credit"], x:790, y:185,
+     what:"A general flight from risk, reached through AI spending doubt and credit stress.", driver:"VIX",
+     cpt:Array.from({length:9},(_,i)=> i===0 ? [1,0,0] : eq(3)), tags:Array.from({length:9},(_,i)=> i===0?DEF:EQ)},
+  ];
+}
+const DRIVER_NAME = {NBIS:"Nebius shares", CRWV:"CoreWeave shares", SOX:"Semiconductor index", HYX:"High-yield bonds over Treasuries", VIX:"VIX"};
+const ASSETS = [
+  {id:"SP500", name:"S&P 500", unit:"pct"}, {id:"NASDAQ", name:"Nasdaq Composite", unit:"pct"},
+  {id:"UST2Y", name:"US Treasury 2-year yield", unit:"bp"}, {id:"UST10Y", name:"US Treasury 10-year yield", unit:"bp"},
+  {id:"IG", name:"Investment-grade bonds", unit:"pct"}, {id:"HY", name:"High-yield bonds", unit:"pct"},
+  {id:"GOLD", name:"Gold", unit:"pct"}, {id:"BRENT", name:"Brent oil", unit:"pct"}, {id:"USD", name:"US dollar index", unit:"pct"},
+  {id:"SOX", name:"Semiconductor index", unit:"pct", driver:true}, {id:"NVDA", name:"NVIDIA", unit:"pct"},
+  {id:"CRWV", name:"CoreWeave", unit:"pct", driver:true}, {id:"NBIS", name:"Nebius", unit:"pct", driver:true},
+];
+function makeShocks(){
+  const a = DATA.anchors_simple;
+  return { NBIS:[0, a.NBIS.severe], CRWV:[0, a.CRWV.moderate, a.CRWV.severe], SOX:[0, a.SOX.moderate, a.SOX.severe],
+           HYX:[0, a.HYX.moderate, a.HYX.severe], VIX:[0, a.VIX.moderate, a.VIX.severe] };
+}
+let nodes, shocks, fixed, selected, shockEdited;
+function resetAll(){
+  nodes = makeNodes(); shocks = makeShocks(); fixed = {default:1}; selected = "default"; shockEdited = {};
+}
+const byId = id => nodes.find(n => n.id === id);
+
+function rowIndex(node, assign){
+  let idx = 0;
+  for(const p of node.parents){ const pn = byId(p); idx = idx * pn.states.length + assign[p]; }
+  return idx;
+}
+function normRow(r){ const s = r.reduce((a,b)=>a+Math.max(0,b),0); return s>0 ? r.map(v=>Math.max(0,v)/s) : eq(r.length); }
+function probOf(node, assign){
+  if(fixed[node.id] !== undefined) return assign[node.id] === fixed[node.id] ? 1 : 0;
+  return normRow(node.cpt[rowIndex(node, assign)])[assign[node.id]];
+}
+// exact enumeration of every joint state
+function enumerate(){
+  const out = [];
+  const assign = {};
+  (function rec(i, p){
+    if(p === 0) return;
+    if(i === nodes.length){ out.push({a:Object.assign({}, assign), p}); return; }
+    const n = nodes[i];
+    for(let s=0; s<n.states.length; s++){ assign[n.id] = s; rec(i+1, p * probOf(n, assign)); }
+    delete assign[n.id];
+  })(0, 1);
+  return out;
+}
+const toLog = pct => 100*Math.log(1 + pct/100);     // simple % -> log points
+const toPct = lg => 100*(Math.exp(lg/100) - 1);     // log points -> simple %
+function driverLog(d, state){ const v = shocks[d][state]; return d === "VIX" ? v : toLog(Math.max(v, -99.9)); }
+function compute(){
+  const joint = enumerate();
+  const marg = {}; nodes.forEach(n => marg[n.id] = Array(n.states.length).fill(0));
+  const drv = nodes.filter(n => n.driver);
+  const res = {}; ASSETS.forEach(a => res[a.id] = {vals:[], via:{}, mean:0});
+  const eDrv = {}; drv.forEach(n => eDrv[n.driver] = 0);
+  let vixMean = 0;
+  for(const j of joint){
+    nodes.forEach(n => marg[n.id][j.a[n.id]] += j.p);
+    const s = {}; drv.forEach(n => { s[n.driver] = driverLog(n.driver, j.a[n.id]); eDrv[n.driver] += j.p * s[n.driver]; });
+    vixMean += j.p * s.VIX;
+    for(const a of ASSETS){
+      let lg;
+      if(a.driver) lg = s[a.id];
+      else { const b = DATA.daily[a.id].beta; lg = 0; for(const d in s) lg += b[d] * s[d]; }
+      const v = a.unit === "pct" ? toPct(lg) : lg;
+      res[a.id].vals.push([v, j.p]); res[a.id].mean += j.p * v;
+    }
+  }
+  for(const a of ASSETS){
+    const r = res[a.id];
+    r.vals.sort((x,y)=>x[0]-y[0]);
+    const q = t => { let c=0; for(const [v,p] of r.vals){ c+=p; if(c >= t - 1e-12) return v; } return r.vals[r.vals.length-1][0]; };
+    r.lo = q(0.05); r.hi = q(0.95);
+    for(const d in eDrv) r.via[d] = a.driver ? (d === a.id ? eDrv[d] : 0) : DATA.daily[a.id].beta[d] * eDrv[d];
+    r.fit = a.driver ? null : DATA.daily[a.id].r2;
+  }
+  return {marg, res, vixMean, joint: joint.length};
+}
+
+// ---------- drawing helpers ----------
+function el(tag, attrs, text){ const e = document.createElementNS(SVGNS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(text !== undefined) e.textContent = text; return e; }
+function h(tag, attrs, text){ const e = document.createElement(tag); for(const k in (attrs||{})) e.setAttribute(k, attrs[k]); if(text !== undefined) e.textContent = text; return e; }
+const fmt = (v, d=1) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d);
+const pc = p => (100*p).toFixed(p > 0 && p < 0.1 ? 1 : 0) + "%";
+const W = 170, H = 100;
+
+function drawDiagram(out){
+  const box = document.getElementById("diagram"); box.textContent = "";
+  const svg = el("svg", {viewBox:"0 0 970 440", role:"img", "aria-label":"Network of eight event boxes leading to market prices"});
+  const defs = el("defs"); const mk = el("marker", {id:"ah", viewBox:"0 0 10 10", refX:"9", refY:"5", markerWidth:"7", markerHeight:"7", orient:"auto-start-reverse"});
+  mk.appendChild(el("path", {d:"M0,0 L10,5 L0,10 z", fill:"var(--axis)"})); defs.appendChild(mk); svg.appendChild(defs);
+  for(const n of nodes) for(const p of n.parents){
+    const a = byId(p);
+    svg.appendChild(el("line", {class:"edge", x1:a.x+W, y1:a.y+H/2, x2:n.x-3, y2:n.y+H/2, "marker-end":"url(#ah)"}));
+  }
+  const g2 = el("g", {class:"mk"});
+  g2.appendChild(el("rect", {x:10, y:375, width:950, height:55, rx:8}));
+  g2.appendChild(el("text", {x:24, y:398, "font-size":"13", "font-weight":"600", fill:"var(--ink)"}, "Market prices"));
+  g2.appendChild(el("text", {x:24, y:417, "font-size":"11.5", fill:"var(--ink2)"}, "S&P 500, Nasdaq, Treasury yields, corporate bonds, gold, oil, dollar. Links measured on " + DATA.rows_daily + " ordinary trading days."));
+  svg.appendChild(g2);
+  for(const n of nodes) if(n.driver)
+    svg.appendChild(el("line", {class:"edge m", x1:n.x+W/2, y1:n.y+H, x2:n.x+W/2, y2:372, "marker-end":"url(#ah)"}));
+  for(const n of nodes){
+    const g = el("g", {class:"node" + (n.id===selected?" sel":"") + (fixed[n.id]!==undefined?" fix":""), tabindex:"0", role:"button",
+      "aria-label": n.title + ". " + n.states.map((s,i)=>s+" "+pc(out.marg[n.id][i])).join(", ")});
+    g.appendChild(el("rect", {class:"box", x:n.x, y:n.y, width:W, height:H, rx:8}));
+    g.appendChild(el("text", {class:"t", x:n.x+9, y:n.y+18}, n.title));
+    if(fixed[n.id]!==undefined) g.appendChild(el("text", {class:"s", x:n.x+W-9, y:n.y+18, "text-anchor":"end"}, "fixed"));
+    n.states.forEach((s,i)=>{
+      const y = n.y + 30 + i*22, p = out.marg[n.id][i];
+      g.appendChild(el("text", {class:"s", x:n.x+9, y:y+9}, s));
+      g.appendChild(el("rect", {class:"track", x:n.x+92, y:y+1, width:38, height:9, rx:2}));
+      if(p>0) g.appendChild(el("rect", {class:"bar", x:n.x+92, y:y+1, width:Math.max(1,38*p), height:9, rx:2}));
+      g.appendChild(el("text", {class:"s", x:n.x+W-6, y:y+9, "text-anchor":"end"}, pc(p)));
+    });
+    const pick = () => { selected = n.id; render(); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); }});
+    svg.appendChild(g);
+  }
+  box.appendChild(svg);
+}
+
+function drawPanel(out){
+  const n = byId(selected), panel = document.getElementById("panel");
+  document.getElementById("panelTitle").textContent = n.title;
+  panel.textContent = "";
+  panel.appendChild(h("p", {}, n.what));
+  if(n.driver) panel.appendChild(h("p", {class:"sub"}, "Market driver it moves: " + DRIVER_NAME[n.driver] + " (sizes in section 3)."));
+  panel.appendChild(h("h3", {}, "Fix this box by hand"));
+  const btns = h("div", {class:"btns"});
+  n.states.forEach((s,i)=>{
+    const b = h("button", {class: fixed[n.id]===i ? "on":"" , "aria-pressed": fixed[n.id]===i ? "true":"false"}, s);
+    b.addEventListener("click", ()=>{ if(fixed[n.id]===i) delete fixed[n.id]; else fixed[n.id]=i; render(); });
+    btns.appendChild(b);
+  });
+  if(fixed[n.id]!==undefined){ const b = h("button", {}, "Release"); b.addEventListener("click", ()=>{ delete fixed[n.id]; render(); }); btns.appendChild(b); }
+  panel.appendChild(btns);
+  panel.appendChild(h("p", {class:"sub"}, fixed[n.id]!==undefined
+    ? "Fixed at \u201c" + n.states[fixed[n.id]] + "\u201d. The table below is ignored while fixed, and boxes to its left are not updated."
+    : "Not fixed: its probabilities follow from the table below and the boxes that point to it."));
+  panel.appendChild(h("h3", {}, n.parents.length ? "Probability table (each row sums to 100%)" : "Probabilities (sum to 100%)"));
+  const t = h("table"); const hr = h("tr");
+  if(n.parents.length) hr.appendChild(h("th", {}, "If " + n.parents.map(p=>byId(p).title).join(" and ")));
+  n.states.forEach(s => hr.appendChild(h("th", {class:"num"}, s + " %")));
+  hr.appendChild(h("th", {}, "Basis")); t.appendChild(hr);
+  n.cpt.forEach((row, r)=>{
+    const tr = h("tr");
+    if(n.parents.length){
+      let rem = r; const lab = [];
+      for(let k=n.parents.length-1;k>=0;k--){ const pn = byId(n.parents[k]); lab.unshift(pn.states[rem % pn.states.length]); rem = Math.floor(rem / pn.states.length); }
+      tr.appendChild(h("td", {}, lab.join(" + ")));
+    }
+    row.forEach((v,c)=>{
+      const td = h("td", {class:"num"});
+      const inp = h("input", {type:"number", min:"0", max:"100", step:"1", value:(100*v).toFixed(1).replace(/\.0$/,""),
+        "aria-label": n.title + ", row " + (r+1) + ", " + n.states[c] + " percent"});
+      inp.addEventListener("change", ()=>{ const x = parseFloat(inp.value); n.cpt[r][c] = isFinite(x) ? Math.max(0,x)/100 : 0; n.tags[r] = YOU; render(); });
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    const td = h("td"); td.appendChild(h("span", {class:"tag" + (n.tags[r]===YOU?" you":"")}, n.tags[r]));
+    const sum = row.reduce((a,b)=>a+b,0);
+    if(Math.abs(sum-1) > 0.005){ td.appendChild(h("div", {class:"rowwarn"}, "Row sums to " + (100*sum).toFixed(1) + "%; scaled to 100% in the calculation.")); }
+    tr.appendChild(td); t.appendChild(tr);
+  });
+  const wrap = h("div", {style:"overflow-x:auto"}); wrap.appendChild(t); panel.appendChild(wrap);
+}
+
+function drawChart(id, list, out, unitLabel){
+  const box = document.getElementById(id); box.textContent = "";
+  const rowH = 30, left = 190, right = 70, width = 900, top = 8, bottom = 26;
+  const Hh = top + rowH*list.length + bottom;
+  let m = 1; list.forEach(a => { const r = out.res[a.id]; m = Math.max(m, Math.abs(r.mean), Math.abs(r.lo), Math.abs(r.hi)); });
+  const step = [1,2,5,10,20,25,50,100].find(s => m/s <= 5) || 100; m = Math.ceil(m/step)*step;
+  const x = v => left + (width-left-right) * (v + m) / (2*m);
+  const svg = el("svg", {viewBox:"0 0 "+width+" "+Hh, role:"img", "aria-label":"Expected change by asset, " + unitLabel});
+  for(let v=-m; v<=m+1e-9; v+=step){
+    svg.appendChild(el("line", {class: Math.abs(v)<1e-9 ? "z":"g", x1:x(v), x2:x(v), y1:top, y2:Hh-bottom}));
+    svg.appendChild(el("text", {class:"ax", x:x(v), y:Hh-8, "text-anchor":"middle"}, fmt(v,0)));
+  }
+  list.forEach((a,i)=>{
+    const r = out.res[a.id], y = top + i*rowH;
+    svg.appendChild(el("text", {x:left-10, y:y+rowH/2+4, "text-anchor":"end"}, a.name));
+    const x0 = x(0), x1 = x(r.mean);
+    if(Math.abs(x1-x0) >= 0.5) svg.appendChild(el("rect", {class: r.mean>=0 ? "p":"n", x:Math.min(x0,x1), y:y+7, width:Math.abs(x1-x0), height:rowH-14, rx:3}));
+    svg.appendChild(el("line", {class:"r", x1:x(r.lo), x2:x(r.hi), y1:y+rowH/2, y2:y+rowH/2}));
+    svg.appendChild(el("text", {x:width-right+8, y:y+rowH/2+4}, fmt(r.mean, 1)));
+    const hit = el("rect", {class:"hit", x:left, y:y, width:width-left, height:rowH, tabindex:"0"});
+    const show = ev => {
+      const tip = document.getElementById("tip"); tip.textContent = "";
+      tip.appendChild(h("b", {}, a.name));
+      const u = a.unit==="pct" ? "%" : " bp";
+      tip.appendChild(h("div", {}, "Expected: " + fmt(r.mean,1) + u));
+      tip.appendChild(h("div", {}, "5th to 95th percentile: " + fmt(r.lo,1) + u + " to " + fmt(r.hi,1) + u));
+      tip.appendChild(h("div", {}, a.driver ? "This series is itself a driver; its move is set in section 3." : "Fit of the measured link: " + r.fit.toFixed(2) + (r.fit < 0.3 ? " (weak)" : "")));
+      tip.style.display = "block";
+      const bx = ev && ev.clientX !== undefined ? ev.clientX : hit.getBoundingClientRect().left + 40;
+      const by = ev && ev.clientY !== undefined ? ev.clientY : hit.getBoundingClientRect().top;
+      tip.style.left = Math.min(window.innerWidth - 320, bx + 14) + "px"; tip.style.top = (by + 14) + "px";
+    };
+    hit.addEventListener("mousemove", show); hit.addEventListener("focus", ()=>show());
+    hit.addEventListener("mouseleave", ()=>document.getElementById("tip").style.display="none");
+    hit.addEventListener("blur", ()=>document.getElementById("tip").style.display="none");
+    svg.appendChild(hit);
+  });
+  box.appendChild(svg);
+}
+
+function drawResults(out){
+  const st = document.getElementById("stats"); st.textContent = "";
+  const add = (v, l) => { const d = h("div"); d.appendChild(h("b", {}, v)); d.appendChild(h("span", {}, l)); st.appendChild(d); };
+  const dn = byId("default");
+  add(fixed.default!==undefined ? "Fixed: " + dn.states[fixed.default] : pc(out.marg.default[1]), fixed.default!==undefined ? "Nebius default (set by hand)" : "Probability of default, from the tables");
+  add(fmt(out.res.SP500.mean,1) + "%", "S&P 500, expected");
+  add(fmt(out.res.NASDAQ.mean,1) + "%", "Nasdaq, expected");
+  add(fmt(out.res.UST10Y.mean,0) + " bp", "10-year Treasury yield, expected");
+  add(fmt(out.vixMean,1) + " pts", "VIX, expected change");
+  drawChart("chartPct", ASSETS.filter(a=>a.unit==="pct"), out, "percent");
+  drawChart("chartBp", ASSETS.filter(a=>a.unit==="bp"), out, "basis points");
+  const t = document.getElementById("resTable"); t.textContent = "";
+  const hr = h("tr"); ["Asset","Unit"].forEach(s=>hr.appendChild(h("th",{},s)));
+  ["Expected","5th pct","95th pct"].forEach(s=>hr.appendChild(h("th",{class:"num"},s)));
+  DATA.drivers.forEach(d=>hr.appendChild(h("th",{class:"num"},"Via " + DRIVER_NAME[d])));
+  hr.appendChild(h("th",{class:"num"},"Fit")); t.appendChild(hr);
+  for(const a of ASSETS){
+    const r = out.res[a.id], tr = h("tr");
+    tr.appendChild(h("td",{},a.name)); tr.appendChild(h("td",{},a.unit==="pct"?"%":"bp"));
+    [r.mean,r.lo,r.hi].forEach(v=>tr.appendChild(h("td",{class:"num"},fmt(v,1))));
+    DATA.drivers.forEach(d=>tr.appendChild(h("td",{class:"num"}, Math.abs(r.via[d])<0.005 ? "0" : fmt(r.via[d],2))));
+    tr.appendChild(h("td",{class:"num"}, a.driver ? "driver" : r.fit.toFixed(2) + (r.fit<0.3?" weak":"")));
+    t.appendChild(tr);
+  }
+}
+
+function drawShocks(){
+  const t = document.getElementById("shockTable"); t.textContent = "";
+  const hr = h("tr"); ["Box","Driver it moves","Unit"].forEach(s=>hr.appendChild(h("th",{},s)));
+  ["Moderate","Severe"].forEach(s=>hr.appendChild(h("th",{class:"num"},s))); hr.appendChild(h("th",{},"Basis")); t.appendChild(hr);
+  for(const n of nodes.filter(n=>n.driver)){
+    const d = n.driver, tr = h("tr"), arr = shocks[d];
+    tr.appendChild(h("td",{},n.title)); tr.appendChild(h("td",{},DRIVER_NAME[d])); tr.appendChild(h("td",{}, d==="VIX"?"points":"%"));
+    const cell = (idx, label) => { const td = h("td",{class:"num"});
+      if(idx===null){ td.textContent = "n/a"; return td; }
+      const inp = h("input",{type:"number", step:"0.5", value:String(arr[idx]), "aria-label": n.title + " " + label + " shock"});
+      inp.addEventListener("change", ()=>{ const x = parseFloat(inp.value); arr[idx] = isFinite(x)?x:0; shockEdited[d]=true; render(); });
+      td.appendChild(inp); return td; };
+    if(n.states.length===2){ tr.appendChild(cell(null)); tr.appendChild(cell(1,"default")); }
+    else { tr.appendChild(cell(1,"moderate")); tr.appendChild(cell(2,"severe")); }
+    const td = h("td"); td.appendChild(h("span",{class:"tag"+(shockEdited[d]?" you":"")}, shockEdited[d] ? YOU : "Rule on the sample; worst month ended " + DATA.anchors_simple[d].severe_window_end));
+    tr.appendChild(td); t.appendChild(tr);
+  }
+}
+
+function drawStatic(){
+  const b = document.getElementById("basisTable"); b.textContent = "";
+  const rows = [
+    ["Which boxes exist and how they connect","Your description of the chain (debt, interest, default, consequences, prices), turned into boxes","Judgement, not data"],
+    ["Probabilities in every event box","Equal weights, or 100% where the state follows from the definition (no default means no contagion from it)","Not estimated"],
+    ["Size of each shock","Moderate: 5th-percentile one-month move of the driver. Severe: its worst one-month move. " + DATA.windows_21d + " overlapping one-month windows","Rule applied to data; not a default estimate"],
+    ["Links from drivers to assets","Each asset regressed on the five drivers together, " + DATA.rows_daily + " trading days, " + DATA.first + " to " + DATA.last,"Measured"],
+    ["Credit stress driver","High-yield bond fund return with the effect of Treasury yield changes removed, using the fund's published duration of 3.14 years (iShares, 17 December 2026), held constant","Measured, with one assumption"],
+    ["Weak links","A link whose t-statistic is below 2 in size cannot be told apart from zero and is set to zero: " + DATA.dropped + " of " + DATA.total_links + " links","Rule"],
+    ["Expected move and range","Every combination of states is listed with its probability and summed exactly; no simulation","Arithmetic"],
+    ["Nebius figures in section 5","Company filings of 12 November 2026","Read from filings by an automated page reader"],
+  ];
+  const hr = h("tr"); ["Number","How it was set","Status"].forEach(s=>hr.appendChild(h("th",{},s))); b.appendChild(hr);
+  rows.forEach(r=>{ const tr=h("tr"); r.forEach(c=>tr.appendChild(h("td",{},c))); b.appendChild(tr); });
+  const f = document.getElementById("factsTable"); f.textContent = "";
+  const hf = h("tr"); ["Item","Figure","Source"].forEach(s=>hf.appendChild(h("th",{},s))); f.appendChild(hf);
+  DATA.facts.forEach(r=>{ const tr=h("tr"); r.forEach(c=>tr.appendChild(h("td",{},c))); f.appendChild(tr); });
+}
+
+function render(){
+  const out = compute();
+  drawDiagram(out); drawPanel(out); drawResults(out); drawShocks();
+  window.__out = out;
+}
+document.getElementById("reset").addEventListener("click", ()=>{ resetAll(); render(); });
+resetAll(); drawStatic(); render();
+</script>
+</body>
+</html>

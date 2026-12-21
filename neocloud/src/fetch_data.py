@@ -2,7 +2,8 @@
 
 Run:  python3 src/fetch_data.py
 Writes data/raw/*.csv (one file per series, as downloaded) and
-data/table_daily.csv, data/table_weekly.csv (changes, one row per period).
+data/table_daily.csv, data/table_weekly.csv (changes, one row per period),
+and data/links_daily.csv, data/links_weekly.csv (the same plus UST3Y and HYX).
 
 The data folder is not committed: several series are copyrighted by their
 publishers. This script and docs/data_sheet.md record exactly what was used.
@@ -72,6 +73,10 @@ def treasury(col):
                 _tsy[dt.datetime.strptime(row["Date"], "%m/%d/%Y").date()] = row
     return {d: float(r[col]) for d, r in _tsy.items() if r.get(col) not in (None, "", "N/A")}
 
+# Used only for the driver-to-asset links (src/link_strengths.py), not for discovery.
+EXTRA = {"UST3Y": ("treasury", "3 Yr", "bp")}
+HYG_DURATION = 3.14   # years; iShares HYG fund page, effective duration as of 17 Dec 2026
+
 def change(kind, a, b):
     if kind == "pct":
         return 100.0 * math.log(b / a)
@@ -79,15 +84,21 @@ def change(kind, a, b):
         return 100.0 * (b - a)
     return b - a
 
-def build(levels, dates, path):
-    names = list(SERIES)
+def build(levels, dates, path, links=False):
+    spec = dict(SERIES, **EXTRA) if links else SERIES
+    names = list(spec)
     rows = []
     for d0, d1 in zip(dates, dates[1:]):
         if all(d0 in levels[n] and d1 in levels[n] for n in names):
-            rows.append([d1.isoformat()] + [round(change(SERIES[n][2], levels[n][d0], levels[n][d1]), 4)
-                                            for n in names])
+            row = [round(change(spec[n][2], levels[n][d0], levels[n][d1]), 4) for n in names]
+            if links:
+                # HYX: high-yield return over Treasuries = HY return with the part due to
+                # the 3-year Treasury yield change removed (price effect = -duration x change).
+                hy, d3 = row[names.index("HY")], row[names.index("UST3Y")]
+                row.append(round(hy + HYG_DURATION * d3 / 100.0, 4))
+            rows.append([d1.isoformat()] + row)
     with open(path, "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["date"] + names); w.writerows(rows)
+        w = csv.writer(f); w.writerow(["date"] + names + (["HYX"] if links else [])); w.writerows(rows)
     return len(rows), rows[0][0], rows[-1][0]
 
 def main():
@@ -102,12 +113,20 @@ def main():
             for d in sorted(s): w.writerow([d.isoformat(), s[d]])
         print(f"{name:7s} {src:8s} {ident:16s} {len(s):4d} obs  {min(s)} to {max(s)}")
     common = sorted(set.intersection(*[set(s) for s in levels.values()]))
+    for name, (src, ident, _) in EXTRA.items():
+        s = {d: v for d, v in treasury(ident).items() if d >= START}
+        levels[name] = s
+        with open(os.path.join(RAW, name + ".csv"), "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["date", "level"])
+            for d in sorted(s): w.writerow([d.isoformat(), s[d]])
     print("daily :", build(levels, common, os.path.join(HERE, "data", "table_daily.csv")))
     # weekly: last common trading day of each ISO week
     last = {}
     for d in common:
         last[d.isocalendar()[:2]] = d
     print("weekly:", build(levels, sorted(last.values()), os.path.join(HERE, "data", "table_weekly.csv")))
+    print("links daily :", build(levels, common, os.path.join(HERE, "data", "links_daily.csv"), links=True))
+    print("links weekly:", build(levels, sorted(last.values()), os.path.join(HERE, "data", "links_weekly.csv"), links=True))
 
 if __name__ == "__main__":
     main()

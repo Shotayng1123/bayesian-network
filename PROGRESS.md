@@ -51,7 +51,12 @@ Last updated: 21 December 2026.
   as agents; MAC build compared with the six-agent engine.
 - Stages 1 to 5 run once. Results in
   `neocloud/docs/results_stages_1_to_5.md`.
-- Stages 6 to 10 not started.
+- An interactive network page exists:
+  `neocloud/nebius_default_network.html`, described in
+  `neocloud/docs/network_page.md`. Its event probabilities are not
+  estimated; only the driver-to-asset links are measured.
+- Stages 6 to 10 (analog episodes, edge grading, estimated probabilities,
+  replay, comparison) not started.
 
 ## Open
 
