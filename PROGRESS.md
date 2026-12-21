@@ -45,6 +45,14 @@ Last updated: 21 December 2026.
   - Target assets: S&P 500, Nasdaq, US Treasuries and other major asset
     classes with publicly available time series.
 
+## Neocloud case: status on 21 December 2026
+
+- Decisions: Nebius Group; short-term horizon; public data; Claude models
+  as agents; MAC build compared with the six-agent engine.
+- Stages 1 to 5 run once. Results in
+  `neocloud/docs/results_stages_1_to_5.md`.
+- Stages 6 to 10 not started.
+
 ## Open
 
 - The tool's code and the skill zip are not in this repository.

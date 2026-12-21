@@ -13,6 +13,7 @@ code is not here yet.
 |---|---|
 | `PROGRESS.md` | Where the work stands and what is open |
 | `references/README.md` | Papers read so far, with links, findings and how far each was checked |
+| `neocloud/` | The neocloud default case: scripts, data sheet, agent transcripts, results |
 | `plans/neocloud_default_mac_plan.md` | Step plan: apply a multi-agent causal discovery approach to "what if a neocloud company defaults?" |
 
 ## Conventions
