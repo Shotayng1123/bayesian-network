@@ -40,6 +40,10 @@ Last updated: 21 December 2026.
 - **Second concrete case: "what if a neocloud company defaults?"**, built
   with the MAC multi-agent approach as the starting framework. Plan in
   `plans/neocloud_default_mac_plan.md`. Nothing has been run yet.
+  - It will be presented to a large audience, so each stage must show who
+    decided (person, agent, code or source) and leave a readable record.
+  - Target assets: S&P 500, Nasdaq, US Treasuries and other major asset
+    classes with publicly available time series.
 
 ## Open
 

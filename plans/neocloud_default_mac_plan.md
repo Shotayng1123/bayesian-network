@@ -20,6 +20,57 @@ No fact about any neocloud company is asserted in this plan.
 | Index profit and loss | No | Step 9, the existing factor-to-index half |
 | Evidence it works on financial data | No: five non-financial datasets of 5 to 20 variables | Steps 1 and 10 |
 
+## Presentation requirement
+
+This case will be presented to a large audience. The flow must be clear at
+every stage and must not be a black box. Two rules follow:
+
+1. **Every stage shows who decided.** One of four: a person, an agent
+   (which only proposes), code, or a cited source. No stage is decided by
+   an agent alone.
+2. **Every stage leaves something the audience can read.** A table, a
+   transcript, a piece of code with its output, or a chart with its
+   sources.
+
+### The flow on one page
+
+| # | Stage | Input | Who decides | What the audience sees |
+|---|---|---|---|---|
+| 1 | Fix the question | The question in words | Person | Question card: event, states, horizon, target assets |
+| 2 | Choose variables and data | Candidate list | Person, from public sources | Data sheet: each series, its source, start date, licence status |
+| 3 | Pick the discovery algorithm | Data sheet and sample rows | Agents propose; the choice and reason are recorded | Debate transcript and the algorithm chosen |
+| 4 | Draw the graph from data | Full data table | Code | Graph G1, the code that made it and its output |
+| 5 | Challenge the graph | G1 | Agents propose changes | Graph G2 with a change list: every edge added or removed, and why |
+| 6 | Attach the default event | Filings, analog episodes, market pricing | Cited sources | Link table: each event link with its source |
+| 7 | Grade every edge | G2 and the link table | Rule (grades A to D) | Edge table: grade, evidence, and how often the edge appeared across repeated runs |
+| 8 | Put numbers on it | Data table, analog episodes | Code | Each number with its sample size and fit |
+| 9 | Compute the impact | The finished network | Code | Impact per asset with a range, split by route |
+| 10 | Test it | Analog episodes | Code | Predicted against actual, per episode |
+
+### Target assets
+
+Requested: S&P 500, Nasdaq, US Treasuries and other major asset classes,
+limited to those with publicly available time series.
+
+"Publicly viewable" and "free to use in a tool or a presentation" are
+different. The design document's licence review (section 9.5, read on
+17 December 2026) already found that some public series carry restrictions.
+
+| Asset | Candidate series | Status |
+|---|---|---|
+| US Treasury yields | US Treasury daily par yield curve; Federal Reserve H.15 | US government publications. Terms to verify |
+| S&P 500 | S&P Dow Jones Indices | Design 9.1: on FRED only 10 years of daily data, restricted and copyrighted; needs a licence. A public substitute is to verify |
+| Nasdaq | Nasdaq Composite or Nasdaq-100 | Source and terms to verify |
+| US high-yield credit spread | ICE BofA US High Yield OAS | Design 9.1: copyrighted; FRED carries the last 3 years only |
+| US investment-grade spread | ICE BofA US Corporate OAS | Design 9.1: copyrighted |
+| Oil | Brent spot, EIA series RBRTE | Design 9.5: open, public domain |
+| US dollar | Federal Reserve H.10 exchange rates | Terms not checked (design 9.1) |
+| Equity volatility | Cboe VIX | Cboe terms not checked (design 9.1) |
+| Gold | To choose | Source and terms to verify |
+
+Until a series is confirmed, it stays out of the data table. The first
+task in step 2 is to settle this table.
+
 ## Steps
 
 ### Step 0. Fix the question
@@ -31,7 +82,9 @@ Write down, before any agent runs:
   defined group.
 - **The states of the root.** For example: no default, default with
   orderly restructuring, default with disorderly liquidation.
-- **The horizon** and the **target indices or portfolio**.
+- **The horizon.**
+- **The target assets.** Requested: S&P 500, Nasdaq, US Treasuries and
+  other major asset classes with public time series (table above).
 - **The cause label** under the Cambridge taxonomy. The skill already has a
   `credit_event.json` template (nodes: event, risk, rates) as a starting
   point.
@@ -174,9 +227,9 @@ for each index, then hedge sizing.
 
 1. One named company, or any company in a defined group? Which definition
    of default?
-2. Horizon and target indices.
-3. Which data source for the market series, and where it may be used,
-   given the licence rules in section 9.5 of the design.
+2. Horizon.
+3. For the S&P 500, Nasdaq and credit spreads: use a licensed source, or
+   a public substitute once one is confirmed.
 4. Which LLMs may be used for the agents.
 5. Whether the MAC build replaces the six-agent engine in section 6.7 for
    this case, or runs beside it as a comparison.
