@@ -63,8 +63,12 @@ Last updated: 21 December 2026.
 - **Four runs of the strict method** compared in
   `neocloud/mac_strict/runs_comparison.md`: 11 of 35 linked pairs are the
   same in all four; Nebius reaches at most CoreWeave.
-- Stages 6 to 10 (analog episodes, edge grading, estimated probabilities,
-  replay, comparison) not started.
+- **Event half built from past defaults**: `neocloud/event_half/README.md`.
+  Nine episodes chosen by a rule fixed in advance. S&P 500 -1.3% on
+  average in the 21 days after a filing, against +0.7% normally; five of
+  nine contained; no average distinguishable from an ordinary month.
+- Not done: edge grading by agents, Nebius-specific channels (lenders,
+  customers), comparison with the six-agent engine.
 
 ## Open
 

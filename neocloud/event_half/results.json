@@ -1,0 +1,755 @@
+{
+ "window_days": 21,
+ "n_episodes": 9,
+ "benchmark_windows": 6509,
+ "benchmark_from": "2001-01-02",
+ "benchmark_to": "2026-12-18",
+ "units": {
+  "SP500": "pct",
+  "NASDAQ": "pct",
+  "HY": "pct",
+  "IG": "pct",
+  "GOLD": "pct",
+  "OIL": "pct",
+  "USD": "pct",
+  "VIX": "pts",
+  "UST2Y": "bp",
+  "UST10Y": "bp"
+ },
+ "episodes": [
+  {
+   "company": "Enron",
+   "filing_date": "2001-12-02",
+   "base_close": "2001-11-30",
+   "end_close": "2002-01-02",
+   "fraud_flag": true,
+   "amount_usd_bn": 31.2,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": 1.34,
+    "NASDAQ": 2.52,
+    "HY": -0.65,
+    "IG": -1.27,
+    "GOLD": 1.83,
+    "OIL": 8.08,
+    "USD": -0.29,
+    "VIX": -1.13,
+    "UST2Y": 38.0,
+    "UST10Y": 42.0
+   },
+   "runup": {
+    "SP500": 7.52,
+    "NASDAQ": 14.22,
+    "HY": 2.82,
+    "IG": -1.28,
+    "GOLD": -2.0,
+    "OIL": -8.22,
+    "USD": 1.11,
+    "VIX": -9.72,
+    "UST2Y": 40.0,
+    "UST10Y": 48.0
+   },
+   "pctile": {
+    "SP500": 51.3,
+    "NASDAQ": 58.3,
+    "HY": 20.4,
+    "IG": 10.8,
+    "GOLD": 58.1,
+    "OIL": 77.4,
+    "USD": 44.1,
+    "VIX": 39.1,
+    "UST2Y": 94.8,
+    "UST10Y": 94.6
+   },
+   "state": "credit stress"
+  },
+  {
+   "company": "Global Crossing",
+   "filing_date": "2002-01-28",
+   "base_close": "2002-01-25",
+   "end_close": "2002-02-26",
+   "fraud_flag": true,
+   "amount_usd_bn": 12.4,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -2.11,
+    "NASDAQ": -8.82,
+    "HY": -1.64,
+    "IG": 0.65,
+    "GOLD": 6.89,
+    "OIL": 6.8,
+    "USD": -0.03,
+    "VIX": 0.67,
+    "UST2Y": -9.0,
+    "UST10Y": -17.0
+   },
+   "runup": {
+    "SP500": -0.99,
+    "NASDAQ": -0.35,
+    "HY": 1.58,
+    "IG": 1.39,
+    "GOLD": 0.29,
+    "OIL": 1.94,
+    "USD": 1.62,
+    "VIX": -1.61,
+    "UST2Y": -5.0,
+    "UST10Y": -8.0
+   },
+   "pctile": {
+    "SP500": 21.6,
+    "NASDAQ": 5.7,
+    "HY": 10.7,
+    "IG": 56.3,
+    "GOLD": 89.6,
+    "OIL": 73.0,
+    "USD": 49.2,
+    "VIX": 62.8,
+    "UST2Y": 26.8,
+    "UST10Y": 22.9
+   },
+   "state": "credit stress"
+  },
+  {
+   "company": "NTL Incorporated",
+   "filing_date": "2002-05-08",
+   "base_close": "2002-05-07",
+   "end_close": "2002-06-06",
+   "fraud_flag": false,
+   "amount_usd_bn": 10.6,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -1.94,
+    "NASDAQ": -1.2,
+    "HY": -0.14,
+    "IG": 1.39,
+    "GOLD": 4.27,
+    "OIL": -6.35,
+    "USD": -2.71,
+    "VIX": 2.22,
+    "UST2Y": -1.0,
+    "UST10Y": -5.0
+   },
+   "runup": {
+    "SP500": -6.74,
+    "NASDAQ": -11.87,
+    "HY": 1.16,
+    "IG": 0.64,
+    "GOLD": 3.69,
+    "OIL": 0.26,
+    "USD": -3.62,
+    "VIX": 2.33,
+    "UST2Y": -37.0,
+    "UST10Y": -16.0
+   },
+   "pctile": {
+    "SP500": 22.5,
+    "NASDAQ": 30.4,
+    "HY": 29.6,
+    "IG": 78.7,
+    "GOLD": 76.0,
+    "OIL": 22.4,
+    "USD": 10.4,
+    "VIX": 76.6,
+    "UST2Y": 46.2,
+    "UST10Y": 42.3
+   },
+   "state": "contained"
+  },
+  {
+   "company": "Adelphia Communications",
+   "filing_date": "2002-06-25",
+   "base_close": "2002-06-24",
+   "end_close": "2002-07-24",
+   "fraud_flag": true,
+   "amount_usd_bn": 18.6,
+   "amount_kind": "debt",
+   "merged": [
+    "WorldCom (2002-07-21)"
+   ],
+   "moves": {
+    "SP500": -15.04,
+    "NASDAQ": -11.65,
+    "HY": -4.74,
+    "IG": 0.23,
+    "GOLD": -3.95,
+    "OIL": 1.51,
+    "USD": -2.49,
+    "VIX": 12.88,
+    "UST2Y": -55.0,
+    "UST10Y": -38.0
+   },
+   "runup": {
+    "SP500": -9.51,
+    "NASDAQ": -13.98,
+    "HY": -0.8,
+    "IG": 1.49,
+    "GOLD": 0.56,
+    "OIL": 1.22,
+    "USD": -4.06,
+    "VIX": 8.75,
+    "UST2Y": -35.0,
+    "UST10Y": -29.0
+   },
+   "pctile": {
+    "SP500": 0.8,
+    "NASDAQ": 3.3,
+    "HY": 1.6,
+    "IG": 41.9,
+    "GOLD": 13.7,
+    "OIL": 51.7,
+    "USD": 11.9,
+    "VIX": 97.8,
+    "UST2Y": 2.5,
+    "UST10Y": 5.5
+   },
+   "state": "severe"
+  },
+  {
+   "company": "NRG Energy",
+   "filing_date": "2003-05-14",
+   "base_close": "2003-05-13",
+   "end_close": "2003-06-12",
+   "fraud_flag": false,
+   "amount_usd_bn": 11.6,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": 5.97,
+    "NASDAQ": 7.4,
+    "HY": 0.98,
+    "IG": 2.4,
+    "GOLD": 0.94,
+    "OIL": 10.56,
+    "USD": -1.92,
+    "VIX": 0.5,
+    "UST2Y": -34.0,
+    "UST10Y": -45.0
+   },
+   "runup": {
+    "SP500": 8.52,
+    "NASDAQ": 13.31,
+    "HY": 3.46,
+    "IG": 2.95,
+    "GOLD": 6.74,
+    "OIL": 1.28,
+    "USD": -5.45,
+    "VIX": -4.53,
+    "UST2Y": -18.0,
+    "UST10Y": -37.0
+   },
+   "pctile": {
+    "SP500": 92.7,
+    "NASDAQ": 90.8,
+    "HY": 61.1,
+    "IG": 94.3,
+    "GOLD": 51.2,
+    "OIL": 84.7,
+    "USD": 17.4,
+    "VIX": 60.9,
+    "UST2Y": 6.5,
+    "UST10Y": 3.3
+   },
+   "state": "contained"
+  },
+  {
+   "company": "Mirant",
+   "filing_date": "2003-07-14",
+   "base_close": "2003-07-11",
+   "end_close": "2003-08-11",
+   "fraud_flag": true,
+   "amount_usd_bn": 11.4,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -1.76,
+    "NASDAQ": -4.18,
+    "HY": -3.05,
+    "IG": -2.74,
+    "GOLD": 4.9,
+    "OIL": 2.33,
+    "USD": 0.07,
+    "VIX": 1.28,
+    "UST2Y": 52.0,
+    "UST10Y": 72.0
+   },
+   "runup": {
+    "SP500": 0.07,
+    "NASDAQ": 5.34,
+    "HY": 0.63,
+    "IG": -1.02,
+    "GOLD": -3.01,
+    "OIL": -3.34,
+    "USD": 3.04,
+    "VIX": -1.74,
+    "UST2Y": 13.0,
+    "UST10Y": 45.0
+   },
+   "pctile": {
+    "SP500": 23.6,
+    "NASDAQ": 16.6,
+    "HY": 4.3,
+    "IG": 3.3,
+    "GOLD": 79.9,
+    "OIL": 54.9,
+    "USD": 51.1,
+    "VIX": 69.2,
+    "UST2Y": 97.4,
+    "UST10Y": 99.5
+   },
+   "state": "severe"
+  },
+  {
+   "company": "Calpine",
+   "filing_date": "2005-12-20",
+   "base_close": "2005-12-19",
+   "end_close": "2006-01-20",
+   "fraud_flag": false,
+   "amount_usd_bn": 22.5,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": 0.12,
+    "NASDAQ": 1.12,
+    "HY": 0.93,
+    "IG": 0.82,
+    "GOLD": 9.91,
+    "OIL": 19.22,
+    "USD": -1.02,
+    "VIX": 3.18,
+    "UST2Y": -1.0,
+    "UST10Y": -8.0
+   },
+   "runup": {
+    "SP500": 1.38,
+    "NASDAQ": 0.1,
+    "HY": 1.41,
+    "IG": 0.51,
+    "GOLD": 3.58,
+    "OIL": 1.78,
+    "USD": -2.19,
+    "VIX": 0.13,
+    "UST2Y": 1.0,
+    "UST10Y": -1.0
+   },
+   "pctile": {
+    "SP500": 37.1,
+    "NASDAQ": 45.8,
+    "HY": 59.0,
+    "IG": 61.7,
+    "GOLD": 96.2,
+    "OIL": 96.6,
+    "USD": 31.0,
+    "VIX": 82.1,
+    "UST2Y": 46.2,
+    "UST10Y": 37.9
+   },
+   "state": "contained"
+  },
+  {
+   "company": "SunEdison",
+   "filing_date": "2016-04-21",
+   "base_close": "2016-04-20",
+   "end_close": "2016-05-19",
+   "fraud_flag": false,
+   "amount_usd_bn": 16.1,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": -2.97,
+    "NASDAQ": -4.76,
+    "HY": -0.25,
+    "IG": 0.13,
+    "GOLD": 0.08,
+    "OIL": 12.97,
+    "USD": 0.85,
+    "VIX": 3.05,
+    "UST2Y": 9.0,
+    "UST10Y": 0.0
+   },
+   "runup": {
+    "SP500": 2.48,
+    "NASDAQ": 2.9,
+    "HY": 1.54,
+    "IG": 1.26,
+    "GOLD": 0.76,
+    "OIL": 6.82,
+    "USD": -0.84,
+    "VIX": -0.51,
+    "UST2Y": -7.0,
+    "UST10Y": -7.0
+   },
+   "pctile": {
+    "SP500": 17.4,
+    "NASDAQ": 14.8,
+    "HY": 27.3,
+    "IG": 38.5,
+    "GOLD": 44.0,
+    "OIL": 89.9,
+    "USD": 65.6,
+    "VIX": 81.4,
+    "UST2Y": 70.6,
+    "UST10Y": 50.4
+   },
+   "state": "contained"
+  },
+  {
+   "company": "Sunnova Energy International",
+   "filing_date": "2025-06-08",
+   "base_close": "2025-06-06",
+   "end_close": "2025-07-09",
+   "fraud_flag": false,
+   "amount_usd_bn": 10.67,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": 4.38,
+    "NASDAQ": 5.54,
+    "HY": 1.26,
+    "IG": 2.04,
+    "GOLD": -0.76,
+    "OIL": 5.88,
+    "USD": -1.73,
+    "VIX": -0.83,
+    "UST2Y": -18.0,
+    "UST10Y": -17.0
+   },
+   "runup": {
+    "SP500": 6.55,
+    "NASDAQ": 10.1,
+    "HY": 1.46,
+    "IG": 0.3,
+    "GOLD": -1.34,
+    "OIL": 11.21,
+    "USD": -0.42,
+    "VIX": -6.78,
+    "UST2Y": 26.0,
+    "UST10Y": 25.0
+   },
+   "pctile": {
+    "SP500": 84.1,
+    "NASDAQ": 82.3,
+    "HY": 69.3,
+    "IG": 90.8,
+    "GOLD": 36.4,
+    "OIL": 69.6,
+    "USD": 19.5,
+    "VIX": 43.0,
+    "UST2Y": 16.6,
+    "UST10Y": 22.9
+   },
+   "state": "contained"
+  }
+ ],
+ "states": {
+  "contained": {
+   "count": 5,
+   "share": 0.556,
+   "range90": [
+    0.297,
+    0.791
+   ],
+   "episodes": [
+    "NTL Incorporated",
+    "NRG Energy",
+    "Calpine",
+    "SunEdison",
+    "Sunnova Energy International"
+   ],
+   "assets": {
+    "SP500": {
+     "mean": 1.11,
+     "min": -2.97,
+     "max": 5.97
+    },
+    "NASDAQ": {
+     "mean": 1.62,
+     "min": -4.76,
+     "max": 7.4
+    },
+    "HY": {
+     "mean": 0.56,
+     "min": -0.25,
+     "max": 1.26
+    },
+    "IG": {
+     "mean": 1.36,
+     "min": 0.13,
+     "max": 2.4
+    },
+    "GOLD": {
+     "mean": 2.89,
+     "min": -0.76,
+     "max": 9.91
+    },
+    "OIL": {
+     "mean": 8.46,
+     "min": -6.35,
+     "max": 19.22
+    },
+    "USD": {
+     "mean": -1.31,
+     "min": -2.71,
+     "max": 0.85
+    },
+    "VIX": {
+     "mean": 1.62,
+     "min": -0.83,
+     "max": 3.18
+    },
+    "UST2Y": {
+     "mean": -9.0,
+     "min": -34.0,
+     "max": 9.0
+    },
+    "UST10Y": {
+     "mean": -15.0,
+     "min": -45.0,
+     "max": 0.0
+    }
+   }
+  },
+  "credit stress": {
+   "count": 2,
+   "share": 0.222,
+   "range90": [
+    0.067,
+    0.492
+   ],
+   "episodes": [
+    "Enron",
+    "Global Crossing"
+   ],
+   "assets": {
+    "SP500": {
+     "mean": -0.38,
+     "min": -2.11,
+     "max": 1.34
+    },
+    "NASDAQ": {
+     "mean": -3.15,
+     "min": -8.82,
+     "max": 2.52
+    },
+    "HY": {
+     "mean": -1.15,
+     "min": -1.64,
+     "max": -0.65
+    },
+    "IG": {
+     "mean": -0.31,
+     "min": -1.27,
+     "max": 0.65
+    },
+    "GOLD": {
+     "mean": 4.36,
+     "min": 1.83,
+     "max": 6.89
+    },
+    "OIL": {
+     "mean": 7.44,
+     "min": 6.8,
+     "max": 8.08
+    },
+    "USD": {
+     "mean": -0.16,
+     "min": -0.29,
+     "max": -0.03
+    },
+    "VIX": {
+     "mean": -0.23,
+     "min": -1.13,
+     "max": 0.67
+    },
+    "UST2Y": {
+     "mean": 14.5,
+     "min": -9.0,
+     "max": 38.0
+    },
+    "UST10Y": {
+     "mean": 12.5,
+     "min": -17.0,
+     "max": 42.0
+    }
+   }
+  },
+  "severe": {
+   "count": 2,
+   "share": 0.222,
+   "range90": [
+    0.067,
+    0.492
+   ],
+   "episodes": [
+    "Adelphia Communications",
+    "Mirant"
+   ],
+   "assets": {
+    "SP500": {
+     "mean": -8.4,
+     "min": -15.04,
+     "max": -1.76
+    },
+    "NASDAQ": {
+     "mean": -7.92,
+     "min": -11.65,
+     "max": -4.18
+    },
+    "HY": {
+     "mean": -3.9,
+     "min": -4.74,
+     "max": -3.05
+    },
+    "IG": {
+     "mean": -1.26,
+     "min": -2.74,
+     "max": 0.23
+    },
+    "GOLD": {
+     "mean": 0.48,
+     "min": -3.95,
+     "max": 4.9
+    },
+    "OIL": {
+     "mean": 1.92,
+     "min": 1.51,
+     "max": 2.33
+    },
+    "USD": {
+     "mean": -1.21,
+     "min": -2.49,
+     "max": 0.07
+    },
+    "VIX": {
+     "mean": 7.08,
+     "min": 1.28,
+     "max": 12.88
+    },
+    "UST2Y": {
+     "mean": -1.5,
+     "min": -55.0,
+     "max": 52.0
+    },
+    "UST10Y": {
+     "mean": 17.0,
+     "min": -38.0,
+     "max": 72.0
+    }
+   }
+  }
+ },
+ "pooled": {
+  "SP500": {
+   "mean": -1.33,
+   "median": -1.76,
+   "min": -15.04,
+   "max": 5.97,
+   "bench_mean": 0.66,
+   "bench_p5": -7.42,
+   "bench_p95": 6.87,
+   "mean_pctile": 39.0,
+   "runup_mean": 1.03
+  },
+  "NASDAQ": {
+   "mean": -1.56,
+   "median": -1.2,
+   "min": -11.65,
+   "max": 7.4,
+   "bench_mean": 0.9,
+   "bench_p5": -9.46,
+   "bench_p95": 9.23,
+   "mean_pctile": 38.7,
+   "runup_mean": 2.2
+  },
+  "HY": {
+   "mean": -0.81,
+   "median": -0.25,
+   "min": -4.74,
+   "max": 1.26,
+   "bench_mean": 0.48,
+   "bench_p5": -2.8,
+   "bench_p95": 3.43,
+   "mean_pctile": 31.5,
+   "runup_mean": 1.47
+  },
+  "IG": {
+   "mean": 0.41,
+   "median": 0.65,
+   "min": -2.74,
+   "max": 2.4,
+   "bench_mean": 0.38,
+   "bench_p5": -2.28,
+   "bench_p95": 2.52,
+   "mean_pctile": 52.9,
+   "runup_mean": 0.69
+  },
+  "GOLD": {
+   "mean": 2.68,
+   "median": 1.83,
+   "min": -3.95,
+   "max": 9.91,
+   "bench_mean": 0.97,
+   "bench_p5": -6.72,
+   "bench_p95": 9.13,
+   "mean_pctile": 60.6,
+   "runup_mean": 1.03
+  },
+  "OIL": {
+   "mean": 6.78,
+   "median": 6.8,
+   "min": -6.35,
+   "max": 19.22,
+   "bench_mean": 1.01,
+   "bench_p5": -16.07,
+   "bench_p95": 17.0,
+   "mean_pctile": 68.9,
+   "runup_mean": 1.44
+  },
+  "USD": {
+   "mean": -1.03,
+   "median": -1.02,
+   "min": -2.71,
+   "max": 0.85,
+   "bench_mean": 0.01,
+   "bench_p5": -3.64,
+   "bench_p95": 3.44,
+   "mean_pctile": 33.4,
+   "runup_mean": -1.2
+  },
+  "VIX": {
+   "mean": 2.42,
+   "median": 1.28,
+   "min": -1.13,
+   "max": 12.88,
+   "bench_mean": -0.0,
+   "bench_p5": -7.56,
+   "bench_p95": 8.46,
+   "mean_pctile": 68.1,
+   "runup_mean": -1.52
+  },
+  "UST2Y": {
+   "mean": -2.11,
+   "median": -1.0,
+   "min": -55.0,
+   "max": 52.0,
+   "bench_mean": -0.0,
+   "bench_p5": -39.0,
+   "bench_p95": 39.0,
+   "mean_pctile": 45.3,
+   "runup_mean": -2.44
+  },
+  "UST10Y": {
+   "mean": -1.78,
+   "median": -8.0,
+   "min": -45.0,
+   "max": 72.0,
+   "bench_mean": -0.07,
+   "bench_p5": -39.0,
+   "bench_p95": 43.6,
+   "mean_pctile": 42.1,
+   "runup_mean": 2.22
+  }
+ }
+}
