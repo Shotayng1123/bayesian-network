@@ -1,3 +1,4 @@
 data/
 __pycache__/
 mac_strict/work/O.csv
+mac_strict/run*/work/O.csv

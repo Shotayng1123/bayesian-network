@@ -60,6 +60,9 @@ Last updated: 21 December 2026.
 - **Strict run of the MAC paper's steps** on the corrected data:
   `neocloud/mac_strict/README.md`. Result: 24 links; Nebius has no outgoing
   link, so the graph passes a Nebius shock to nothing.
+- **Four runs of the strict method** compared in
+  `neocloud/mac_strict/runs_comparison.md`: 11 of 35 linked pairs are the
+  same in all four; Nebius reaches at most CoreWeave.
 - Stages 6 to 10 (analog episodes, edge grading, estimated probabilities,
   replay, comparison) not started.
 

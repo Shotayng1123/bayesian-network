@@ -35,7 +35,7 @@ input{width:84px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;
 <div id="shOut"></div>
 <p class="sub">Each number is the move passed down the arrows, using strengths fitted on 430 trading days (each box regressed on the boxes pointing into it). The paper's method ends at the graph; these strengths are an addition so the graph can be read in numbers. They describe ordinary days, not a default.</p></section>
 <section class="card"><h2>3. Every link and where it came from</h2><div style="overflow-x:auto"><table id="et"></table></div>
-<p class="sub" style="margin-top:8px">"Found by" counts how many of five standard algorithms found any link between the pair. A t-statistic below 2 in size means the fitted strength cannot be told apart from zero.</p></section>
+<p class="sub" style="margin-top:8px">"Found by" counts how many of five standard algorithms found any link between the pair. A t-statistic below 2 in size means the fitted strength cannot be told apart from zero. The last two columns count the four repeat runs of the whole method: in how many this link appears with this direction, and in how many it appears reversed. The graph drawn above is run 1.</p></section>
 </main><script>
 const D=__DATA__,g=D.g,NS="http://www.w3.org/2000/svg";let sel="NBIS";const shockBy={};
 const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
@@ -69,11 +69,11 @@ function shock(){
   vals.sort((a,b)=>g.layer[a.v]-g.layer[b.v]).forEach(o=>{const u=D.unit[o.v],tr=h("tr");tr.appendChild(h("td",{},D.name[o.v]));tr.appendChild(h("td",{},u));tr.appendChild(h("td",{class:"num"},fmt(o.x)));
     const td=h("td",{class:"barcell"});const b=h("span",{class:"bar "+(o.x>=0?"p":"m"),title:D.name[o.v]+": "+fmt(o.x)+" "+u});b.style.width=Math.max(1,Math.round(220*Math.abs(o.x)/(mx[u]||1)))+"px";td.appendChild(b);tr.appendChild(td);t.appendChild(tr)});
   out.appendChild(t);out.appendChild(h("p",{class:"sub",style:"margin-top:8px"},"Bars are scaled within each unit (%, bp, pts). Blue is a rise, red a fall."))}
-function table(){const t=document.getElementById("et");t.textContent="";const hr=h("tr");["Link","Where it came from","Chosen algorithm said"].forEach(x=>hr.appendChild(h("th",{},x)));["Found by (of 5)","Strength","t"].forEach(x=>hr.appendChild(h("th",{class:"num"},x)));t.appendChild(hr);
-  g.edges.forEach(e=>{const tr=h("tr");tr.appendChild(h("td",{},e.from+" \u2192 "+e.to));tr.appendChild(h("td",{},e.basis));tr.appendChild(h("td",{},e.fci));tr.appendChild(h("td",{class:"num"},String(e.n_alg)));tr.appendChild(h("td",{class:"num"},fmt(e.coef,3)));tr.appendChild(h("td",{class:"num"},fmt(e.t,1)+(Math.abs(e.t)<2?" weak":"")));t.appendChild(tr)})}
+function table(){const t=document.getElementById("et");t.textContent="";const hr=h("tr");["Link","Where it came from","Chosen algorithm said"].forEach(x=>hr.appendChild(h("th",{},x)));["Found by (of 5)","Strength","t","Same link in runs","Reversed in runs"].forEach(x=>hr.appendChild(h("th",{class:"num"},x)));t.appendChild(hr);
+  g.edges.forEach(e=>{const tr=h("tr");tr.appendChild(h("td",{},e.from+" \u2192 "+e.to));tr.appendChild(h("td",{},e.basis));tr.appendChild(h("td",{},e.fci));tr.appendChild(h("td",{class:"num"},String(e.n_alg)));tr.appendChild(h("td",{class:"num"},fmt(e.coef,3)));tr.appendChild(h("td",{class:"num"},fmt(e.t,1)+(Math.abs(e.t)<2?" weak":"")));tr.appendChild(h("td",{class:"num"},e.same+" of "+g.n_runs));tr.appendChild(h("td",{class:"num"},String(e.rev)));t.appendChild(tr)})}
 function render(){draw();shock()}
 document.getElementById("shock").addEventListener("change",ev=>{const x=parseFloat(ev.target.value);shockBy[sel]=isFinite(x)?x:0;shock()});
 const anc=g.V.filter(v=>g.descendants[v].includes("NBIS"));
-document.getElementById("headline").textContent="Nebius sits at the end of the chain. "+anc.length+" boxes can move Nebius, and Nebius moves none. Read literally, a Nebius default would change no other price. The data used contain no default, so this shows the limit of the method on this question, not that a default would be harmless.";
+document.getElementById("headline").textContent="Nebius sits at the end of the chain. "+anc.length+" boxes can move Nebius, and Nebius moves none. Read literally, a Nebius default would change no other price. In four runs of the method, Nebius moved nothing in three and only CoreWeave in one. The data used contain no default, so this shows the limit of the method on this question, not that a default would be harmless.";
 table();render();window.__g=g;
 </script></body></html>

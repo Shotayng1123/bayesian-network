@@ -66,6 +66,33 @@ order, explanations, no cycles, do not omit variables).
   run noticed the table had too few rows for its date range. That led to
   finding and fixing a date error in the download script.
 
+## Four runs of the whole method
+
+The method was run three more times (`run2/`, `run3/`, `run4/`) on the same
+data. As the paper's "random seeds" imply, each run drew its own five sample
+rows; everything else was identical. Full tables: `runs_comparison.md`
+(built by `compare_runs.py`).
+
+- **Nebius never reaches the broad market.** In three runs nothing is
+  downstream of Nebius. In one run it moves CoreWeave only. In no run does
+  it reach the S&P 500, the Nasdaq, credit or Treasuries.
+- **About a third of the links are stable.** 35 pairs of variables are
+  linked in at least one run. 17 are linked in all four. 11 are linked in
+  all four with the same direction.
+- **Directions flip between runs.** Six pairs are linked in every run but
+  point both ways across runs, including CoreWeave and Nebius.
+- **The algorithm choice flipped once.** In all four runs the proposer
+  argued FCI and the challenger Exact Search. Three judges chose FCI and
+  one chose Exact Search. That one run started from a data graph of 29
+  links, where the others started from 16.
+- **The challenger won every time.** In all four graph debates the judge
+  picked the second speaker's graph.
+- **The agents overrode the data on Nebius in the one run where the data
+  pointed outward.** Run 3's data graph had NBIS -> NASDAQ. The final
+  graph has NASDAQ -> NBIS.
+- **The link the challenger added in run 1 is not stable.** HY -> CRWV
+  appears in two of four runs.
+
 ## Added after the paper's last step
 
 `analyse_final_graph.py` checks the graph for cycles, compares every link
@@ -77,4 +104,3 @@ method stops at the graph; these are additions so it can be read.
 ## Not done
 
 - The independence tests the graph judge proposed for its own links.
-- Repeat runs to measure how often each link appears.

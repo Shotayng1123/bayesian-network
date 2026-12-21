@@ -1,0 +1,48 @@
+# Raw output of causallearn.search.ScoreBased.ExactSearch.bic_exact_search(X)
+# dag_est: numpy matrix, dag_est[i, j] = 1 means variable i -> variable j
+# variable order: NBIS,CRWV,NVDA,SOX,NASDAQ,SP500,HY,IG,GOLD,BRENT,USD,VIX,UST2Y,UST10Y
+# search_stats: {'n_parent_graphs_entries': 2847, 'while_iter': 7776, 'for_iter': 59813, 'n_closed': 7776, 'max_n_opened': 3876}
+0,1,0,0,1,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,1,0,0,0,0
+1,0,1,0,1,0,0,0,1,0,0,0,0,0
+0,1,1,0,0,0,0,0,0,1,0,0,0,0
+0,0,0,1,1,0,1,1,0,0,0,0,0,0
+0,0,1,1,0,0,0,0,0,0,0,0,0,1
+0,0,0,0,0,0,1,0,0,1,0,0,0,1
+0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,1,0,0,0,1,0
+0,0,0,0,1,1,1,0,0,0,0,0,1,0
+0,0,0,0,0,0,0,1,0,0,0,0,0,1
+0,0,0,0,0,0,0,0,0,1,0,0,0,0
+# Directed edges read off the matrix (parent -> child):
+NBIS --> CRWV
+NBIS --> NASDAQ
+NVDA --> BRENT
+SOX --> NBIS
+SOX --> NVDA
+SOX --> NASDAQ
+SOX --> GOLD
+NASDAQ --> CRWV
+NASDAQ --> NVDA
+NASDAQ --> BRENT
+SP500 --> SOX
+SP500 --> NASDAQ
+SP500 --> HY
+SP500 --> IG
+HY --> NVDA
+HY --> SOX
+HY --> UST10Y
+IG --> HY
+IG --> BRENT
+IG --> UST10Y
+USD --> GOLD
+USD --> UST2Y
+VIX --> NASDAQ
+VIX --> SP500
+VIX --> HY
+VIX --> UST2Y
+UST2Y --> IG
+UST2Y --> UST10Y
+UST10Y --> BRENT

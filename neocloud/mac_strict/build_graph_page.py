@@ -12,6 +12,12 @@ UNIT = {v: "%" for v in g["V"]}; UNIT.update({"VIX": "pts", "UST2Y": "bp", "UST1
 def grp(b):
     return 0 if b.startswith("Data, same") else 2 if b.startswith("Agents only") else 1
 for e in g["edges"]: e["g"] = grp(e["basis"])
+rc = json.load(open(os.path.join(H, "runs_comparison.json")))
+finals = [set(tuple(e) for e in v["final"]) for v in rc.values()]
+for e in g["edges"]:
+    e["same"] = sum((e["from"], e["to"]) in f for f in finals)
+    e["rev"] = sum((e["to"], e["from"]) in f for f in finals)
+g["n_runs"] = len(finals)
 data = {"g": g, "pos": POS, "name": NAME, "unit": UNIT}
 html = open(os.path.join(H, "graph_template.html"), encoding="utf8").read()
 html = html.replace("__DATA__", json.dumps(data)).replace("__BUILT__", datetime.date.today().strftime("%-d %B %Y"))
