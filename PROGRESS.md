@@ -1,0 +1,51 @@
+# Progress
+
+Last updated: 21 December 2026.
+
+## Done
+
+- **Design document, revision 2.7** (49 pages). Sections: classifying the
+  question, constructing the network, computing answers, factor-to-index
+  P&L, data sources and licences, hedges, validation by episode replay,
+  pitfall review, worked examples, build plan, and an appendix describing
+  the skill zip (v0.1.4).
+- **Case study v2**: US-Iran to the Nikkei 225 (22 pages).
+- **Research-format versions** of both documents, with company names,
+  personal names, department initials and product names removed
+  (20 December 2026).
+- **First network accepted as the model for further cases** (18 December
+  2026): US-Iran conflict to the Nikkei 225, one-month horizon. It runs as a
+  prototype outside the zip and is not validated or approved for use.
+- **Literature check on multi-agent causal discovery and on the instability
+  of LLM causal reasoning** (20 to 21 December 2026). See
+  `references/README.md`.
+
+## Design position as of revision 2.7
+
+- The network is split at the market-factor layer. Factor to index uses
+  pricing identities and measured exposures only. Root to factor is where
+  the uncertainty is.
+- Root-to-factor links come from an offline path-discovery engine with six
+  agents (analog historian, news and research reader, market-pricing
+  analyst, mechanism economist, red team, citation verifier). Agents
+  propose; each edge is graded A to D by rule on its evidence. Grade D
+  ("LLM reasoning only") is excluded.
+- Probabilities are counted by code from past cases. Agents do not set
+  them.
+- The six-agent engine is a design proposal. Whether it beats a single
+  well-prompted agent is to be tested in the episode replays.
+
+## In progress
+
+- **Second concrete case: "what if a neocloud company defaults?"**, built
+  with the MAC multi-agent approach as the starting framework. Plan in
+  `plans/neocloud_default_mac_plan.md`. Nothing has been run yet.
+
+## Open
+
+- The tool's code and the skill zip are not in this repository.
+- The Word documents are not in this repository.
+- Two papers found on 21 December (Wu et al. 2025; Patel et al. 2026) are
+  not yet cited in the design document.
+- Decisions needed before the neocloud case can start are listed at the
+  end of the plan.
