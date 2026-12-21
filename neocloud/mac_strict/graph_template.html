@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebius case: network from multi-agent causal discovery</title>
+<style>
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--c0:#257de0;--c1:#f47230;--c2:#00b894;--pos:#257de0;--neg:#ec4647;--sel:#6a4ce2;--warnbg:#fff6df;--warnbd:#e0b040;--chip:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--c0:#338ced;--c1:#e76624;--c2:#00a888;--pos:#338ced;--neg:#eb6263;--sel:#9887ef;--warnbg:#2c2410;--warnbd:#8a6a1a;--chip:#262626}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 10px}.sub{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px 18px;margin:16px 0;min-width:0}
+.banner{background:var(--warnbg);border:1px solid var(--warnbd);border-radius:10px;padding:12px 16px;margin:14px 0}.banner b{display:block}
+#dia{overflow-x:auto}#dia svg{display:block;width:100%;min-width:820px;height:auto}
+.n rect{fill:var(--surface);stroke:var(--axis);stroke-width:1.2;cursor:pointer}.n.sel rect{stroke:var(--sel);stroke-width:3}.n.down rect{fill:var(--chip)}
+.n text{fill:var(--ink);font-size:12.5px;font-weight:600;pointer-events:none}.n text.s{fill:var(--ink2);font-size:10.5px;font-weight:400}
+.e{fill:none;stroke-width:1.7;opacity:.85}.e.g0{stroke:var(--c0)}.e.g1{stroke:var(--c1);stroke-dasharray:7 4}.e.g2{stroke:var(--c2);stroke-dasharray:2 4}.e.dim{opacity:.18}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink2);font-size:12.5px;margin:6px 0}.legend svg{width:34px;height:8px;display:inline-block;vertical-align:middle;margin-right:6px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}th{color:var(--ink2);font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+input{width:84px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:right}
+.bar{display:inline-block;height:10px;border-radius:3px;vertical-align:middle}.bar.p{background:var(--pos)}.bar.m{background:var(--neg)}
+.barcell{width:240px}.big{font-size:20px;font-weight:600;margin:6px 0 10px}
+.n:focus-visible rect,input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+</style></head><body><main>
+<h1>Nebius case: the network from multi-agent causal discovery</h1>
+<p class="sub">Built __BUILT__ by following the MAC paper's steps (Le, Xia, Chen, arXiv 2407.15073). Click a box to see what it moves.</p>
+<div class="banner"><b>What this graph says about a Nebius default</b><span id="headline"></span></div>
+<section class="card"><h2>1. The graph the method produced</h2>
+<p class="sub">Arrows run from cause to effect. Line style shows where each link came from.</p>
+<div class="legend">
+<span><svg viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" class="e g0"/></svg>Found in the data, same direction (<b id="k0"></b>)</span>
+<span><svg viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" class="e g1"/></svg>Link found in the data, direction set or reversed by the agents (<b id="k1"></b>)</span>
+<span><svg viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" class="e g2"/></svg>Added by the agents, not in the algorithm's output (<b id="k2"></b>)</span></div>
+<div id="dia"></div></section>
+<section class="card"><h2 id="shTitle">2. If this box moves</h2>
+<p>Size of the move: <input id="shock" type="number" step="1" aria-label="Size of the move"> <span id="shUnit"></span></p>
+<div id="shOut"></div>
+<p class="sub">Each number is the move passed down the arrows, using strengths fitted on 430 trading days (each box regressed on the boxes pointing into it). The paper's method ends at the graph; these strengths are an addition so the graph can be read in numbers. They describe ordinary days, not a default.</p></section>
+<section class="card"><h2>3. Every link and where it came from</h2><div style="overflow-x:auto"><table id="et"></table></div>
+<p class="sub" style="margin-top:8px">"Found by" counts how many of five standard algorithms found any link between the pair. A t-statistic below 2 in size means the fitted strength cannot be told apart from zero.</p></section>
+</main><script>
+const D=__DATA__,g=D.g,NS="http://www.w3.org/2000/svg";let sel="NBIS";const shockBy={};
+const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const h=(t,a,x)=>{const e=document.createElement(t);for(const k in(a||{}))e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const fmt=(v,d=2)=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(d);
+const W=118,HH=44,X=l=>20+l*128,cnt=[0,0,0];g.edges.forEach(e=>cnt[e.g]++);
+["k0","k1","k2"].forEach((k,i)=>document.getElementById(k).textContent=cnt[i]+" of "+g.edges.length);
+const defShock=v=>D.unit[v]==="%"?-10:D.unit[v]==="bp"?10:5;
+function draw(){
+  const box=document.getElementById("dia");box.textContent="";
+  const svg=el("svg",{viewBox:"0 0 1170 400",role:"img","aria-label":"Causal graph of 14 market variables"});
+  const defs=el("defs");[0,1,2].forEach(i=>{const m=el("marker",{id:"a"+i,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto"});m.appendChild(el("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--c"+i+")"}));defs.appendChild(m)});svg.appendChild(defs);
+  const down=new Set(g.descendants[sel]);
+  const onPath=e=>(e.from===sel||down.has(e.from))&&down.has(e.to);
+  for(const e of g.edges){const a=D.pos[e.from],b=D.pos[e.to];
+    const x1=X(a[0])+W,y1=a[1]+HH/2,x2=X(b[0])-2,y2=b[1]+HH/2,mx=(x1+x2)/2;
+    svg.appendChild(el("path",{class:"e g"+e.g+(down.size===0||onPath(e)?"":" dim"),d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,"marker-end":"url(#a"+e.g+")"}))}
+  for(const v of g.V){const p=D.pos[v],G=el("g",{class:"n"+(v===sel?" sel":"")+(down.has(v)?" down":""),tabindex:"0",role:"button","aria-label":D.name[v]});
+    G.appendChild(el("rect",{x:X(p[0]),y:p[1],width:W,height:HH,rx:8}));
+    G.appendChild(el("text",{x:X(p[0])+8,y:p[1]+18},v));G.appendChild(el("text",{class:"s",x:X(p[0])+8,y:p[1]+34},D.name[v]));
+    const pick=()=>{sel=v;render()};G.addEventListener("click",pick);G.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});svg.appendChild(G)}
+  box.appendChild(svg)}
+function shock(){
+  if(shockBy[sel]===undefined)shockBy[sel]=defShock(sel);
+  const s=shockBy[sel],inp=document.getElementById("shock");inp.value=s;document.getElementById("shUnit").textContent=D.unit[sel]==="%"?"%":D.unit[sel]==="bp"?"basis points":"points";
+  document.getElementById("shTitle").textContent="2. If "+D.name[sel]+" moves";
+  const out=document.getElementById("shOut");out.textContent="";const ds=g.descendants[sel];
+  if(!ds.length){out.appendChild(h("p",{class:"big"},"Nothing else moves."));out.appendChild(h("p",{},"No arrow leaves "+D.name[sel]+" in this graph, so a change in it is passed to no other box."));return}
+  const vals=ds.map(v=>({v,x:g.total[sel][v]*s}));const t=h("table");const hr=h("tr");["Box","Unit"].forEach(x=>hr.appendChild(h("th",{},x)));hr.appendChild(h("th",{class:"num"},"Move"));hr.appendChild(h("th",{},""));t.appendChild(hr);
+  const mx={};vals.forEach(o=>{const u=D.unit[o.v];mx[u]=Math.max(mx[u]||0,Math.abs(o.x))});
+  vals.sort((a,b)=>g.layer[a.v]-g.layer[b.v]).forEach(o=>{const u=D.unit[o.v],tr=h("tr");tr.appendChild(h("td",{},D.name[o.v]));tr.appendChild(h("td",{},u));tr.appendChild(h("td",{class:"num"},fmt(o.x)));
+    const td=h("td",{class:"barcell"});const b=h("span",{class:"bar "+(o.x>=0?"p":"m"),title:D.name[o.v]+": "+fmt(o.x)+" "+u});b.style.width=Math.max(1,Math.round(220*Math.abs(o.x)/(mx[u]||1)))+"px";td.appendChild(b);tr.appendChild(td);t.appendChild(tr)});
+  out.appendChild(t);out.appendChild(h("p",{class:"sub",style:"margin-top:8px"},"Bars are scaled within each unit (%, bp, pts). Blue is a rise, red a fall."))}
+function table(){const t=document.getElementById("et");t.textContent="";const hr=h("tr");["Link","Where it came from","Chosen algorithm said"].forEach(x=>hr.appendChild(h("th",{},x)));["Found by (of 5)","Strength","t"].forEach(x=>hr.appendChild(h("th",{class:"num"},x)));t.appendChild(hr);
+  g.edges.forEach(e=>{const tr=h("tr");tr.appendChild(h("td",{},e.from+" \u2192 "+e.to));tr.appendChild(h("td",{},e.basis));tr.appendChild(h("td",{},e.fci));tr.appendChild(h("td",{class:"num"},String(e.n_alg)));tr.appendChild(h("td",{class:"num"},fmt(e.coef,3)));tr.appendChild(h("td",{class:"num"},fmt(e.t,1)+(Math.abs(e.t)<2?" weak":"")));t.appendChild(tr)})}
+function render(){draw();shock()}
+document.getElementById("shock").addEventListener("change",ev=>{const x=parseFloat(ev.target.value);shockBy[sel]=isFinite(x)?x:0;shock()});
+const anc=g.V.filter(v=>g.descendants[v].includes("NBIS"));
+document.getElementById("headline").textContent="Nebius sits at the end of the chain. "+anc.length+" boxes can move Nebius, and Nebius moves none. Read literally, a Nebius default would change no other price. The data used contain no default, so this shows the limit of the method on this question, not that a default would be harmless.";
+table();render();window.__g=g;
+</script></body></html>

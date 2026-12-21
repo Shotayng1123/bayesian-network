@@ -8,7 +8,7 @@ and data/links_daily.csv, data/links_weekly.csv (the same plus UST3Y and HYX).
 The data folder is not committed: several series are copyrighted by their
 publishers. This script and docs/data_sheet.md record exactly what was used.
 """
-import csv, datetime as dt, io, json, math, os, subprocess, sys
+import csv, datetime as dt, io, json, math, os, subprocess, sys, zoneinfo
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(HERE, "data", "raw")
@@ -47,11 +47,13 @@ def yahoo(sym):
                        f"?period1={p1}&period2={p2}&interval=1d"))
     r = j["chart"]["result"][0]
     adj = r["indicators"]["adjclose"][0]["adjclose"]
+    tz = zoneinfo.ZoneInfo(r["meta"]["exchangeTimezoneName"])
     out = {}
     for t, v in zip(r["timestamp"], adj):
         if v is not None:
-            d = (dt.datetime.fromtimestamp(t, dt.timezone.utc)
-                 + dt.timedelta(seconds=r["meta"]["gmtoffset"])).date()
+            # Date in the exchange's own time zone. A fixed offset is wrong for part of
+            # the year (daylight saving) and put midnight-stamped bars on the day before.
+            d = dt.datetime.fromtimestamp(t, tz).date()
             out[d] = float(v)
     return out
 

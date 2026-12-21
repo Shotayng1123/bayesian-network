@@ -1,0 +1,737 @@
+{
+ "V": [
+  "NBIS",
+  "CRWV",
+  "NVDA",
+  "SOX",
+  "NASDAQ",
+  "SP500",
+  "HY",
+  "IG",
+  "GOLD",
+  "BRENT",
+  "USD",
+  "VIX",
+  "UST2Y",
+  "UST10Y"
+ ],
+ "edges": [
+  {
+   "edge": "UST2Y -> UST10Y",
+   "from": "UST2Y",
+   "to": "UST10Y",
+   "basis": "Data, same direction",
+   "fci": "UST2Y o-> UST10Y",
+   "n_alg": 5,
+   "coef": 0.7025,
+   "t": 26.3
+  },
+  {
+   "edge": "BRENT -> UST10Y",
+   "from": "BRENT",
+   "to": "UST10Y",
+   "basis": "Data link, direction reversed by agents",
+   "fci": "UST10Y --> BRENT",
+   "n_alg": 5,
+   "coef": 0.1316,
+   "t": 2.9
+  },
+  {
+   "edge": "UST2Y -> USD",
+   "from": "UST2Y",
+   "to": "USD",
+   "basis": "Data link, direction undetermined; chosen by agents",
+   "fci": "USD o-o UST2Y",
+   "n_alg": 5,
+   "coef": 0.0356,
+   "t": 10.9
+  },
+  {
+   "edge": "USD -> GOLD",
+   "from": "USD",
+   "to": "GOLD",
+   "basis": "Data, same direction",
+   "fci": "USD o-> GOLD",
+   "n_alg": 5,
+   "coef": -1.8562,
+   "t": -9.6
+  },
+  {
+   "edge": "UST10Y -> GOLD",
+   "from": "UST10Y",
+   "to": "GOLD",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 0,
+   "coef": -0.0108,
+   "t": -0.7
+  },
+  {
+   "edge": "UST2Y -> SP500",
+   "from": "UST2Y",
+   "to": "SP500",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 1,
+   "coef": 0.0359,
+   "t": 3.6
+  },
+  {
+   "edge": "SP500 -> NVDA",
+   "from": "SP500",
+   "to": "NVDA",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 1,
+   "coef": 2.0379,
+   "t": 22.4
+  },
+  {
+   "edge": "NVDA -> SOX",
+   "from": "NVDA",
+   "to": "SOX",
+   "basis": "Data link marked as hidden common cause; direction by agents",
+   "fci": "NVDA <-> SOX",
+   "n_alg": 5,
+   "coef": 0.3272,
+   "t": 8.1
+  },
+  {
+   "edge": "NVDA -> NASDAQ",
+   "from": "NVDA",
+   "to": "NASDAQ",
+   "basis": "Data link, direction reversed by agents",
+   "fci": "NASDAQ --> NVDA",
+   "n_alg": 5,
+   "coef": 0.0476,
+   "t": 6.8
+  },
+  {
+   "edge": "SP500 -> SOX",
+   "from": "SP500",
+   "to": "SOX",
+   "basis": "Data link marked as hidden common cause; direction by agents",
+   "fci": "SOX <-> SP500",
+   "n_alg": 5,
+   "coef": 1.5625,
+   "t": 13.9
+  },
+  {
+   "edge": "SP500 -> NASDAQ",
+   "from": "SP500",
+   "to": "NASDAQ",
+   "basis": "Data, same direction",
+   "fci": "SP500 --> NASDAQ",
+   "n_alg": 5,
+   "coef": 0.9975,
+   "t": 45.8
+  },
+  {
+   "edge": "SOX -> NASDAQ",
+   "from": "SOX",
+   "to": "NASDAQ",
+   "basis": "Data, same direction",
+   "fci": "SOX --> NASDAQ",
+   "n_alg": 5,
+   "coef": 0.0865,
+   "t": 11.1
+  },
+  {
+   "edge": "SP500 -> VIX",
+   "from": "SP500",
+   "to": "VIX",
+   "basis": "Data, same direction",
+   "fci": "SP500 --> VIX",
+   "n_alg": 5,
+   "coef": -2.3209,
+   "t": -13.7
+  },
+  {
+   "edge": "NASDAQ -> VIX",
+   "from": "NASDAQ",
+   "to": "VIX",
+   "basis": "Data link, direction reversed by agents",
+   "fci": "VIX o-> NASDAQ",
+   "n_alg": 5,
+   "coef": 0.3944,
+   "t": 3.1
+  },
+  {
+   "edge": "SP500 -> HY",
+   "from": "SP500",
+   "to": "HY",
+   "basis": "Data link marked as hidden common cause; direction by agents",
+   "fci": "SP500 <-> HY",
+   "n_alg": 5,
+   "coef": 0.1783,
+   "t": 10.6
+  },
+  {
+   "edge": "VIX -> HY",
+   "from": "VIX",
+   "to": "HY",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 3,
+   "coef": -0.0309,
+   "t": -3.7
+  },
+  {
+   "edge": "UST2Y -> HY",
+   "from": "UST2Y",
+   "to": "HY",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 2,
+   "coef": -0.017,
+   "t": -11.1
+  },
+  {
+   "edge": "UST2Y -> IG",
+   "from": "UST2Y",
+   "to": "IG",
+   "basis": "Data, same direction",
+   "fci": "UST2Y --> IG",
+   "n_alg": 5,
+   "coef": 0.0135,
+   "t": 6.7
+  },
+  {
+   "edge": "UST10Y -> IG",
+   "from": "UST10Y",
+   "to": "IG",
+   "basis": "Data, same direction",
+   "fci": "UST10Y --> IG",
+   "n_alg": 5,
+   "coef": -0.0678,
+   "t": -28.9
+  },
+  {
+   "edge": "HY -> IG",
+   "from": "HY",
+   "to": "IG",
+   "basis": "Data, same direction",
+   "fci": "HY --> IG",
+   "n_alg": 5,
+   "coef": 0.5897,
+   "t": 27.3
+  },
+  {
+   "edge": "SOX -> CRWV",
+   "from": "SOX",
+   "to": "CRWV",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 0,
+   "coef": 1.1805,
+   "t": 10.5
+  },
+  {
+   "edge": "SOX -> NBIS",
+   "from": "SOX",
+   "to": "NBIS",
+   "basis": "Data, same direction",
+   "fci": "SOX --> NBIS",
+   "n_alg": 5,
+   "coef": 0.7378,
+   "t": 8.7
+  },
+  {
+   "edge": "HY -> CRWV",
+   "from": "HY",
+   "to": "CRWV",
+   "basis": "Agents only (no link in the chosen algorithm's output)",
+   "fci": "none",
+   "n_alg": 0,
+   "coef": 0.1395,
+   "t": 0.1
+  },
+  {
+   "edge": "CRWV -> NBIS",
+   "from": "CRWV",
+   "to": "NBIS",
+   "basis": "Data link, direction reversed by agents",
+   "fci": "NBIS --> CRWV",
+   "n_alg": 5,
+   "coef": 0.4887,
+   "t": 13.1
+  }
+ ],
+ "layer": {
+  "UST2Y": 0,
+  "SP500": 1,
+  "NVDA": 2,
+  "SOX": 3,
+  "NASDAQ": 4,
+  "VIX": 5,
+  "HY": 6,
+  "CRWV": 7,
+  "NBIS": 8,
+  "BRENT": 0,
+  "UST10Y": 1,
+  "IG": 7,
+  "USD": 1,
+  "GOLD": 2
+ },
+ "descendants": {
+  "NBIS": [],
+  "CRWV": [
+   "NBIS"
+  ],
+  "NVDA": [
+   "CRWV",
+   "HY",
+   "IG",
+   "NASDAQ",
+   "NBIS",
+   "SOX",
+   "VIX"
+  ],
+  "SOX": [
+   "CRWV",
+   "HY",
+   "IG",
+   "NASDAQ",
+   "NBIS",
+   "VIX"
+  ],
+  "NASDAQ": [
+   "CRWV",
+   "HY",
+   "IG",
+   "NBIS",
+   "VIX"
+  ],
+  "SP500": [
+   "CRWV",
+   "HY",
+   "IG",
+   "NASDAQ",
+   "NBIS",
+   "NVDA",
+   "SOX",
+   "VIX"
+  ],
+  "HY": [
+   "CRWV",
+   "IG",
+   "NBIS"
+  ],
+  "IG": [],
+  "GOLD": [],
+  "BRENT": [
+   "GOLD",
+   "IG",
+   "UST10Y"
+  ],
+  "USD": [
+   "GOLD"
+  ],
+  "VIX": [
+   "CRWV",
+   "HY",
+   "IG",
+   "NBIS"
+  ],
+  "UST2Y": [
+   "CRWV",
+   "GOLD",
+   "HY",
+   "IG",
+   "NASDAQ",
+   "NBIS",
+   "NVDA",
+   "SOX",
+   "SP500",
+   "USD",
+   "UST10Y",
+   "VIX"
+  ],
+  "UST10Y": [
+   "GOLD",
+   "IG"
+  ]
+ },
+ "dropped_cmd": [
+  "SOX -> GOLD"
+ ],
+ "fit": {
+  "NBIS": {
+   "r2": 0.54,
+   "coef": {
+    "SOX": 0.7378,
+    "CRWV": 0.4887
+   },
+   "t": {
+    "SOX": 8.7,
+    "CRWV": 13.1
+   }
+  },
+  "CRWV": {
+   "r2": 0.28,
+   "coef": {
+    "SOX": 1.1805,
+    "HY": 0.1395
+   },
+   "t": {
+    "SOX": 10.5,
+    "HY": 0.1
+   }
+  },
+  "NVDA": {
+   "r2": 0.54,
+   "coef": {
+    "SP500": 2.0379
+   },
+   "t": {
+    "SP500": 22.4
+   }
+  },
+  "SOX": {
+   "r2": 0.68,
+   "coef": {
+    "NVDA": 0.3272,
+    "SP500": 1.5625
+   },
+   "t": {
+    "NVDA": 8.1,
+    "SP500": 13.9
+   }
+  },
+  "NASDAQ": {
+   "r2": 0.96,
+   "coef": {
+    "NVDA": 0.0476,
+    "SP500": 0.9975,
+    "SOX": 0.0865
+   },
+   "t": {
+    "NVDA": 6.8,
+    "SP500": 45.8,
+    "SOX": 11.1
+   }
+  },
+  "SP500": {
+   "r2": 0.03,
+   "coef": {
+    "UST2Y": 0.0359
+   },
+   "t": {
+    "UST2Y": 3.6
+   }
+  },
+  "HY": {
+   "r2": 0.72,
+   "coef": {
+    "SP500": 0.1783,
+    "VIX": -0.0309,
+    "UST2Y": -0.017
+   },
+   "t": {
+    "SP500": 10.6,
+    "VIX": -3.7,
+    "UST2Y": -11.1
+   }
+  },
+  "IG": {
+   "r2": 0.9,
+   "coef": {
+    "UST2Y": 0.0135,
+    "UST10Y": -0.0678,
+    "HY": 0.5897
+   },
+   "t": {
+    "UST2Y": 6.7,
+    "UST10Y": -28.9,
+    "HY": 27.3
+   }
+  },
+  "GOLD": {
+   "r2": 0.2,
+   "coef": {
+    "USD": -1.8562,
+    "UST10Y": -0.0108
+   },
+   "t": {
+    "USD": -9.6,
+    "UST10Y": -0.7
+   }
+  },
+  "USD": {
+   "r2": 0.22,
+   "coef": {
+    "UST2Y": 0.0356
+   },
+   "t": {
+    "UST2Y": 10.9
+   }
+  },
+  "VIX": {
+   "r2": 0.82,
+   "coef": {
+    "SP500": -2.3209,
+    "NASDAQ": 0.3944
+   },
+   "t": {
+    "SP500": -13.7,
+    "NASDAQ": 3.1
+   }
+  },
+  "UST10Y": {
+   "r2": 0.66,
+   "coef": {
+    "UST2Y": 0.7025,
+    "BRENT": 0.1316
+   },
+   "t": {
+    "UST2Y": 26.3,
+    "BRENT": 2.9
+   }
+  }
+ },
+ "total": {
+  "NBIS": {
+   "NBIS": 1.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": 0.0,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "CRWV": {
+   "NBIS": 0.4887,
+   "CRWV": 1.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": 0.0,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "NVDA": {
+   "NBIS": 0.43012,
+   "CRWV": 0.38615,
+   "NVDA": 1.0,
+   "SOX": 0.32722,
+   "NASDAQ": 0.07587,
+   "SP500": 0.0,
+   "HY": -0.00092,
+   "IG": -0.00054,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": 0.02993,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "SOX": {
+   "NBIS": 1.3146,
+   "CRWV": 1.18035,
+   "NVDA": 0.0,
+   "SOX": 1.0,
+   "NASDAQ": 0.08652,
+   "SP500": 0.0,
+   "HY": -0.00105,
+   "IG": -0.00062,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": 0.03412,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "NASDAQ": {
+   "NBIS": -0.00083,
+   "CRWV": -0.0017,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 1.0,
+   "SP500": 0.0,
+   "HY": -0.01217,
+   "IG": -0.00718,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": 0.39444,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "SP500": {
+   "NBIS": 2.94689,
+   "CRWV": 2.66447,
+   "NVDA": 2.03793,
+   "SOX": 2.22939,
+   "NASDAQ": 1.28729,
+   "SP500": 1.0,
+   "HY": 0.23424,
+   "IG": 0.13814,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -1.81318,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "HY": {
+   "NBIS": 0.06818,
+   "CRWV": 0.13952,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 1.0,
+   "IG": 0.58973,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "IG": {
+   "NBIS": 0.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": 1.0,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "GOLD": {
+   "NBIS": 0.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": 0.0,
+   "GOLD": 1.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "BRENT": {
+   "NBIS": 0.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": -0.00893,
+   "GOLD": -0.00142,
+   "BRENT": 1.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.13162
+  },
+  "USD": {
+   "NBIS": 0.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": 0.0,
+   "GOLD": -1.85618,
+   "BRENT": 0.0,
+   "USD": 1.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "VIX": {
+   "NBIS": -0.0021,
+   "CRWV": -0.00431,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": -0.03086,
+   "IG": -0.0182,
+   "GOLD": 0.0,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": 1.0,
+   "UST2Y": 0.0,
+   "UST10Y": 0.0
+  },
+  "UST2Y": {
+   "NBIS": 0.10476,
+   "CRWV": 0.0934,
+   "NVDA": 0.07325,
+   "SOX": 0.08013,
+   "NASDAQ": 0.04627,
+   "SP500": 0.03594,
+   "HY": -0.00859,
+   "IG": -0.0392,
+   "GOLD": -0.0737,
+   "BRENT": 0.0,
+   "USD": 0.03563,
+   "VIX": -0.06517,
+   "UST2Y": 1.0,
+   "UST10Y": 0.70246
+  },
+  "UST10Y": {
+   "NBIS": 0.0,
+   "CRWV": 0.0,
+   "NVDA": 0.0,
+   "SOX": 0.0,
+   "NASDAQ": 0.0,
+   "SP500": 0.0,
+   "HY": 0.0,
+   "IG": -0.06784,
+   "GOLD": -0.01077,
+   "BRENT": 0.0,
+   "USD": 0.0,
+   "VIX": -0.0,
+   "UST2Y": 0.0,
+   "UST10Y": 1.0
+  }
+ },
+ "sd": {
+  "NBIS": 6.805,
+  "CRWV": 6.993,
+  "NVDA": 3.07,
+  "SOX": 3.1,
+  "NASDAQ": 1.468,
+  "SP500": 1.106,
+  "HY": 0.307,
+  "IG": 0.393,
+  "GOLD": 1.715,
+  "BRENT": 3.075,
+  "USD": 0.405,
+  "VIX": 2.22,
+  "UST2Y": 5.294,
+  "UST10Y": 4.756
+ },
+ "rows": 430,
+ "first": "2025-03-31",
+ "last": "2026-12-18"
+}

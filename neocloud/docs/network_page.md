@@ -32,7 +32,7 @@ consequence boxes cannot come from that data.
 - **Shock sizes.** A rule on the sample, not a default estimate: moderate
   is the driver's 5th-percentile 21-trading-day move, severe its worst.
 - **Driver-to-asset links.** Each asset is regressed on the five drivers
-  together over 363 trading days. A coefficient with a t-statistic below 2
+  together over 430 trading days. A coefficient with a t-statistic below 2
   in size is set to zero.
 - **Credit driver.** The high-yield fund's return with the effect of the
   3-year Treasury yield change removed, using the fund's published

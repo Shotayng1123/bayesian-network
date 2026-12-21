@@ -55,6 +55,11 @@ Last updated: 21 December 2026.
   `neocloud/nebius_default_network.html`, described in
   `neocloud/docs/network_page.md`. Its event probabilities are not
   estimated; only the driver-to-asset links are measured.
+- A date error in the download script was found and fixed on 21 December
+  2026 (363 rows became 430). The stage 1 to 5 transcripts predate the fix.
+- **Strict run of the MAC paper's steps** on the corrected data:
+  `neocloud/mac_strict/README.md`. Result: 24 links; Nebius has no outgoing
+  link, so the graph passes a Nebius shock to nothing.
 - Stages 6 to 10 (analog episodes, edge grading, estimated probabilities,
   replay, comparison) not started.
 

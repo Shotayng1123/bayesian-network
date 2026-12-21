@@ -1,5 +1,15 @@
 # Results so far: stages 1 to 5
 
+> **Correction, 21 December 2026.** This run used a data table with a date
+> error. A fixed time offset was applied to timestamps, so in
+> daylight-saving months the oil and dollar series were dated one day early
+> and every Friday was dropped (363 rows where there should be 430). The
+> script is fixed and the algorithm outputs in `docs/edge_support.md` have
+> been regenerated on the corrected table. The agent transcripts in
+> `transcripts/` and the findings below were produced on the faulty table
+> and are kept as a record only. The run that replaces them is in
+> `mac_strict/`.
+
 Run on 21 December 2026. Decisions taken by the project owner: the company
 is Nebius Group; the horizon is short term; data is whatever can be had from
 public sources; the agents are Claude models; the MAC build runs beside the
