@@ -1,0 +1,166 @@
+{
+ "MKT_DERISK": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": null,
+   "AI_DEMAND=no": null
+  },
+  "reason": ""
+ },
+ "PUB_CREDIT": {
+  "parents": [
+   "MKT_DERISK"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes": null,
+   "MKT_DERISK=no": null
+  },
+  "reason": ""
+ },
+ "PRIV_CREDIT": {
+  "parents": [
+   "MKT_DERISK",
+   "AI_DEMAND",
+   "CRWV_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=yes": null,
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=no": null,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=yes": null,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=no": null,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=yes": null,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=no": null,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=yes": null,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=no": null
+  },
+  "reason": ""
+ },
+ "AI_DEMAND": {
+  "parents": [],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "prior": null
+  },
+  "reason": ""
+ },
+ "NBIS_REV": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": null,
+   "AI_DEMAND=no": null
+  },
+  "reason": ""
+ },
+ "CRWV_DEF": {
+  "parents": [
+   "PUB_CREDIT",
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,AI_DEMAND=yes": null,
+   "PUB_CREDIT=yes,AI_DEMAND=no": null,
+   "PUB_CREDIT=no,AI_DEMAND=yes": null,
+   "PUB_CREDIT=no,AI_DEMAND=no": null
+  },
+  "reason": ""
+ },
+ "NBIS_FUND": {
+  "parents": [
+   "PUB_CREDIT",
+   "PRIV_CREDIT",
+   "NBIS_REV"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=yes": null,
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=no": null,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=yes": null,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=no": null,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=yes": null,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=no": null,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=yes": null,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=no": null
+  },
+  "reason": ""
+ },
+ "NBIS_DEF": {
+  "parents": [
+   "NBIS_REV",
+   "NBIS_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "NBIS_REV=yes,NBIS_FUND=yes": null,
+   "NBIS_REV=yes,NBIS_FUND=no": null,
+   "NBIS_REV=no,NBIS_FUND=yes": null,
+   "NBIS_REV=no,NBIS_FUND=no": null
+  },
+  "reason": ""
+ },
+ "PEER_FUND": {
+  "parents": [
+   "PRIV_CREDIT",
+   "CRWV_DEF",
+   "NBIS_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=yes": null,
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=no": null,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=yes": null,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=no": null,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=yes": null,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=no": null,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=yes": null,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=no": null
+  },
+  "reason": ""
+ },
+ "AI_CAPEX_DOUBT": {
+  "parents": [
+   "AI_DEMAND",
+   "NBIS_DEF",
+   "PEER_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=yes": null,
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=no": null,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=yes": null,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=no": null,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=yes": null,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=no": null,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=yes": null,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=no": null
+  },
+  "reason": ""
+ },
+ "MKT_REACTION": {
+  "parents": [
+   "MKT_DERISK",
+   "PEER_FUND",
+   "AI_CAPEX_DOUBT"
+  ],
+  "value_is": "[P(contained), P(credit stress), P(severe)] summing to 1",
+  "rows": {
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": null,
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=no": null,
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=yes": null,
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=no": null,
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": null,
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=no": null,
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=yes": null,
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=no": null
+  },
+  "reason": ""
+ }
+}

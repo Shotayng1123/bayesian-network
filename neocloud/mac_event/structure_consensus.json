@@ -1,0 +1,636 @@
+{
+ "nodes": [
+  "MKT_DERISK",
+  "PUB_CREDIT",
+  "PRIV_CREDIT",
+  "AI_DEMAND",
+  "NBIS_REV",
+  "CRWV_DEF",
+  "NBIS_FUND",
+  "NBIS_DEF",
+  "PEER_FUND",
+  "AI_CAPEX_DOUBT",
+  "MKT_REACTION"
+ ],
+ "runs": {
+  "1": {
+   "edges": [
+    [
+     "AI_DEMAND",
+     "MKT_DERISK"
+    ],
+    [
+     "AI_DEMAND",
+     "NBIS_REV"
+    ],
+    [
+     "AI_DEMAND",
+     "CRWV_DEF"
+    ],
+    [
+     "MKT_DERISK",
+     "CRWV_DEF"
+    ],
+    [
+     "MKT_DERISK",
+     "PUB_CREDIT"
+    ],
+    [
+     "MKT_DERISK",
+     "PRIV_CREDIT"
+    ],
+    [
+     "CRWV_DEF",
+     "PRIV_CREDIT"
+    ],
+    [
+     "AI_DEMAND",
+     "PRIV_CREDIT"
+    ],
+    [
+     "PUB_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "NBIS_REV",
+     "NBIS_FUND"
+    ],
+    [
+     "NBIS_FUND",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_REV",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_DEF",
+     "PEER_FUND"
+    ],
+    [
+     "CRWV_DEF",
+     "PEER_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "PEER_FUND"
+    ],
+    [
+     "NBIS_DEF",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "AI_DEMAND",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "PEER_FUND",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "MKT_DERISK",
+     "MKT_REACTION"
+    ],
+    [
+     "PEER_FUND",
+     "MKT_REACTION"
+    ],
+    [
+     "AI_CAPEX_DOUBT",
+     "MKT_REACTION"
+    ]
+   ],
+   "problems": [],
+   "valid": true,
+   "n_aff": 22,
+   "n_neg": 22,
+   "judge_took": "negative"
+  },
+  "2": {
+   "edges": [
+    [
+     "AI_DEMAND",
+     "MKT_DERISK"
+    ],
+    [
+     "AI_DEMAND",
+     "NBIS_REV"
+    ],
+    [
+     "AI_DEMAND",
+     "CRWV_DEF"
+    ],
+    [
+     "AI_DEMAND",
+     "PRIV_CREDIT"
+    ],
+    [
+     "MKT_DERISK",
+     "PUB_CREDIT"
+    ],
+    [
+     "MKT_DERISK",
+     "PRIV_CREDIT"
+    ],
+    [
+     "PUB_CREDIT",
+     "CRWV_DEF"
+    ],
+    [
+     "CRWV_DEF",
+     "PRIV_CREDIT"
+    ],
+    [
+     "PUB_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "NBIS_REV",
+     "NBIS_FUND"
+    ],
+    [
+     "NBIS_FUND",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_REV",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_DEF",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "AI_DEMAND",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "CRWV_DEF",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "AI_CAPEX_DOUBT",
+     "PEER_FUND"
+    ],
+    [
+     "NBIS_DEF",
+     "PEER_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "PEER_FUND"
+    ],
+    [
+     "AI_CAPEX_DOUBT",
+     "MKT_REACTION"
+    ],
+    [
+     "PEER_FUND",
+     "MKT_REACTION"
+    ],
+    [
+     "MKT_DERISK",
+     "MKT_REACTION"
+    ]
+   ],
+   "problems": [],
+   "valid": true,
+   "n_aff": 21,
+   "n_neg": 23,
+   "judge_took": "neither exactly"
+  },
+  "3": {
+   "edges": [
+    [
+     "AI_DEMAND",
+     "MKT_DERISK"
+    ],
+    [
+     "AI_DEMAND",
+     "NBIS_REV"
+    ],
+    [
+     "AI_DEMAND",
+     "PRIV_CREDIT"
+    ],
+    [
+     "AI_DEMAND",
+     "CRWV_DEF"
+    ],
+    [
+     "MKT_DERISK",
+     "PUB_CREDIT"
+    ],
+    [
+     "MKT_DERISK",
+     "PRIV_CREDIT"
+    ],
+    [
+     "PUB_CREDIT",
+     "CRWV_DEF"
+    ],
+    [
+     "PRIV_CREDIT",
+     "CRWV_DEF"
+    ],
+    [
+     "PUB_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "NBIS_FUND"
+    ],
+    [
+     "CRWV_DEF",
+     "NBIS_FUND"
+    ],
+    [
+     "NBIS_FUND",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_REV",
+     "NBIS_DEF"
+    ],
+    [
+     "NBIS_DEF",
+     "PEER_FUND"
+    ],
+    [
+     "PRIV_CREDIT",
+     "PEER_FUND"
+    ],
+    [
+     "CRWV_DEF",
+     "PEER_FUND"
+    ],
+    [
+     "NBIS_DEF",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "AI_DEMAND",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "PEER_FUND",
+     "AI_CAPEX_DOUBT"
+    ],
+    [
+     "MKT_DERISK",
+     "MKT_REACTION"
+    ],
+    [
+     "PEER_FUND",
+     "MKT_REACTION"
+    ],
+    [
+     "AI_CAPEX_DOUBT",
+     "MKT_REACTION"
+    ]
+   ],
+   "problems": [],
+   "valid": true,
+   "n_aff": 21,
+   "n_neg": 22,
+   "judge_took": "negative"
+  }
+ },
+ "valid_runs": [
+  "1",
+  "2",
+  "3"
+ ],
+ "votes_needed": 2,
+ "votes": [
+  {
+   "link": "AI_CAPEX_DOUBT -> MKT_REACTION",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_DEMAND -> AI_CAPEX_DOUBT",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_DEMAND -> CRWV_DEF",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_DEMAND -> MKT_DERISK",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_DEMAND -> NBIS_REV",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_DEMAND -> PRIV_CREDIT",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "MKT_DERISK -> MKT_REACTION",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "MKT_DERISK -> PRIV_CREDIT",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "MKT_DERISK -> PUB_CREDIT",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "NBIS_DEF -> AI_CAPEX_DOUBT",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "NBIS_DEF -> PEER_FUND",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "NBIS_FUND -> NBIS_DEF",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "NBIS_REV -> NBIS_DEF",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PEER_FUND -> MKT_REACTION",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PRIV_CREDIT -> NBIS_FUND",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PRIV_CREDIT -> PEER_FUND",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PUB_CREDIT -> NBIS_FUND",
+   "runs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "CRWV_DEF -> PEER_FUND",
+   "runs": [
+    "1",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "CRWV_DEF -> PRIV_CREDIT",
+   "runs": [
+    "1",
+    "2"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "NBIS_REV -> NBIS_FUND",
+   "runs": [
+    "1",
+    "2"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PEER_FUND -> AI_CAPEX_DOUBT",
+   "runs": [
+    "1",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "PUB_CREDIT -> CRWV_DEF",
+   "runs": [
+    "2",
+    "3"
+   ],
+   "in_consensus": true
+  },
+  {
+   "link": "AI_CAPEX_DOUBT -> PEER_FUND",
+   "runs": [
+    "2"
+   ],
+   "in_consensus": false
+  },
+  {
+   "link": "CRWV_DEF -> AI_CAPEX_DOUBT",
+   "runs": [
+    "2"
+   ],
+   "in_consensus": false
+  },
+  {
+   "link": "CRWV_DEF -> NBIS_FUND",
+   "runs": [
+    "3"
+   ],
+   "in_consensus": false
+  },
+  {
+   "link": "MKT_DERISK -> CRWV_DEF",
+   "runs": [
+    "1"
+   ],
+   "in_consensus": false
+  },
+  {
+   "link": "PRIV_CREDIT -> CRWV_DEF",
+   "runs": [
+    "3"
+   ],
+   "in_consensus": false
+  }
+ ],
+ "consensus": [
+  [
+   "AI_DEMAND",
+   "MKT_DERISK"
+  ],
+  [
+   "MKT_DERISK",
+   "PUB_CREDIT"
+  ],
+  [
+   "MKT_DERISK",
+   "PRIV_CREDIT"
+  ],
+  [
+   "AI_DEMAND",
+   "PRIV_CREDIT"
+  ],
+  [
+   "CRWV_DEF",
+   "PRIV_CREDIT"
+  ],
+  [
+   "AI_DEMAND",
+   "NBIS_REV"
+  ],
+  [
+   "PUB_CREDIT",
+   "CRWV_DEF"
+  ],
+  [
+   "AI_DEMAND",
+   "CRWV_DEF"
+  ],
+  [
+   "PUB_CREDIT",
+   "NBIS_FUND"
+  ],
+  [
+   "PRIV_CREDIT",
+   "NBIS_FUND"
+  ],
+  [
+   "NBIS_REV",
+   "NBIS_FUND"
+  ],
+  [
+   "NBIS_REV",
+   "NBIS_DEF"
+  ],
+  [
+   "NBIS_FUND",
+   "NBIS_DEF"
+  ],
+  [
+   "PRIV_CREDIT",
+   "PEER_FUND"
+  ],
+  [
+   "CRWV_DEF",
+   "PEER_FUND"
+  ],
+  [
+   "NBIS_DEF",
+   "PEER_FUND"
+  ],
+  [
+   "AI_DEMAND",
+   "AI_CAPEX_DOUBT"
+  ],
+  [
+   "NBIS_DEF",
+   "AI_CAPEX_DOUBT"
+  ],
+  [
+   "PEER_FUND",
+   "AI_CAPEX_DOUBT"
+  ],
+  [
+   "MKT_DERISK",
+   "MKT_REACTION"
+  ],
+  [
+   "PEER_FUND",
+   "MKT_REACTION"
+  ],
+  [
+   "AI_CAPEX_DOUBT",
+   "MKT_REACTION"
+  ]
+ ],
+ "dropped_for_parent_limit": [],
+ "consensus_problems": []
+}
