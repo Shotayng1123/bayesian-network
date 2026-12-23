@@ -1,0 +1,700 @@
+{
+ "causes": {
+  "market-wide funding freeze": {
+   "count": 0,
+   "share": 0.0,
+   "range90": [
+    0.0,
+    0.187
+   ],
+   "episodes": [],
+   "states": {
+    "contained": {
+     "count": 0,
+     "share": null,
+     "range90": null
+    },
+    "credit stress": {
+     "count": 0,
+     "share": null,
+     "range90": null
+    },
+    "severe": {
+     "count": 0,
+     "share": null,
+     "range90": null
+    }
+   },
+   "assets_direct": {
+    "SP500": null,
+    "NASDAQ": null,
+    "HY": null,
+    "IG": null,
+    "GOLD": null,
+    "OIL": null,
+    "USD": null,
+    "VIX": null,
+    "UST2Y": null,
+    "UST10Y": null
+   },
+   "sector_excess": null
+  },
+  "company-specific": {
+   "count": 9,
+   "share": 1.0,
+   "range90": [
+    0.813,
+    1.0
+   ],
+   "episodes": [
+    "Enron",
+    "Global Crossing",
+    "NTL Incorporated",
+    "Adelphia Communications",
+    "NRG Energy",
+    "Mirant",
+    "Calpine",
+    "SunEdison",
+    "Sunnova Energy International"
+   ],
+   "states": {
+    "contained": {
+     "count": 5,
+     "share": 0.556,
+     "range90": [
+      0.297,
+      0.791
+     ]
+    },
+    "credit stress": {
+     "count": 2,
+     "share": 0.222,
+     "range90": [
+      0.067,
+      0.492
+     ]
+    },
+    "severe": {
+     "count": 2,
+     "share": 0.222,
+     "range90": [
+      0.067,
+      0.492
+     ]
+    }
+   },
+   "assets_direct": {
+    "SP500": {
+     "mean": -1.33,
+     "min": -15.04,
+     "max": 5.97,
+     "n": 9
+    },
+    "NASDAQ": {
+     "mean": -1.56,
+     "min": -11.65,
+     "max": 7.4,
+     "n": 9
+    },
+    "HY": {
+     "mean": -0.81,
+     "min": -4.74,
+     "max": 1.26,
+     "n": 9
+    },
+    "IG": {
+     "mean": 0.41,
+     "min": -2.74,
+     "max": 2.4,
+     "n": 9
+    },
+    "GOLD": {
+     "mean": 2.68,
+     "min": -3.95,
+     "max": 9.91,
+     "n": 9
+    },
+    "OIL": {
+     "mean": 6.78,
+     "min": -6.35,
+     "max": 19.22,
+     "n": 9
+    },
+    "USD": {
+     "mean": -1.03,
+     "min": -2.71,
+     "max": 0.85,
+     "n": 9
+    },
+    "VIX": {
+     "mean": 2.42,
+     "min": -1.13,
+     "max": 12.88,
+     "n": 9
+    },
+    "UST2Y": {
+     "mean": -2.11,
+     "min": -55.0,
+     "max": 52.0,
+     "n": 9
+    },
+    "UST10Y": {
+     "mean": -1.78,
+     "min": -45.0,
+     "max": 72.0,
+     "n": 9
+    }
+   },
+   "sector_excess": {
+    "mean": -1.32,
+    "min": -20.31,
+    "max": 10.48,
+    "n": 9
+   }
+  }
+ },
+ "episodes": [
+  {
+   "company": "Enron",
+   "filing_date": "2001-12-02",
+   "base_close": "2001-11-30",
+   "end_close": "2002-01-02",
+   "fraud_flag": true,
+   "amount_usd_bn": 31.2,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": 1.34,
+    "NASDAQ": 2.52,
+    "HY": -0.65,
+    "IG": -1.27,
+    "GOLD": 1.83,
+    "OIL": 8.08,
+    "USD": -0.29,
+    "VIX": -1.13,
+    "UST2Y": 38.0,
+    "UST10Y": 42.0
+   },
+   "runup": {
+    "SP500": 7.52,
+    "NASDAQ": 14.22,
+    "HY": 2.82,
+    "IG": -1.28,
+    "GOLD": -2.0,
+    "OIL": -8.22,
+    "USD": 1.11,
+    "VIX": -9.72,
+    "UST2Y": 40.0,
+    "UST10Y": 48.0
+   },
+   "pctile": {
+    "SP500": 51.3,
+    "NASDAQ": 58.3,
+    "HY": 20.4,
+    "IG": 10.8,
+    "GOLD": 58.1,
+    "OIL": 77.4,
+    "USD": 44.1,
+    "VIX": 39.1,
+    "UST2Y": 94.8,
+    "UST10Y": 94.6
+   },
+   "state": "credit stress",
+   "hy_pre63": 0.56,
+   "hy_pre63_pctile": 33.1,
+   "hy_pre21": 2.82,
+   "hy_pre21_pctile": 92.7,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "PHLX Utility Sector index",
+   "sector_move": 6.5,
+   "sector_excess": 5.16,
+   "sector_excess_pctile": 87.9
+  },
+  {
+   "company": "Global Crossing",
+   "filing_date": "2002-01-28",
+   "base_close": "2002-01-25",
+   "end_close": "2002-02-26",
+   "fraud_flag": true,
+   "amount_usd_bn": 12.4,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -2.11,
+    "NASDAQ": -8.82,
+    "HY": -1.64,
+    "IG": 0.65,
+    "GOLD": 6.89,
+    "OIL": 6.8,
+    "USD": -0.03,
+    "VIX": 0.67,
+    "UST2Y": -9.0,
+    "UST10Y": -17.0
+   },
+   "runup": {
+    "SP500": -0.99,
+    "NASDAQ": -0.35,
+    "HY": 1.58,
+    "IG": 1.39,
+    "GOLD": 0.29,
+    "OIL": 1.94,
+    "USD": 1.62,
+    "VIX": -1.61,
+    "UST2Y": -5.0,
+    "UST10Y": -8.0
+   },
+   "pctile": {
+    "SP500": 21.6,
+    "NASDAQ": 5.7,
+    "HY": 10.7,
+    "IG": 56.3,
+    "GOLD": 89.6,
+    "OIL": 73.0,
+    "USD": 49.2,
+    "VIX": 62.8,
+    "UST2Y": 26.8,
+    "UST10Y": 22.9
+   },
+   "state": "credit stress",
+   "hy_pre63": 3.62,
+   "hy_pre63_pctile": 79.0,
+   "hy_pre21": 1.58,
+   "hy_pre21_pctile": 78.0,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "Nasdaq Telecommunications index",
+   "sector_move": -22.42,
+   "sector_excess": -20.31,
+   "sector_excess_pctile": 0.2
+  },
+  {
+   "company": "NTL Incorporated",
+   "filing_date": "2002-05-08",
+   "base_close": "2002-05-07",
+   "end_close": "2002-06-06",
+   "fraud_flag": false,
+   "amount_usd_bn": 10.6,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -1.94,
+    "NASDAQ": -1.2,
+    "HY": -0.14,
+    "IG": 1.39,
+    "GOLD": 4.27,
+    "OIL": -6.35,
+    "USD": -2.71,
+    "VIX": 2.22,
+    "UST2Y": -1.0,
+    "UST10Y": -5.0
+   },
+   "runup": {
+    "SP500": -6.74,
+    "NASDAQ": -11.87,
+    "HY": 1.16,
+    "IG": 0.64,
+    "GOLD": 3.69,
+    "OIL": 0.26,
+    "USD": -3.62,
+    "VIX": 2.33,
+    "UST2Y": -37.0,
+    "UST10Y": -16.0
+   },
+   "pctile": {
+    "SP500": 22.5,
+    "NASDAQ": 30.4,
+    "HY": 29.6,
+    "IG": 78.7,
+    "GOLD": 76.0,
+    "OIL": 22.4,
+    "USD": 10.4,
+    "VIX": 76.6,
+    "UST2Y": 46.2,
+    "UST10Y": 42.3
+   },
+   "state": "contained",
+   "hy_pre63": 2.21,
+   "hy_pre63_pctile": 58.1,
+   "hy_pre21": 1.16,
+   "hy_pre21_pctile": 66.6,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "Nasdaq Telecommunications index",
+   "sector_move": -7.5,
+   "sector_excess": -5.56,
+   "sector_excess_pctile": 9.5
+  },
+  {
+   "company": "Adelphia Communications",
+   "filing_date": "2002-06-25",
+   "base_close": "2002-06-24",
+   "end_close": "2002-07-24",
+   "fraud_flag": true,
+   "amount_usd_bn": 18.6,
+   "amount_kind": "debt",
+   "merged": [
+    "WorldCom (2002-07-21)"
+   ],
+   "moves": {
+    "SP500": -15.04,
+    "NASDAQ": -11.65,
+    "HY": -4.74,
+    "IG": 0.23,
+    "GOLD": -3.95,
+    "OIL": 1.51,
+    "USD": -2.49,
+    "VIX": 12.88,
+    "UST2Y": -55.0,
+    "UST10Y": -38.0
+   },
+   "runup": {
+    "SP500": -9.51,
+    "NASDAQ": -13.98,
+    "HY": -0.8,
+    "IG": 1.49,
+    "GOLD": 0.56,
+    "OIL": 1.22,
+    "USD": -4.06,
+    "VIX": 8.75,
+    "UST2Y": -35.0,
+    "UST10Y": -29.0
+   },
+   "pctile": {
+    "SP500": 0.8,
+    "NASDAQ": 3.3,
+    "HY": 1.6,
+    "IG": 41.9,
+    "GOLD": 13.7,
+    "OIL": 51.7,
+    "USD": 11.9,
+    "VIX": 97.8,
+    "UST2Y": 2.5,
+    "UST10Y": 5.5
+   },
+   "state": "severe",
+   "hy_pre63": -0.06,
+   "hy_pre63_pctile": 26.4,
+   "hy_pre21": -0.8,
+   "hy_pre21_pctile": 18.3,
+   "cause": "company-specific",
+   "cause_21d_check": "market-wide funding freeze",
+   "sector": "Nasdaq Telecommunications index",
+   "sector_move": -11.91,
+   "sector_excess": 3.13,
+   "sector_excess_pctile": 82.3
+  },
+  {
+   "company": "NRG Energy",
+   "filing_date": "2003-05-14",
+   "base_close": "2003-05-13",
+   "end_close": "2003-06-12",
+   "fraud_flag": false,
+   "amount_usd_bn": 11.6,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": 5.97,
+    "NASDAQ": 7.4,
+    "HY": 0.98,
+    "IG": 2.4,
+    "GOLD": 0.94,
+    "OIL": 10.56,
+    "USD": -1.92,
+    "VIX": 0.5,
+    "UST2Y": -34.0,
+    "UST10Y": -45.0
+   },
+   "runup": {
+    "SP500": 8.52,
+    "NASDAQ": 13.31,
+    "HY": 3.46,
+    "IG": 2.95,
+    "GOLD": 6.74,
+    "OIL": 1.28,
+    "USD": -5.45,
+    "VIX": -4.53,
+    "UST2Y": -18.0,
+    "UST10Y": -37.0
+   },
+   "pctile": {
+    "SP500": 92.7,
+    "NASDAQ": 90.8,
+    "HY": 61.1,
+    "IG": 94.3,
+    "GOLD": 51.2,
+    "OIL": 84.7,
+    "USD": 17.4,
+    "VIX": 60.9,
+    "UST2Y": 6.5,
+    "UST10Y": 3.3
+   },
+   "state": "contained",
+   "hy_pre63": 6.64,
+   "hy_pre63_pctile": 94.5,
+   "hy_pre21": 3.46,
+   "hy_pre21_pctile": 95.1,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "PHLX Utility Sector index",
+   "sector_move": 10.86,
+   "sector_excess": 4.89,
+   "sector_excess_pctile": 86.8
+  },
+  {
+   "company": "Mirant",
+   "filing_date": "2003-07-14",
+   "base_close": "2003-07-11",
+   "end_close": "2003-08-11",
+   "fraud_flag": true,
+   "amount_usd_bn": 11.4,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": -1.76,
+    "NASDAQ": -4.18,
+    "HY": -3.05,
+    "IG": -2.74,
+    "GOLD": 4.9,
+    "OIL": 2.33,
+    "USD": 0.07,
+    "VIX": 1.28,
+    "UST2Y": 52.0,
+    "UST10Y": 72.0
+   },
+   "runup": {
+    "SP500": 0.07,
+    "NASDAQ": 5.34,
+    "HY": 0.63,
+    "IG": -1.02,
+    "GOLD": -3.01,
+    "OIL": -3.34,
+    "USD": 3.04,
+    "VIX": -1.74,
+    "UST2Y": 13.0,
+    "UST10Y": 45.0
+   },
+   "pctile": {
+    "SP500": 23.6,
+    "NASDAQ": 16.6,
+    "HY": 4.3,
+    "IG": 3.3,
+    "GOLD": 79.9,
+    "OIL": 54.9,
+    "USD": 51.1,
+    "VIX": 69.2,
+    "UST2Y": 97.4,
+    "UST10Y": 99.5
+   },
+   "state": "severe",
+   "hy_pre63": 5.13,
+   "hy_pre63_pctile": 90.1,
+   "hy_pre21": 0.63,
+   "hy_pre21_pctile": 48.5,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "PHLX Utility Sector index",
+   "sector_move": -2.97,
+   "sector_excess": -1.21,
+   "sector_excess_pctile": 41.5
+  },
+  {
+   "company": "Calpine",
+   "filing_date": "2005-12-20",
+   "base_close": "2005-12-19",
+   "end_close": "2006-01-20",
+   "fraud_flag": false,
+   "amount_usd_bn": 22.5,
+   "amount_kind": "debt",
+   "merged": [],
+   "moves": {
+    "SP500": 0.12,
+    "NASDAQ": 1.12,
+    "HY": 0.93,
+    "IG": 0.82,
+    "GOLD": 9.91,
+    "OIL": 19.22,
+    "USD": -1.02,
+    "VIX": 3.18,
+    "UST2Y": -1.0,
+    "UST10Y": -8.0
+   },
+   "runup": {
+    "SP500": 1.38,
+    "NASDAQ": 0.1,
+    "HY": 1.41,
+    "IG": 0.51,
+    "GOLD": 3.58,
+    "OIL": 1.78,
+    "USD": -2.19,
+    "VIX": 0.13,
+    "UST2Y": 1.0,
+    "UST10Y": -1.0
+   },
+   "pctile": {
+    "SP500": 37.1,
+    "NASDAQ": 45.8,
+    "HY": 59.0,
+    "IG": 61.7,
+    "GOLD": 96.2,
+    "OIL": 96.6,
+    "USD": 31.0,
+    "VIX": 82.1,
+    "UST2Y": 46.2,
+    "UST10Y": 37.9
+   },
+   "state": "contained",
+   "hy_pre63": 0.63,
+   "hy_pre63_pctile": 34.0,
+   "hy_pre21": 1.41,
+   "hy_pre21_pctile": 73.8,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "PHLX Utility Sector index",
+   "sector_move": 2.08,
+   "sector_excess": 1.96,
+   "sector_excess_pctile": 69.0
+  },
+  {
+   "company": "SunEdison",
+   "filing_date": "2016-04-21",
+   "base_close": "2016-04-20",
+   "end_close": "2016-05-19",
+   "fraud_flag": false,
+   "amount_usd_bn": 16.1,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": -2.97,
+    "NASDAQ": -4.76,
+    "HY": -0.25,
+    "IG": 0.13,
+    "GOLD": 0.08,
+    "OIL": 12.97,
+    "USD": 0.85,
+    "VIX": 3.05,
+    "UST2Y": 9.0,
+    "UST10Y": 0.0
+   },
+   "runup": {
+    "SP500": 2.48,
+    "NASDAQ": 2.9,
+    "HY": 1.54,
+    "IG": 1.26,
+    "GOLD": 0.76,
+    "OIL": 6.82,
+    "USD": -0.84,
+    "VIX": -0.51,
+    "UST2Y": -7.0,
+    "UST10Y": -7.0
+   },
+   "pctile": {
+    "SP500": 17.4,
+    "NASDAQ": 14.8,
+    "HY": 27.3,
+    "IG": 38.5,
+    "GOLD": 44.0,
+    "OIL": 89.9,
+    "USD": 65.6,
+    "VIX": 81.4,
+    "UST2Y": 70.6,
+    "UST10Y": 50.4
+   },
+   "state": "contained",
+   "hy_pre63": 8.25,
+   "hy_pre63_pctile": 97.0,
+   "hy_pre21": 1.54,
+   "hy_pre21_pctile": 77.2,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "Invesco Solar ETF",
+   "sector_move": -13.37,
+   "sector_excess": -10.4,
+   "sector_excess_pctile": 17.3
+  },
+  {
+   "company": "Sunnova Energy International",
+   "filing_date": "2025-06-08",
+   "base_close": "2025-06-06",
+   "end_close": "2025-07-09",
+   "fraud_flag": false,
+   "amount_usd_bn": 10.67,
+   "amount_kind": "liabilities",
+   "merged": [],
+   "moves": {
+    "SP500": 4.38,
+    "NASDAQ": 5.54,
+    "HY": 1.26,
+    "IG": 2.04,
+    "GOLD": -0.76,
+    "OIL": 5.88,
+    "USD": -1.73,
+    "VIX": -0.83,
+    "UST2Y": -18.0,
+    "UST10Y": -17.0
+   },
+   "runup": {
+    "SP500": 6.55,
+    "NASDAQ": 10.1,
+    "HY": 1.46,
+    "IG": 0.3,
+    "GOLD": -1.34,
+    "OIL": 11.21,
+    "USD": -0.42,
+    "VIX": -6.78,
+    "UST2Y": 26.0,
+    "UST10Y": 25.0
+   },
+   "pctile": {
+    "SP500": 84.1,
+    "NASDAQ": 82.3,
+    "HY": 69.3,
+    "IG": 90.8,
+    "GOLD": 36.4,
+    "OIL": 69.6,
+    "USD": 19.5,
+    "VIX": 43.0,
+    "UST2Y": 16.6,
+    "UST10Y": 22.9
+   },
+   "state": "contained",
+   "hy_pre63": 1.79,
+   "hy_pre63_pctile": 50.7,
+   "hy_pre21": 1.46,
+   "hy_pre21_pctile": 75.6,
+   "cause": "company-specific",
+   "cause_21d_check": "company-specific",
+   "sector": "Invesco Solar ETF",
+   "sector_move": 14.86,
+   "sector_excess": 10.48,
+   "sector_excess_pctile": 86.3
+  }
+ ],
+ "sector_excess_by_state": {
+  "contained": {
+   "mean": 0.27,
+   "min": -10.4,
+   "max": 10.48,
+   "n": 5
+  },
+  "credit stress": {
+   "mean": -7.57,
+   "min": -20.31,
+   "max": 5.16,
+   "n": 2
+  },
+  "severe": {
+   "mean": 0.96,
+   "min": -1.21,
+   "max": 3.13,
+   "n": 2
+  }
+ },
+ "sector_excess_all": {
+  "mean": -1.32,
+  "min": -20.31,
+  "max": 10.48,
+  "n": 9
+ },
+ "agree_21d": 8
+}
