@@ -67,6 +67,13 @@ Last updated: 21 December 2026.
   Nine episodes chosen by a rule fixed in advance. S&P 500 -1.3% on
   average in the 21 days after a filing, against +0.7% normally; five of
   nine contained; no average distinguishable from an ordinary month.
+- **Causes of past defaults:** by a rule fixed in advance, all nine
+  happened with credit markets functioning; none in a market-wide freeze
+  (`neocloud/event_half/results_causes.md`).
+- **Event network with causes above the default:**
+  `neocloud/mac_event/README.md`. Structure from three agent debates (22
+  links, 17 unanimous); probabilities are the agents' judgement; asset
+  moves are measured.
 - Not done: edge grading by agents, Nebius-specific channels (lenders,
   customers), comparison with the six-agent engine.
 

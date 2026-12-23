@@ -1,0 +1,198 @@
+{
+ "MKT_DERISK": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": 0.35,
+   "AI_DEMAND=no": 0.06
+  },
+  "reason": "Judgement, anchored on the definitions in the inputs: a bad credit month is the bottom 25% of months and a severe one the bottom 5%, so a broad simultaneous sell-off in shares and credit is roughly a 1-in-15 month when AI demand holds (0.06). An AI demand shortfall hits the largest equity sector and the semiconductor index directly, so I raise it about sixfold to 0.35; it stays below one half because the measured ordinary-day result found no link from Nebius's share price to the S&P 500, Nasdaq, credit or Treasuries, i.e. AI-specific news does not mechanically become a market-wide move."
+ },
+ "PUB_CREDIT": {
+  "parents": [
+   "MKT_DERISK"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes": 0.25,
+   "MKT_DERISK=no": 0.01
+  },
+  "reason": "Judgement, informed by one measured fact: in all 9 comparable past defaults public credit markets were functioning in the three months before the filing, and none happened in a market-wide funding freeze, so a shut primary market for lower-rated borrowers is a rare state. Without a broad sell-off it is close to never (0.01). In a broad sell-off the high-yield and convertible new-issue windows often close for weeks but usually reopen within the month, so 0.25."
+ },
+ "PRIV_CREDIT": {
+  "parents": [
+   "MKT_DERISK",
+   "AI_DEMAND",
+   "CRWV_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=yes": 0.78,
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=no": 0.4,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=yes": 0.65,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=no": 0.2,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=yes": 0.67,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=no": 0.25,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=yes": 0.55,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=no": 0.02
+  },
+  "reason": "Judgement; no measured fact on private-credit behaviour. Built as independent causes combining (each adverse parent adds its own chance of a pull-back): baseline 0.02; a broad sell-off alone 0.20 (private lenders hold committed capital and move slowly, so most keep lending for a month); an AI demand shortfall alone 0.25 (it cuts the value of the GPU collateral and contracts these lenders finance); a CoreWeave default alone 0.55 (the largest borrower in this lending niche failing is a direct loss to the same lenders). Combined rows follow from multiplying the chances of no pull-back, with the all-three row nudged up slightly to 0.78."
+ },
+ "AI_DEMAND": {
+  "parents": [],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "prior": 0.1
+  },
+  "reason": "Judgement; no measured fact gives a base rate for a sector-wide demand shortfall. One mild pointer from the facts: Nebius guides 2026 revenue to the low end of $3.0-3.4bn, so demand is not running ahead of plans, but capital spending guidance is still rising ($27bn 2026, $40-45bn 2027) and no comparable AI/GPU-cloud failure was found for 2025-2026. A visible sector-wide shortfall surfacing inside one month is therefore unlikely but not remote: 0.10."
+ },
+ "NBIS_REV": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": 0.6,
+   "AI_DEMAND=no": 0.15
+  },
+  "reason": "Fact used: Q3 2026 revenue was $980.8m and 2026 guidance is at the low end of $3.0-3.4bn, so Nebius is already running at the bottom of its own range; that puts the chance of a shortfall against plan at 0.15 even with sector demand intact (execution and capacity-delivery risk). With a sector-wide shortfall, 0.60 rather than higher because named customers Microsoft and Meta are on contracts that hold revenue up for a time. The size of both numbers is judgement."
+ },
+ "CRWV_DEF": {
+  "parents": [
+   "PUB_CREDIT",
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,AI_DEMAND=yes": 0.06,
+   "PUB_CREDIT=yes,AI_DEMAND=no": 0.02,
+   "PUB_CREDIT=no,AI_DEMAND=yes": 0.015,
+   "PUB_CREDIT=no,AI_DEMAND=no": 0.003
+  },
+  "reason": "Judgement; the inputs give no CoreWeave balance-sheet figures. Fact used for the baseline: no bankruptcy or loan default of a comparable AI data-centre or GPU-cloud company was found for 2025 or 2026, so the baseline is 0.003 for the month, my estimate of the going rate for a heavily indebted lower-rated borrower (about 3-4% a year). A shut public market matters more for a month's default risk than a demand shortfall (refinancing fails at once, revenue erodes slowly), hence 0.02 versus 0.015; both together 0.06. Default inside one month stays unlikely in every row because cash and committed facilities bridge a few weeks."
+ },
+ "NBIS_FUND": {
+  "parents": [
+   "PUB_CREDIT",
+   "PRIV_CREDIT",
+   "NBIS_REV"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=yes": 0.92,
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=no": 0.8,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=yes": 0.4,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=no": 0.2,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=yes": 0.65,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=no": 0.45,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=yes": 0.15,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=no": 0.03
+  },
+  "reason": "Facts used: Nebius expects customer prepayments and asset-backed financing to cover 75-85% of 2027 capital spending of $40-45bn, and its 2026 raises were $5.75bn of convertible notes (public market), a $775m asset-backed facility and a $3.5bn senior secured facility (private/asset-backed lenders). So the plan leans most on private and asset-backed lenders (alone 0.45), less on the public convertible market (alone 0.20, since the other channel can partly substitute), and a revenue shortfall alone (0.15) cuts prepayments and borrowing capacity. With both credit channels closed there is almost no substitute: 0.80, and 0.92 with a revenue shortfall too. Baseline 0.03. The sizes are judgement."
+ },
+ "NBIS_DEF": {
+  "parents": [
+   "NBIS_REV",
+   "NBIS_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "NBIS_REV=yes,NBIS_FUND=yes": 0.05,
+   "NBIS_REV=yes,NBIS_FUND=no": 0.003,
+   "NBIS_REV=no,NBIS_FUND=yes": 0.02,
+   "NBIS_REV=no,NBIS_FUND=no": 0.0005
+  },
+  "reason": "Facts used: cash $7.4bn against debt of about $14.2bn that is mostly convertible notes; quarterly interest expense $112.5m against adjusted EBITDA $465.8m (about four times covered); capital spending about $7.3bn a quarter. Interest is easily paid and cash equals about one quarter of capital spending, so a default inside one month needs the funding plan to fail and even then is unlikely, because spending can be deferred before a payment is missed: 0.02 on a funding failure alone, 0.05 with a revenue shortfall as well (a distressed exchange of the convertibles becomes thinkable). A revenue shortfall with funding available is close to harmless in a month (0.003); baseline 0.0005. The sizes are judgement."
+ },
+ "PEER_FUND": {
+  "parents": [
+   "PRIV_CREDIT",
+   "CRWV_DEF",
+   "NBIS_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=yes": 0.92,
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=no": 0.75,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=yes": 0.7,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=no": 0.45,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=yes": 0.72,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=no": 0.45,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=yes": 0.3,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=no": 0.01
+  },
+  "reason": "Facts used: on ordinary days Nebius's share price moves with CoreWeave's, so the two are priced as one trade and a default of either reprices the other's lenders; but in the 9 past defaults the defaulter's own sector moved only -1.3 points on average against the S&P 500 (range -20 to +10), so sector contagion is usual in mild form and rare in full. Hence a Nebius default alone stops peer funding with chance 0.30, a CoreWeave default alone 0.45 (the larger borrower), a private-credit pull-back alone 0.45 (these lenders are the main source of GPU-backed loans, but a general pull-back is not a full stop). Combinations are a little above independent combination because two GPU-cloud failures at once make the collateral itself suspect; all three 0.92; baseline 0.01. The sizes are judgement."
+ },
+ "AI_CAPEX_DOUBT": {
+  "parents": [
+   "AI_DEMAND",
+   "NBIS_DEF",
+   "PEER_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=yes": 0.93,
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=no": 0.8,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=yes": 0.82,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=no": 0.6,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=yes": 0.55,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=no": 0.25,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=yes": 0.35,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=no": 0.05
+  },
+  "reason": "Judgement, with two facts as guides. A demand shortfall is the direct reason to doubt planned spending (alone 0.60). A Nebius default with demand intact is more likely read as one over-borrowed company failing (0.25): its named customers Microsoft and Meta fund their own spending, and the ordinary-day result found no link from Nebius's share price to broad indices. A stop in peer funding alone (0.35) removes the money for the borrowed part of the build-out, so it counts for more than one default. Rows combine roughly as independent causes; all three 0.93; baseline 0.05."
+ },
+ "MKT_REACTION": {
+  "parents": [
+   "MKT_DERISK",
+   "PEER_FUND",
+   "AI_CAPEX_DOUBT"
+  ],
+  "value_is": "[P(contained), P(credit stress), P(severe)] summing to 1",
+  "rows": {
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": [
+    0.08,
+    0.32,
+    0.6
+   ],
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=no": [
+    0.22,
+    0.4,
+    0.38
+   ],
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=yes": [
+    0.2,
+    0.4,
+    0.4
+   ],
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=no": [
+    0.35,
+    0.4,
+    0.25
+   ],
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": [
+    0.42,
+    0.32,
+    0.26
+   ],
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=no": [
+    0.64,
+    0.24,
+    0.12
+   ],
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=yes": [
+    0.62,
+    0.25,
+    0.13
+   ],
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=no": [
+    0.81,
+    0.15,
+    0.04
+   ]
+  },
+  "reason": "Fact used: among nine past defaults of comparable companies, all with public credit markets functioning, the reaction was contained in 5, credit stress in 2 and severe in 2 (0.56 / 0.22 / 0.22). That count is an average over whatever mix of parent states those nine episodes had, so I did not paste it into one row; I set the rows so that the network's own answer for 'Nebius has defaulted and public credit is open' reproduces it: the tables give 0.57 / 0.25 / 0.18, within one episode out of nine on every state. Second anchor, from the node's definition: over all months the three states occur about 75% / 20% / 5% of the time; the tables give 0.74 / 0.18 / 0.08 with no condition. How the mass is spread across rows is judgement: with no broad sell-off, no stop in peer funding and no doubt about AI spending, the month is slightly better than ordinary (0.81 / 0.15 / 0.04); a prior broad sell-off is the strongest single parent because the outcome is defined on broad credit and shares (0.35 / 0.40 / 0.25 alone); a peer-funding stop or spending doubt alone each take contained to about 0.63, consistent with the measured finding that the defaulter's sector moved only -1.3 points on average against the S&P 500 and that Nebius's share price has no measured link to broad indices; all three together give severe 0.60. Every added adverse parent lowers contained and raises severe."
+ }
+}

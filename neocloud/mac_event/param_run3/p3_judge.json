@@ -1,0 +1,13 @@
+{
+ "MKT_DERISK": "A",
+ "PUB_CREDIT": "A",
+ "PRIV_CREDIT": "A",
+ "AI_DEMAND": "N",
+ "NBIS_REV": "A",
+ "CRWV_DEF": "A",
+ "NBIS_FUND": "A",
+ "NBIS_DEF": "N",
+ "PEER_FUND": "N",
+ "AI_CAPEX_DOUBT": "A",
+ "MKT_REACTION": "N"
+}

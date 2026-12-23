@@ -1,0 +1,198 @@
+{
+ "MKT_DERISK": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": 0.4,
+   "AI_DEMAND=no": 0.08
+  },
+  "reason": "Kept from the Affirmative (0.40 / 0.08); I find both sound. Judgement, anchored on the state definitions in the inputs: lower-rated credit has a bad month in 25% of months and one of its worst in 5%, and a broad sell-off in shares and credit at once is a subset of the bad months, so 0.08 when AI demand holds. With a sector-wide demand shortfall I keep 0.40: the inputs show the semiconductor index moves Nebius's shares, so the shortfall reaches the large index constituents, but the inputs found no link on ordinary days from Nebius's shares to the S&P 500, credit or Treasury yields, which argues against going above one half. With my AI_DEMAND prior the network gives a sell-off in 9.6% of months."
+ },
+ "PUB_CREDIT": {
+  "parents": [
+   "MKT_DERISK"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes": 0.25,
+   "MKT_DERISK=no": 0.01
+  },
+  "reason": "Kept from the Affirmative (0.25 / 0.01). Measured fact used for the low row: public credit was functioning before all 9 comparable defaults and none happened in a funding freeze, and Nebius itself sold $5.75bn of convertible notes in August 2026, so a shut market without a sell-off is rare (0.01). The 0.25 given a sell-off is judgement: issuance windows close in sell-offs, but a market in which no high-yield bond or convertible note can be sold for the month is the deep-sell-off case only. I note the measured fact defines 'functioning' loosely (the high-yield fund above its 25th percentile), so it supports the low row but cannot fix its exact level."
+ },
+ "PRIV_CREDIT": {
+  "parents": [
+   "MKT_DERISK",
+   "AI_DEMAND",
+   "CRWV_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=yes": 0.9,
+   "MKT_DERISK=yes,AI_DEMAND=yes,CRWV_DEF=no": 0.6,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=yes": 0.75,
+   "MKT_DERISK=yes,AI_DEMAND=no,CRWV_DEF=no": 0.25,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=yes": 0.75,
+   "MKT_DERISK=no,AI_DEMAND=yes,CRWV_DEF=no": 0.3,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=yes": 0.55,
+   "MKT_DERISK=no,AI_DEMAND=no,CRWV_DEF=no": 0.03
+  },
+  "reason": "Kept from the Affirmative, all eight rows; judgement throughout, since no measured fact gives a frequency for a private-credit pullback. The baseline 0.03 rests on the inputs showing these lenders active in 2026 (Nebius's $775m asset-backed facility in July and $3.5bn secured facility in October). The ordering is defensible: a CoreWeave default is a realised loss on the same GPU-backed collateral (0.55 alone), a demand shortfall alone 0.30, a sell-off alone 0.25, all three 0.90, and every added adverse parent raises the number. My objection is not to this table but to how PEER_FUND then counts the CoreWeave default a second time (see PEER_FUND)."
+ },
+ "AI_DEMAND": {
+  "parents": [],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "prior": 0.05
+  },
+  "reason": "Changed from 0.07 to 0.05. Judgement; no measured fact gives a frequency. The Affirmative lifted the number above a 5% tail by reading Nebius's low-end 2026 revenue guidance as a sign of weak sector demand, but in its own NBIS_REV reason it attributes Nebius misses, when demand holds, to late capacity delivery and not to customers. The same fact cannot be read both ways, and it is a fact about one company, which belongs in NBIS_REV. The sector-level facts in the inputs point the other way: capital-spending guidance of $40-45bn for 2027 against about $27bn for 2026, and customers (Microsoft, Meta) prepaying. A 7% monthly rate also means a sector-wide shortfall in more than half of all years (58%); 5% a month is already 46% a year and is as high as I can justify."
+ },
+ "NBIS_REV": {
+  "parents": [
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes": 0.65,
+   "AI_DEMAND=no": 0.2
+  },
+  "reason": "Kept from the Affirmative (0.65 / 0.20). Fact used: 2026 revenue is guided to the low end of $3.0-3.4bn with $980.8m booked in the third quarter, so the company runs at the bottom of its plan and a further miss needs little; 0.20 when sector demand holds is judgement on the level. With a sector shortfall 0.65 and not higher, because the named customers, Microsoft and Meta, are large contracted buyers whose payments protect near-term revenue (judgement)."
+ },
+ "CRWV_DEF": {
+  "parents": [
+   "PUB_CREDIT",
+   "AI_DEMAND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,AI_DEMAND=yes": 0.06,
+   "PUB_CREDIT=yes,AI_DEMAND=no": 0.02,
+   "PUB_CREDIT=no,AI_DEMAND=yes": 0.012,
+   "PUB_CREDIT=no,AI_DEMAND=no": 0.003
+  },
+  "reason": "Kept from the Affirmative (0.06 / 0.02 / 0.012 / 0.003). Fact used: no bankruptcy or loan default of a comparable AI data-centre or GPU-cloud company was found for 2025 or 2026, so the monthly base rate is very small; 0.003 a month is about 3.5% a year (judgement on the level, the inputs hold no CoreWeave figures). The multipliers for a shut public market (0.02) and a demand shortfall (0.012) are judgement and uncertain for the same reason. I checked them against my Nebius numbers: the network gives Nebius 0.2% to 1.8% across the same four parent states, so CoreWeave runs at roughly one and a half to three and a half times Nebius, in line with the Affirmative's view that it is the more levered borrower. No change."
+ },
+ "NBIS_FUND": {
+  "parents": [
+   "PUB_CREDIT",
+   "PRIV_CREDIT",
+   "NBIS_REV"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=yes": 0.95,
+   "PUB_CREDIT=yes,PRIV_CREDIT=yes,NBIS_REV=no": 0.85,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=yes": 0.5,
+   "PUB_CREDIT=yes,PRIV_CREDIT=no,NBIS_REV=no": 0.25,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=yes": 0.75,
+   "PUB_CREDIT=no,PRIV_CREDIT=yes,NBIS_REV=no": 0.5,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=yes": 0.12,
+   "PUB_CREDIT=no,PRIV_CREDIT=no,NBIS_REV=no": 0.02
+  },
+  "reason": "Kept from the Affirmative, all eight rows. Facts used: 2027 capital spending of $40-45bn against $7.4bn of cash, with customer prepayments and asset-backed financing expected to cover 75-85% of it, and 2026 raises of $5.75bn of convertible notes (public), $775m asset-backed and $3.5bn secured (private). The weights are judgement built on those facts: private credit is the heavier parent (0.50 alone against 0.25 for public alone) because it carries most of the plan; a revenue miss alone gives 0.12; nothing adverse 0.02; all three 0.95. I considered lowering the baseline and decided against it: 75-85% of $40-45bn is $30-38bn of prepayments and asset-backed financing in 2027, about $2.5-3.2bn every month, which is at or above the pace of all the 2026 raises the inputs show (about $10bn in July to October), so a 2% monthly chance of falling short with every channel open is not too high."
+ },
+ "NBIS_DEF": {
+  "parents": [
+   "NBIS_REV",
+   "NBIS_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "NBIS_REV=yes,NBIS_FUND=yes": 0.03,
+   "NBIS_REV=yes,NBIS_FUND=no": 0.001,
+   "NBIS_REV=no,NBIS_FUND=yes": 0.012,
+   "NBIS_REV=no,NBIS_FUND=no": 0.0005
+  },
+  "reason": "Changed the two rows with funding failed, from 0.05 / 0.025 to 0.03 / 0.012, and the revenue-miss-only row from 0.003 to 0.001; baseline 0.0005 kept. Facts used: cash $7.4bn, capital spending about $7.3bn in the quarter, interest $112.5m in the quarter, debt mostly convertible notes. The Affirmative's reason for 2.5-5% is that committed purchases can exhaust cash 'within a quarter', but the horizon of every number is one month: one month of capital spending is about $2.4bn, a third of the cash balance, so cash cannot run out inside the month even if not one dollar is raised. A default in the month after funding fails therefore needs a chosen step (a distressed exchange or a protective filing) or an acceleration by secured lenders, not a missed payment; that is possible but rarer than one in forty, and I set 0.012, raised to 0.03 when revenue also misses because that is when facility terms are most likely to be breached (judgement on both levels). With funding still available a revenue miss has no route to default inside a month (the Affirmative itself says it 'barely matters'), so twice the baseline, 0.001, not six times. I keep 0.0005 for the baseline and do not go lower: income from operations ($50.4m) does not cover interest ($112.5m) and no credit rating was found. The network then gives a Nebius default in 0.24% of months, about 2.8% a year, against the Affirmative's 0.45% (about 5% a year)."
+ },
+ "PEER_FUND": {
+  "parents": [
+   "PRIV_CREDIT",
+   "CRWV_DEF",
+   "NBIS_DEF"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=yes": 0.97,
+   "PRIV_CREDIT=yes,CRWV_DEF=yes,NBIS_DEF=no": 0.92,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=yes": 0.88,
+   "PRIV_CREDIT=yes,CRWV_DEF=no,NBIS_DEF=no": 0.55,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=yes": 0.75,
+   "PRIV_CREDIT=no,CRWV_DEF=yes,NBIS_DEF=no": 0.55,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=yes": 0.3,
+   "PRIV_CREDIT=no,CRWV_DEF=no,NBIS_DEF=no": 0.02
+  },
+  "reason": "Changed the three rows with private credit still lending and at least one default: both defaults 0.85 to 0.75, CoreWeave only 0.65 to 0.55, Nebius only 0.40 to 0.30. The four rows with a private-credit pullback (0.97, 0.92, 0.88, 0.55) and the baseline 0.02 are kept. Judgement, disciplined by two measured facts. (1) Consistency with PRIV_CREDIT: these rows are conditional on private credit funds and asset-backed lenders NOT having pulled back, and those lenders are the main source of money for GPU-cloud companies (the inputs show Nebius expecting asset-backed financing and prepayments to cover 75-85% of spending). For the node to be yes, lenders must single out this one sector while lending normally elsewhere. For a CoreWeave default the general pullback is already counted at 0.55 in PRIV_CREDIT; where it did not happen, lenders have by construction treated the default as a single-company event, so 0.65 counts the same shock twice. (2) After the nine comparable defaults the defaulter's own sector index moved -1.3 points on average against the S&P 500, range -20 to +10, and the market reaction was contained in 5 of 9: a default alone usually did not turn the market against the sector. Against that, the inputs show Nebius's shares move with CoreWeave's, so the group is priced together, which is why I stay at 0.30 for a Nebius default alone and do not go lower. CoreWeave alone stays above Nebius alone because CoreWeave is itself one of the 'other GPU-cloud companies' and has then lost its funding. Each added adverse parent raises the number."
+ },
+ "AI_CAPEX_DOUBT": {
+  "parents": [
+   "AI_DEMAND",
+   "NBIS_DEF",
+   "PEER_FUND"
+  ],
+  "value_is": "P(this node = yes)",
+  "rows": {
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=yes": 0.97,
+   "AI_DEMAND=yes,NBIS_DEF=yes,PEER_FUND=no": 0.9,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=yes": 0.9,
+   "AI_DEMAND=yes,NBIS_DEF=no,PEER_FUND=no": 0.7,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=yes": 0.7,
+   "AI_DEMAND=no,NBIS_DEF=yes,PEER_FUND=no": 0.35,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=yes": 0.5,
+   "AI_DEMAND=no,NBIS_DEF=no,PEER_FUND=no": 0.04
+  },
+  "reason": "Kept from the Affirmative, all eight rows; judgement, with one measured fact as a brake: after the nine comparable defaults the defaulter's sector moved -1.3 points on average against the S&P 500 and sometimes rose (range -20 to +10), so a default alone often does not change the market's view of the sector (0.35 for a Nebius default alone). A demand shortfall is the direct cause of doubt (0.70 alone); peers losing funding 0.50 alone, because the debt-financed part of the build-out visibly slows; baseline 0.04; all three 0.97. I find the levels reasonable: most AI capital spending is done by large customers out of their own cash flow, which is why one failed intermediary does not settle the question. Given a Nebius default the network returns doubt in 60% of cases."
+ },
+ "MKT_REACTION": {
+  "parents": [
+   "MKT_DERISK",
+   "PEER_FUND",
+   "AI_CAPEX_DOUBT"
+  ],
+  "value_is": "[P(contained), P(credit stress), P(severe)] summing to 1",
+  "rows": {
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": [
+    0.05,
+    0.3,
+    0.65
+   ],
+   "MKT_DERISK=yes,PEER_FUND=yes,AI_CAPEX_DOUBT=no": [
+    0.16,
+    0.44,
+    0.4
+   ],
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=yes": [
+    0.14,
+    0.42,
+    0.44
+   ],
+   "MKT_DERISK=yes,PEER_FUND=no,AI_CAPEX_DOUBT=no": [
+    0.35,
+    0.43,
+    0.22
+   ],
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=yes": [
+    0.47,
+    0.27,
+    0.26
+   ],
+   "MKT_DERISK=no,PEER_FUND=yes,AI_CAPEX_DOUBT=no": [
+    0.7,
+    0.22,
+    0.08
+   ],
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=yes": [
+    0.66,
+    0.24,
+    0.1
+   ],
+   "MKT_DERISK=no,PEER_FUND=no,AI_CAPEX_DOUBT=no": [
+    0.82,
+    0.17,
+    0.01
+   ]
+  },
+  "reason": "Changed the four rows with a sell-off under way and the baseline row; the rows 'peers cut off only' and 'doubt only' are kept, and 'peers cut off and doubt' is moved by three points. Two measured facts are used, by the Affirmative's own method, which I accept: the rows are set so that the whole network reproduces them. Fact 1, the state definitions: over all months 75% contained, 20% credit stress, 5% severe, and severe needs shares falling sharply as well, so it cannot exceed 5%. The Affirmative's table returns 0.74 / 0.20 / 0.062, too many severe months; mine returns 0.75 / 0.20 / 0.051. Fact 2, the nine comparable defaults with public credit functioning: 5 / 2 / 2, that is 0.56 / 0.22 / 0.22. Given a Nebius default and public credit open, my network returns 0.56 / 0.24 / 0.20 (5.0 / 2.2 / 1.8 cases); the Affirmative's returns 0.52 / 0.26 / 0.22 (4.7 / 2.4 / 2.0). Both are within one case; with nine cases the count cannot separate them. The change of substance is the sell-off rows. The Affirmative says a sell-off is 'almost by definition a bad month for lower-rated credit' and gives contained only 0.20, with a judgement that sell-offs persist in four cases out of five. But the sell-off is a condition before the default and the reaction is the 21 trading days after it: two different windows, so nothing follows by definition, and the one measured fact that bears on it (S&P 500 -1.3% on average after the nine defaults, not distinguishable from an ordinary month, range -15% to +6%) speaks against near-certain persistence. Sell-offs raise the spread of outcomes more than they fix the direction, and sharp recoveries are common. I set contained 0.35 with a sell-off only, and 0.14 to 0.16 with one further adverse parent, 0.05 with both (judgement). A wider spread puts weight in the tail, so severe stays high in these rows (0.22 to 0.65). The baseline row becomes 0.82 / 0.17 / 0.01 to hold the 75 / 20 / 5 split. 'Peers cut off and doubt' without a prior sell-off moves from 0.48 / 0.29 / 0.23 to 0.47 / 0.27 / 0.26; this is a fitting adjustment to keep the severe share near 2 of 9 and I claim no more for it. In every row an added adverse parent lowers contained and raises severe."
+ }
+}

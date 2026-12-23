@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebius default: causes, consequences and market impact</title>
+<style>
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--pos:#257de0;--neg:#ec4647;--mid:#efefef;--accent:#257de0;--sel:#6a4ce2;--warnbg:#fff6df;--warnbd:#e0b040;--chip:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--pos:#338ced;--neg:#eb6263;--mid:#383838;--accent:#338ced;--sel:#9887ef;--warnbg:#2c2410;--warnbd:#8a6a1a;--chip:#262626}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 18px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}p{margin:0 0 10px}.sub{color:var(--ink2)}ul{margin:0 0 10px 18px;padding:0}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px 18px;margin:16px 0;min-width:0}
+.banner{background:var(--warnbg);border:1px solid var(--warnbd);border-radius:10px;padding:12px 16px;margin:14px 0}.banner b{display:block}
+#dia{overflow-x:auto}#dia svg{display:block;width:100%;min-width:900px;height:auto}
+.n rect.box{fill:var(--surface);stroke:var(--axis);stroke-width:1.2;cursor:pointer}.n.sel rect.box{stroke:var(--accent);stroke-width:2.5}.n.ev rect.box{stroke:var(--sel);stroke-width:3}
+.n text{fill:var(--ink);font-size:12px;pointer-events:none}.n text.t{font-weight:600;font-size:12.5px}.n text.s{fill:var(--ink2);font-size:11px}
+.n rect.bar{fill:var(--accent)}.n rect.track{fill:var(--mid)}.e{stroke:var(--axis);stroke-width:1.5;fill:none}.e.w{stroke-dasharray:5 4}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number]{width:70px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:right}
+button{font:inherit;padding:5px 10px;border:1px solid var(--axis);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}button.on{background:var(--sel);border-color:var(--sel);color:#fff}
+button:focus-visible,input:focus-visible,.n:focus-visible rect.box{outline:2px solid var(--accent);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:20px;background:var(--chip);color:var(--ink2)}.tag.you{background:var(--sel);color:#fff}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:4px 0 10px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{color:var(--ink2);font-size:12.5px}
+.chart text{fill:var(--ink);font-size:12.5px}.chart text.ax{fill:var(--ink2);font-size:11.5px}.chart line.g{stroke:var(--grid)}.chart line.z{stroke:var(--axis);stroke-width:1.2}.chart rect.p{fill:var(--pos)}.chart rect.q{fill:var(--neg)}.chart line.r{stroke:var(--ink);stroke-width:1.5}.chart circle.o{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:12.5px;margin:2px 0 8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}.legend i.l{width:16px;height:2px;border-radius:0;background:var(--ink);vertical-align:3px}.legend i.c{border-radius:50%;background:var(--surface);border:1.5px solid var(--ink);width:9px;height:9px}
+.mini{display:inline-block;height:9px;border-radius:2px;background:var(--accent);vertical-align:middle}.warn{color:var(--neg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>What if Nebius defaults? Causes, consequences and market impact</h1>
+<p class="sub">Built __BUILT__. Horizon: about one month. Click a box to see its numbers; mark any box as "Yes" or "No" to test a scenario.</p>
+<div class="banner"><b>How to read this page</b>
+The links between boxes were agreed by three independent debates between AI agents. The probabilities are the agents' judgement (the median of three debates), not measurements: change any of them. What each market reaction does to asset prices is measured on nine past defaults. The page starts with "Nebius defaults" marked Yes, and works backward to the likely causes and forward to the consequences.</div>
+
+<section class="card"><h2>1. Scenario</h2>
+<div class="btns" id="presets"></div>
+<p class="sub" id="evline"></p><p class="warn" id="imp"></p></section>
+
+<section class="card"><h2>2. The network</h2>
+<p class="sub">Arrows run from cause to effect. Solid arrows were in all three debates; dashed arrows in two of three. Bars show the probability of each box given what is marked. Purple outline: marked by you.</p>
+<div id="dia"></div></section>
+
+<div class="cols">
+<section class="card"><h2>3. What probably led to it</h2><p class="sub">Each possible cause: how likely it is in general over the month, and how likely once the scenario above is taken as given.</p>
+<div style="overflow-x:auto"><table id="causes"></table></div></section>
+<section class="card"><h2 id="pt">Box</h2><div id="panel"></div></section>
+</div>
+
+<section class="card"><h2>4. Impact on asset prices</h2><div class="stat" id="stats"></div>
+<div class="legend"><span><i style="background:var(--pos)"></i>Rise</span><span><i style="background:var(--neg)"></i>Fall</span><span><i class="l"></i>Lowest to highest across the nine past defaults</span><span><i class="c"></i>Average of all 21-day periods since 2001</span></div>
+<h3>Prices, % change</h3><div class="chart" id="cp"></div><h3>US Treasury yields, change in basis points</h3><div class="chart" id="cb"></div>
+<p class="sub" style="margin-top:8px" id="xcheck"></p></section>
+
+<section class="card"><h2>5. Scenarios side by side</h2><p class="sub">Each row marks different boxes and shows the result with the numbers currently on the page.</p>
+<div style="overflow-x:auto"><table id="scen"></table></div></section>
+
+<section class="card"><h2>6. Where each part comes from, and its limits</h2><ul>
+<li><b>Boxes.</b> Set by the project, from a list of possible causes.</li>
+<li><b>Links.</b> Three independent debates following the Meta-Debate Module of the MAC paper (arXiv 2407.15073): one agent proposes a graph, a second critiques and revises it, a third picks one. A link is kept if at least two of three final graphs have it. __VOTE__</li>
+<li><b>Probabilities.</b> A second debate in the same three roles, run three times; the page starts from the median. The paper has no such step. These numbers are judgement. The lowest and highest of the three runs are shown in each box's table.</li>
+<li><b>Asset moves.</b> Measured: the average move in the 21 trading days after nine past defaults, grouped by how credit markets reacted. Five were contained, two showed credit stress, two were severe.</li>
+<li><b>No past default in the sample happened during a market-wide funding freeze.</b> The numbers for that branch rest on judgement and on the two severe past cases.</li>
+<li><b>The measured averages cannot be told apart statistically from an ordinary month.</b> Nine cases is a small sample.</li>
+<li><b>Agents were Claude Fable 5.2 at high effort.</b> The paper used other models at temperature 0, which could not be set here.</li></ul>
+<button id="reset">Reset all numbers and marks</button></section>
+</main><script>
+const D=__DATA__,NS="http://www.w3.org/2000/svg",ST=["contained","credit stress","severe"];
+const V=D.order,PAR=Object.fromEntries(V.map(v=>[v,D.params.nodes[v].parents]));
+const NAME={AI_DEMAND:"AI demand falls short",MKT_DERISK:"Market-wide de-risking",PUB_CREDIT:"Public credit shut",PRIV_CREDIT:"Private credit pulls back",NBIS_REV:"Nebius revenue shortfall",CRWV_DEF:"CoreWeave defaults",NBIS_FUND:"Nebius loses funding",NBIS_DEF:"Nebius defaults",PEER_FUND:"Peers lose funding",AI_CAPEX_DOUBT:"AI spending doubt",MKT_REACTION:"Market reaction"};
+const POS={AI_DEMAND:[10,190],MKT_DERISK:[190,30],NBIS_REV:[190,350],PUB_CREDIT:[370,30],CRWV_DEF:[370,190],PRIV_CREDIT:[550,110],NBIS_FUND:[550,330],NBIS_DEF:[730,330],PEER_FUND:[910,150],AI_CAPEX_DOUBT:[910,330],MKT_REACTION:[1090,235]};
+const ANAME={SP500:"S&P 500",NASDAQ:"Nasdaq Composite",HY:"High-yield bonds",IG:"Investment-grade bonds",GOLD:"Gold",OIL:"Crude oil (WTI)",USD:"US dollar index",VIX:"VIX",UST2Y:"Treasury 2-year yield",UST10Y:"Treasury 10-year yield"};
+const R=D.assets,A=Object.keys(R.units),U={pct:"%",bp:"bp",pts:"pts"};
+const CAUSES=["AI_DEMAND","MKT_DERISK","PUB_CREDIT","PRIV_CREDIT","CRWV_DEF","NBIS_REV","NBIS_FUND"];
+const PRESETS=[["Nebius defaults, cause left open",{NBIS_DEF:1}],["Market-wide funding freeze",{NBIS_DEF:1,MKT_DERISK:1,PUB_CREDIT:1}],["Nebius-specific revenue shortfall",{NBIS_DEF:1,NBIS_REV:1,MKT_DERISK:0,AI_DEMAND:0}],["Private credit pulls back",{NBIS_DEF:1,PRIV_CREDIT:1,MKT_DERISK:0}],["CoreWeave defaults too",{NBIS_DEF:1,CRWV_DEF:1}],["Sector-wide AI demand shortfall",{NBIS_DEF:1,AI_DEMAND:1}],["No default (baseline)",{NBIS_DEF:0}]];
+const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const h=(t,a,x)=>{const e=document.createElement(t);for(const k in(a||{}))e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const fmt=(v,d=1)=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(d);
+const pc=p=>p===null?"n/a":(p>0&&p<0.000995?(100*p).toFixed(2):p>0&&p<0.0995?(100*p).toFixed(1):(100*p).toFixed(0))+"%";
+let cpt,edited,ev,sel;
+function reset(){cpt={};edited={};for(const v of V){cpt[v]={};for(const k in D.params.nodes[v].rows){const x=D.params.nodes[v].rows[k].value;cpt[v][k]=Array.isArray(x)?x.slice():x}}ev={NBIS_DEF:1};sel="NBIS_DEF"}
+const nst=v=>v==="MKT_REACTION"?3:2;
+// state index: yes/no boxes use 1 = yes, 0 = no; market reaction uses 0,1,2
+function rowKey(v,a){return PAR[v].length?PAR[v].map(p=>p+"="+(a[p]===1?"yes":"no")).join(","):"prior"}
+function prob(v,a){const r=cpt[v][rowKey(v,a)];if(v==="MKT_REACTION"){const s=r.reduce((x,y)=>x+Math.max(0,y),0);return s>0?Math.max(0,r[a[v]])/s:1/3}const p=Math.min(1,Math.max(0,r));return a[v]===1?p:1-p}
+function infer(E){const marg={};V.forEach(v=>marg[v]=Array(nst(v)).fill(0));let Z=0;const a={};
+ (function rec(i,p){if(p===0)return;if(i===V.length){Z+=p;V.forEach(v=>marg[v][a[v]]+=p);return}const v=V[i];
+  for(let s=0;s<nst(v);s++){if(E[v]!==undefined&&E[v]!==s)continue;a[v]=s;rec(i+1,p*prob(v,a))}delete a[v]})(0,1);
+ if(Z<=0)return null;V.forEach(v=>marg[v]=marg[v].map(x=>x/Z));return {marg,Z}}
+function expected(c,mr){let e=0;ST.forEach((s,i)=>{const x=R.states[s].assets[c];if(x)e+=mr[i]*x.mean});return e}
+function evText(E){const k=Object.keys(E);return k.length?k.map(v=>NAME[v]+": "+(E[v]===1?"Yes":"No")).join("; "):"nothing marked"}
+const W=166,H=78;
+function anchor(a,b){const dx=POS[b][0]-POS[a][0],dy=POS[b][1]-POS[a][1];
+ if(Math.abs(dx)<W){const down=dy>0;return [POS[a][0]+W/2,POS[a][1]+(down?H:0),POS[b][0]+W/2,POS[b][1]+(down?-3:H+3),true]}
+ return [POS[a][0]+W,POS[a][1]+H/2,POS[b][0]-3,POS[b][1]+H/2,false]}
+function draw(out){const box=document.getElementById("dia");box.textContent="";const svg=el("svg",{viewBox:"0 0 1260 440",role:"img","aria-label":"Causal network around a Nebius default"});
+ const defs=el("defs"),m=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto"});m.appendChild(el("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--axis)"}));defs.appendChild(m);svg.appendChild(defs);
+ for(const e of D.edges){const [x1,y1,x2,y2,vert]=anchor(e.from,e.to);const d=vert?`M${x1},${y1} L${x2},${y2}`:`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;svg.appendChild(el("path",{class:"e"+(e.votes<D.n_runs?" w":""),d,"marker-end":"url(#ah)"}))}
+ for(const v of V){const [x,y]=POS[v],g=el("g",{class:"n"+(v===sel?" sel":"")+(ev[v]!==undefined?" ev":""),tabindex:"0",role:"button","aria-label":NAME[v]});
+  g.appendChild(el("rect",{class:"box",x,y,width:W,height:H,rx:8}));g.appendChild(el("text",{class:"t",x:x+8,y:y+17},NAME[v]));
+  const labs=v==="MKT_REACTION"?["Contained","Credit stress","Severe"]:["Yes"],idx=v==="MKT_REACTION"?[0,1,2]:[1];
+  idx.forEach((s,i)=>{const yy=y+(v==="MKT_REACTION"?26:34)+i*17,p=out?out.marg[v][s]:0;g.appendChild(el("text",{class:"s",x:x+8,y:yy+9},labs[i]));
+   g.appendChild(el("rect",{class:"track",x:x+(v==="MKT_REACTION"?84:38),y:yy+1,width:v==="MKT_REACTION"?34:74,height:9,rx:2}));if(p>0)g.appendChild(el("rect",{class:"bar",x:x+(v==="MKT_REACTION"?84:38),y:yy+1,width:Math.max(1,(v==="MKT_REACTION"?34:74)*p),height:9,rx:2}));
+   g.appendChild(el("text",{class:"s",x:x+W-6,y:yy+9,"text-anchor":"end"},out?pc(p):""))});
+  if(ev[v]!==undefined)g.appendChild(el("text",{class:"s",x:x+8,y:y+H-8},"marked "+(v==="MKT_REACTION"?ST[ev[v]]:ev[v]===1?"Yes":"No")));
+  const pick=()=>{sel=v;render()};g.addEventListener("click",pick);g.addEventListener("keydown",k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();pick()}});svg.appendChild(g)}
+ box.appendChild(svg)}
+function panel(){const v=sel,P=D.params.nodes[v],box=document.getElementById("panel");document.getElementById("pt").textContent=NAME[v];box.textContent="";
+ box.appendChild(h("p",{},D.meaning[v]));
+ if(v!=="MKT_REACTION"){box.appendChild(h("h3",{},"Mark this box"));const b=h("div",{class:"btns"});[["Not marked",undefined],["Yes",1],["No",0]].forEach(([l,s])=>{const bt=h("button",{class:ev[v]===s?"on":"","aria-pressed":ev[v]===s?"true":"false"},l);bt.addEventListener("click",()=>{if(s===undefined)delete ev[v];else ev[v]=s;render()});b.appendChild(bt)});box.appendChild(b)}
+ box.appendChild(h("h3",{},PAR[v].length?"Probabilities, given the boxes that point to it":"Probability over the month"));
+ const t=h("table"),hr=h("tr");if(PAR[v].length)hr.appendChild(h("th",{},"If"));(v==="MKT_REACTION"?["Contained %","Credit stress %","Severe %"]:["Yes %"]).forEach(x=>hr.appendChild(h("th",{class:"num"},x)));hr.appendChild(h("th",{},"Three debates gave"));t.appendChild(hr);
+ for(const k in P.rows){const tr=h("tr");if(PAR[v].length)tr.appendChild(h("td",{},k.split(",").map(x=>{const [n,s]=x.split("=");return (s==="yes"?"":"no ")+NAME[n].toLowerCase()}).join(" + ")));
+  const cells=v==="MKT_REACTION"?[0,1,2]:[null];cells.forEach(i=>{const td=h("td",{class:"num"}),val=i===null?cpt[v][k]:cpt[v][k][i];const inp=h("input",{type:"number",min:"0",max:"100",step:"1",value:String(+(100*val).toFixed(2)),"aria-label":NAME[v]+" "+k});
+   inp.addEventListener("change",()=>{const x=parseFloat(inp.value),y=isFinite(x)?Math.min(100,Math.max(0,x))/100:0;if(i===null)cpt[v][k]=y;else cpt[v][k][i]=y;edited[v+"|"+k]=true;render()});td.appendChild(inp);tr.appendChild(td)});
+  const r=P.rows[k],td=h("td");td.appendChild(h("span",{class:"tag"+(edited[v+"|"+k]?" you":"")},edited[v+"|"+k]?"Changed by you":(v==="MKT_REACTION"?"severe "+pc(r.low[2])+" to "+pc(r.high[2]):pc(r.low)+" to "+pc(r.high))));
+  if(v==="MKT_REACTION"){const s=cpt[v][k].reduce((a,b)=>a+b,0);if(Math.abs(s-1)>0.005)td.appendChild(h("div",{class:"warn",style:"font-size:12px"},"Sums to "+(100*s).toFixed(0)+"%; scaled to 100%."))}tr.appendChild(td);t.appendChild(tr)}
+ const w=h("div",{style:"overflow-x:auto"});w.appendChild(t);box.appendChild(w);
+ const rs=Object.values(P.reasons).filter(x=>x);if(rs.length){const d=h("details",{style:"margin-top:8px"});d.appendChild(h("summary",{class:"sub"},"The agents' reasons ("+rs.length+" debates)"));rs.forEach(x=>d.appendChild(h("p",{class:"sub",style:"margin-top:6px"},x)));box.appendChild(d)}}
+function causes(out,prior){const t=document.getElementById("causes");t.textContent="";const hr=h("tr");hr.appendChild(h("th",{},"Possible cause"));["In general","Given the scenario",""].forEach(x=>hr.appendChild(h("th",{class:"num"},x)));t.appendChild(hr);
+ CAUSES.forEach(v=>{const tr=h("tr");const td=h("td");const a=h("button",{style:"border:none;padding:0;background:none;text-decoration:underline;cursor:pointer;color:var(--ink)"},NAME[v]);a.addEventListener("click",()=>{sel=v;render()});td.appendChild(a);if(ev[v]!==undefined)td.appendChild(h("span",{class:"tag you",style:"margin-left:6px"},"marked "+(ev[v]?"Yes":"No")));tr.appendChild(td);
+  tr.appendChild(h("td",{class:"num"},pc(prior.marg[v][1])));tr.appendChild(h("td",{class:"num"},out?pc(out.marg[v][1]):"n/a"));const b=h("td",{style:"width:130px"});if(out){const s=h("span",{class:"mini"});s.style.width=Math.max(1,Math.round(120*out.marg[v][1]))+"px";b.appendChild(s)}tr.appendChild(b);t.appendChild(tr)})}
+function chart(id,list,mr){const box=document.getElementById(id);box.textContent="";const rh=30,L=190,Rt=70,Wd=900,T=8,B=26,Hh=T+rh*list.length+B;let m=1;list.forEach(c=>{const p=R.pooled[c];m=Math.max(m,Math.abs(p.min),Math.abs(p.max))});const step=[1,2,5,10,20,25,50,100].find(s=>m/s<=5)||100;m=Math.ceil(m/step)*step;const x=v=>L+(Wd-L-Rt)*(v+m)/(2*m);
+ const svg=el("svg",{viewBox:"0 0 "+Wd+" "+Hh,role:"img","aria-label":"Expected move by asset"});for(let v=-m;v<=m+1e-9;v+=step){svg.appendChild(el("line",{class:Math.abs(v)<1e-9?"z":"g",x1:x(v),x2:x(v),y1:T,y2:Hh-B}));svg.appendChild(el("text",{class:"ax",x:x(v),y:Hh-8,"text-anchor":"middle"},fmt(v,0)))}
+ list.forEach((c,i)=>{const y=T+i*rh,e=expected(c,mr),p=R.pooled[c];svg.appendChild(el("text",{x:L-10,y:y+rh/2+4,"text-anchor":"end"},ANAME[c]));if(Math.abs(x(e)-x(0))>=0.5)svg.appendChild(el("rect",{class:e>=0?"p":"q",x:Math.min(x(0),x(e)),y:y+7,width:Math.abs(x(e)-x(0)),height:rh-14,rx:3}));
+  svg.appendChild(el("line",{class:"r",x1:x(p.min),x2:x(p.max),y1:y+rh/2,y2:y+rh/2}));svg.appendChild(el("circle",{class:"o",cx:x(p.bench_mean),cy:y+rh/2,r:4}));const hit=el("rect",{x:L,y,width:Wd-L,height:rh,fill:"transparent"});hit.appendChild(el("title",{},ANAME[c]+": expected "+fmt(e)+"; past defaults from "+fmt(p.min)+" to "+fmt(p.max)+"; ordinary average "+fmt(p.bench_mean)));svg.appendChild(hit);svg.appendChild(el("text",{x:Wd-Rt+8,y:y+rh/2+4},fmt(e)))});box.appendChild(svg)}
+function scen(){const t=document.getElementById("scen");t.textContent="";const hr=h("tr");hr.appendChild(h("th",{},"Scenario"));["How likely over the month","Contained","Credit stress","Severe","S&P 500 %","Nasdaq %","High-yield %","10-year yield bp","VIX pts"].forEach(x=>hr.appendChild(h("th",{class:"num"},x)));t.appendChild(hr);
+ PRESETS.forEach(([n,E])=>{const o=infer(E),tr=h("tr");tr.appendChild(h("td",{},n));if(!o){tr.appendChild(h("td",{class:"num",colspan:"9"},"impossible with the current numbers"));t.appendChild(tr);return}
+  tr.appendChild(h("td",{class:"num"},pc(o.Z)));o.marg.MKT_REACTION.forEach(p=>tr.appendChild(h("td",{class:"num"},pc(p))));["SP500","NASDAQ","HY","UST10Y","VIX"].forEach(c=>tr.appendChild(h("td",{class:"num"},fmt(expected(c,o.marg.MKT_REACTION)))));t.appendChild(tr)})}
+function render(){const out=infer(ev),prior=infer({});document.getElementById("evline").textContent="Marked now: "+evText(ev)+"."+(out?" With the current numbers this combination has a "+pc(out.Z)+" chance over the month.":"");
+ document.getElementById("imp").textContent=out?"":"This combination is impossible with the current numbers (a probability of 0% rules it out). Change a mark or a number.";
+ const pb=document.getElementById("presets");pb.textContent="";PRESETS.forEach(([n,E])=>{const same=JSON.stringify(Object.entries(E).sort())===JSON.stringify(Object.entries(ev).sort());const b=h("button",{class:same?"on":""},n);b.addEventListener("click",()=>{ev=Object.assign({},E);render()});pb.appendChild(b)});
+ draw(out);panel();causes(out,prior);const s=document.getElementById("stats");s.textContent="";
+ if(out){const mr=out.marg.MKT_REACTION;[["Contained",pc(mr[0])],["Credit stress",pc(mr[1])],["Severe",pc(mr[2])],["S&P 500, expected",fmt(expected("SP500",mr))+"%"],["Nasdaq, expected",fmt(expected("NASDAQ",mr))+"%"],["10-year yield, expected",fmt(expected("UST10Y",mr),0)+" bp"]].forEach(([n,v])=>{const d=h("div");d.appendChild(h("b",{},v));d.appendChild(h("span",{},n));s.appendChild(d)});
+  chart("cp",A.filter(c=>R.units[c]==="pct"),mr);chart("cb",A.filter(c=>R.units[c]==="bp"),mr);
+  document.getElementById("xcheck").textContent="Check against measurement: the nine past defaults averaged "+fmt(R.pooled.SP500.mean)+"% for the S&P 500 (5 contained, 2 credit stress, 2 severe). This scenario gives "+fmt(expected("SP500",mr))+"%, with "+pc(mr[0])+" contained, "+pc(mr[1])+" credit stress and "+pc(mr[2])+" severe.";
+  window.__s={Z:out.Z,mr,marg:out.marg,sp:expected("SP500",mr)}}
+ scen()}
+document.getElementById("reset").addEventListener("click",()=>{reset();render()});reset();render();
+</script></body></html>
