@@ -1,0 +1,171 @@
+{
+ "assets": [
+  "SP500",
+  "NASDAQ",
+  "HY",
+  "IG",
+  "GOLD",
+  "OIL",
+  "USD",
+  "VIX",
+  "UST2Y",
+  "UST10Y"
+ ],
+ "windows": 6509,
+ "blocks_for_covariance": 310,
+ "episodes": [
+  {
+   "episode": "Enron",
+   "filing": "2001-12-02",
+   "state": "credit stress",
+   "turbulence": 0.52,
+   "turbulence_pctile": 42.6,
+   "magnitude": 0.71,
+   "magnitude_pctile": 62.1,
+   "corr_surprise": 0.74,
+   "corr_surprise_pctile": 15.6,
+   "largest": [
+    "UST10Y +1.6 sd",
+    "UST2Y +1.5 sd",
+    "IG -1.1 sd"
+   ]
+  },
+  {
+   "episode": "Global Crossing",
+   "filing": "2002-01-28",
+   "state": "credit stress",
+   "turbulence": 1.13,
+   "turbulence_pctile": 76.4,
+   "magnitude": 0.55,
+   "magnitude_pctile": 52.3,
+   "corr_surprise": 2.04,
+   "corr_surprise_pctile": 89.6,
+   "largest": [
+    "NASDAQ -1.5 sd",
+    "GOLD +1.1 sd",
+    "HY -0.9 sd"
+   ]
+  },
+  {
+   "episode": "NTL Incorporated",
+   "filing": "2002-05-08",
+   "state": "contained",
+   "turbulence": 0.79,
+   "turbulence_pctile": 62.2,
+   "magnitude": 0.35,
+   "magnitude_pctile": 32.3,
+   "corr_surprise": 2.28,
+   "corr_surprise_pctile": 93.1,
+   "largest": [
+    "USD -1.2 sd",
+    "OIL -0.7 sd",
+    "IG +0.7 sd"
+   ]
+  },
+  {
+   "episode": "Adelphia Communications + WorldCom",
+   "filing": "2002-06-25",
+   "state": "severe",
+   "turbulence": 3.43,
+   "turbulence_pctile": 96.1,
+   "magnitude": 3.22,
+   "magnitude_pctile": 96.3,
+   "corr_surprise": 1.06,
+   "corr_surprise_pctile": 44.0,
+   "largest": [
+    "SP500 -3.2 sd",
+    "UST2Y -2.2 sd",
+    "HY -2.2 sd"
+   ]
+  },
+  {
+   "episode": "NRG Energy",
+   "filing": "2003-05-14",
+   "state": "contained",
+   "turbulence": 1.15,
+   "turbulence_pctile": 76.9,
+   "magnitude": 1.05,
+   "magnitude_pctile": 75.3,
+   "corr_surprise": 1.09,
+   "corr_surprise_pctile": 46.2,
+   "largest": [
+    "UST10Y -1.8 sd",
+    "UST2Y -1.4 sd",
+    "IG +1.3 sd"
+   ]
+  },
+  {
+   "episode": "Mirant",
+   "filing": "2003-07-14",
+   "state": "severe",
+   "turbulence": 2.08,
+   "turbulence_pctile": 91.6,
+   "magnitude": 2.03,
+   "magnitude_pctile": 90.6,
+   "corr_surprise": 1.03,
+   "corr_surprise_pctile": 41.2,
+   "largest": [
+    "UST10Y +2.8 sd",
+    "UST2Y +2.1 sd",
+    "IG -2.1 sd"
+   ]
+  },
+  {
+   "episode": "Calpine",
+   "filing": "2005-12-20",
+   "state": "contained",
+   "turbulence": 0.76,
+   "turbulence_pctile": 60.2,
+   "magnitude": 0.64,
+   "magnitude_pctile": 58.0,
+   "corr_surprise": 1.19,
+   "corr_surprise_pctile": 54.0,
+   "largest": [
+    "GOLD +1.7 sd",
+    "OIL +1.7 sd",
+    "VIX +0.5 sd"
+   ]
+  },
+  {
+   "episode": "SunEdison",
+   "filing": "2016-04-21",
+   "state": "contained",
+   "turbulence": 0.31,
+   "turbulence_pctile": 19.9,
+   "magnitude": 0.32,
+   "magnitude_pctile": 29.0,
+   "corr_surprise": 0.99,
+   "corr_surprise_pctile": 37.0,
+   "largest": [
+    "OIL +1.1 sd",
+    "NASDAQ -0.9 sd",
+    "SP500 -0.8 sd"
+   ]
+  },
+  {
+   "episode": "Sunnova Energy International",
+   "filing": "2025-06-08",
+   "state": "contained",
+   "turbulence": 0.43,
+   "turbulence_pctile": 33.8,
+   "magnitude": 0.43,
+   "magnitude_pctile": 41.6,
+   "corr_surprise": 0.99,
+   "corr_surprise_pctile": 37.7,
+   "largest": [
+    "IG +1.1 sd",
+    "USD -0.8 sd",
+    "SP500 +0.8 sd"
+   ]
+  }
+ ],
+ "derisk_months": {
+  "n": 24,
+  "median_turbulence_pctile": 88.05,
+  "median_corr_surprise_pctile": 21.9
+ },
+ "median_all": {
+  "turbulence": 0.61,
+  "corr_surprise": 1.13
+ }
+}
