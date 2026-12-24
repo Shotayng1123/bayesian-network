@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Nebius default network is built</title>
+<meta name="claude:search" content="An illustrated walk-through of how a causal network for a company default is built with AI agent debates. It shows what the proposer, challenger and judge agents each read and write, how three debates are combined by a vote, how probabilities are set by a second debate and a median, and which parts are measured. Diagrams and tables with worked examples; an explainer, also known as a method overview or process diagram.">
+<style>
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#c9c9c9;--soft:#f0f0f0;--accent:#1f6fd0;--warn:#c8641a;--ok:#127a3a;--agent:#6a4ce2}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#4a4a4a;--soft:#262626;--accent:#4c9bf0;--warn:#f0934a;--ok:#4cc474;--agent:#a594f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 18px 70px}
+h1{font-size:27px;margin:0 0 6px;line-height:1.2}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px}.sub{color:var(--ink2)}ul{margin:0 0 10px 20px;padding:0}li{margin:3px 0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+figure{margin:12px 0 4px}figcaption{color:var(--ink2);font-size:14px;margin-top:6px}
+.scroll{overflow-x:auto}svg{display:block;max-width:100%;height:auto;color:var(--ink)}svg.wide{min-width:760px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-size:13px;font-weight:600}
+.num{font-size:13px;font-weight:700;color:var(--surface);background:var(--ink);border-radius:50%;display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;margin-right:8px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
+.t-you{color:var(--ink)}.t-agent{color:var(--agent)}.t-code{color:var(--accent)}.t-data{color:var(--ok)}
+.kept{color:var(--ok);font-weight:600}.dropped{color:var(--warn);font-weight:600}
+.box{fill:var(--surface);stroke:currentColor;stroke-width:1.3}.soft{fill:var(--soft);stroke:var(--line);stroke-width:1}
+.agent{fill:var(--surface);stroke:var(--agent);stroke-width:2.2}.file{fill:var(--soft);stroke:currentColor;stroke-width:1;stroke-dasharray:4 3}
+.ln{stroke:currentColor;stroke-width:1.4;fill:none}.lnA{stroke:var(--accent);stroke-width:2.4;fill:none}.lnX{stroke:var(--warn);stroke-width:2.4;fill:none;stroke-dasharray:6 4}
+.tx{fill:currentColor;font-size:12.5px}.tb{fill:currentColor;font-size:13px;font-weight:700}.ts{fill:var(--ink2);font-size:11.5px}.tA{fill:var(--accent);font-size:12px;font-weight:600}.tX{fill:var(--warn);font-size:12px;font-weight:600}.tAg{fill:var(--agent);font-size:13px;font-weight:700}
+.dA{fill:var(--ink2)}.dN{fill:var(--agent)}.dM{fill:var(--ok)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}.card h3{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<h1>How the Nebius default network is built</h1>
+<p class="sub">A walk-through of the method, with examples taken from the actual runs of 23 December 2026. The question: if Nebius defaults, what happens to major asset classes over about one month?</p>
+
+<section>
+<h2><span class="num">1</span>The whole flow on one line</h2>
+<p>Seven steps. The tag under each says who decides at that step.</p>
+<figure class="scroll">
+<svg class="wide" viewBox="0 0 1000 190" role="img" aria-label="Seven steps from the question to the result: list the boxes, debate the links, check and vote, debate the probabilities, take the median, attach measured asset moves, read the result">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g>
+<rect class="box" x="6" y="30" width="124" height="70" rx="8"/><text class="tb" x="68" y="58" text-anchor="middle">List the boxes</text><text class="ts" x="68" y="78" text-anchor="middle">causes, default,</text><text class="ts" x="68" y="92" text-anchor="middle">consequences</text>
+<rect class="box" x="150" y="30" width="124" height="70" rx="8"/><text class="tb" x="212" y="58" text-anchor="middle">Debate the links</text><text class="ts" x="212" y="78" text-anchor="middle">3 debates,</text><text class="ts" x="212" y="92" text-anchor="middle">3 agents each</text>
+<rect class="box" x="294" y="30" width="124" height="70" rx="8"/><text class="tb" x="356" y="58" text-anchor="middle">Check and vote</text><text class="ts" x="356" y="78" text-anchor="middle">keep a link found</text><text class="ts" x="356" y="92" text-anchor="middle">in 2 of 3 debates</text>
+<rect class="box" x="438" y="30" width="124" height="70" rx="8"/><text class="tb" x="500" y="52" text-anchor="middle">Debate the</text><text class="tb" x="500" y="68" text-anchor="middle">probabilities</text><text class="ts" x="500" y="88" text-anchor="middle">3 more debates</text>
+<rect class="box" x="582" y="30" width="124" height="70" rx="8"/><text class="tb" x="644" y="58" text-anchor="middle">Take the median</text><text class="ts" x="644" y="78" text-anchor="middle">keep lowest and</text><text class="ts" x="644" y="92" text-anchor="middle">highest as a range</text>
+<rect class="box" x="726" y="30" width="124" height="70" rx="8"/><text class="tb" x="788" y="52" text-anchor="middle">Attach measured</text><text class="tb" x="788" y="68" text-anchor="middle">asset moves</text><text class="ts" x="788" y="88" text-anchor="middle">9 past defaults</text>
+<rect class="box" x="870" y="30" width="124" height="70" rx="8"/><text class="tb" x="932" y="58" text-anchor="middle">Read the result</text><text class="ts" x="932" y="78" text-anchor="middle">mark boxes,</text><text class="ts" x="932" y="92" text-anchor="middle">change numbers</text>
+<path class="ln" d="M130,65 H148" marker-end="url(#a1)"/><path class="ln" d="M274,65 H292" marker-end="url(#a1)"/><path class="ln" d="M418,65 H436" marker-end="url(#a1)"/><path class="ln" d="M562,65 H580" marker-end="url(#a1)"/><path class="ln" d="M706,65 H724" marker-end="url(#a1)"/><path class="ln" d="M850,65 H868" marker-end="url(#a1)"/>
+<text class="tx" x="68" y="128" text-anchor="middle">People</text>
+<text class="tAg" x="212" y="128" text-anchor="middle">Agents propose</text>
+<text class="tA" x="356" y="128" text-anchor="middle">Code and a rule</text>
+<text class="tAg" x="500" y="128" text-anchor="middle">Agents propose</text>
+<text class="tA" x="644" y="128" text-anchor="middle">Code and a rule</text>
+<text class="tx" x="788" y="128" text-anchor="middle" style="fill:var(--ok);font-weight:600">Measured data</text>
+<text class="tx" x="932" y="128" text-anchor="middle">People</text>
+<text class="ts" x="212" y="150" text-anchor="middle">9 agent sessions</text><text class="ts" x="500" y="150" text-anchor="middle">9 agent sessions</text>
+</g>
+</svg>
+<figcaption>Agents never have the last word. After each debate stage, code checks the result and a fixed rule combines the runs.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2><span class="num">2</span>One debate: three agents, three jobs</h2>
+<p>Each agent is a separate AI session. It sees only the files handed to it, not the other agents' thinking. This is the Meta-Debate Module of the MAC paper (arXiv 2407.15073): one round, in a fixed order.</p>
+<figure class="scroll">
+<svg class="wide" viewBox="0 0 1000 330" role="img" aria-label="The proposer reads the inputs and writes a graph. The challenger reads the inputs and that graph and writes a critique and a revised graph. The judge reads both graphs and picks one.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="file" x="20" y="130" width="150" height="74" rx="6"/><text class="tb" x="95" y="156" text-anchor="middle">Inputs file</text><text class="ts" x="95" y="174" text-anchor="middle">the 11 boxes and</text><text class="ts" x="95" y="188" text-anchor="middle">the measured facts</text>
+<rect class="agent" x="250" y="20" width="170" height="84" rx="10"/><text class="tAg" x="335" y="46" text-anchor="middle">1. Proposer</text><text class="ts" x="335" y="66" text-anchor="middle">builds a first graph and</text><text class="ts" x="335" y="80" text-anchor="middle">explains every link</text>
+<rect class="agent" x="250" y="125" width="170" height="84" rx="10"/><text class="tAg" x="335" y="151" text-anchor="middle">2. Challenger</text><text class="ts" x="335" y="171" text-anchor="middle">looks for flaws, then</text><text class="ts" x="335" y="185" text-anchor="middle">writes a revised graph</text>
+<rect class="agent" x="250" y="230" width="170" height="84" rx="10"/><text class="tAg" x="335" y="256" text-anchor="middle">3. Judge</text><text class="ts" x="335" y="276" text-anchor="middle">adds nothing new;</text><text class="ts" x="335" y="290" text-anchor="middle">picks the better graph</text>
+<rect class="file" x="520" y="30" width="150" height="64" rx="6"/><text class="tb" x="595" y="58" text-anchor="middle">Graph A</text><text class="ts" x="595" y="76" text-anchor="middle">links and reasons</text>
+<rect class="file" x="520" y="135" width="150" height="64" rx="6"/><text class="tb" x="595" y="163" text-anchor="middle">Graph B</text><text class="ts" x="595" y="181" text-anchor="middle">critique and revision</text>
+<rect class="box" x="790" y="240" width="190" height="64" rx="8"/><text class="tb" x="885" y="268" text-anchor="middle">Final graph of this debate</text><text class="ts" x="885" y="286" text-anchor="middle">one list of links</text>
+<path class="ln" d="M170,150 C210,150 210,62 248,62" marker-end="url(#a2)"/><path class="ln" d="M170,167 H248" marker-end="url(#a2)"/><path class="ln" d="M170,184 C210,184 210,272 248,272" marker-end="url(#a2)"/>
+<text class="ts" x="95" y="222" text-anchor="middle">every agent reads this</text>
+<path class="ln" d="M420,62 H518" marker-end="url(#a2)"/><text class="ts" x="452" y="54">writes</text>
+<path class="ln" d="M420,167 H518" marker-end="url(#a2)"/><text class="ts" x="452" y="159">writes</text>
+<path class="ln" d="M595,94 C595,112 470,104 422,142" marker-end="url(#a2)"/><text class="ts" x="606" y="116">challenger reads A</text>
+<path class="ln" d="M670,62 C750,62 750,240 422,250" marker-end="url(#a2)"/><path class="ln" d="M595,199 C595,240 500,262 422,264" marker-end="url(#a2)"/><text class="ts" x="742" y="140">judge reads</text><text class="ts" x="742" y="155">A and B</text>
+<path class="ln" d="M420,290 H788" marker-end="url(#a2)"/><text class="ts" x="600" y="308" text-anchor="middle">writes its choice</text>
+</svg>
+<figcaption>The order matters: the challenger sees the proposer's work, and the judge sees both. Nobody sees the judge's reasoning before deciding.</figcaption>
+</figure>
+<div class="grid2">
+<div class="card"><h3>Rules every agent is given</h3><ul><li>Check for a common cause before drawing a direct link.</li><li>A cause must come before its effect.</li><li>Explain each link.</li><li>No loops.</li><li>Do not leave out a box.</li><li>At most three causes per box.</li></ul></div>
+<div class="card"><h3>What the agents are not told</h3><ul><li>Any causal story from the project team.</li><li>What the other debates concluded.</li><li>What result would be welcome.</li></ul><p class="sub" style="margin:0">They are told to read only the named files. That is an instruction, not a lock.</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">3</span>A real exchange from debate 1</h2>
+<p>The proposer drew 22 links. The challenger kept 20, removed 2 and added 2. Here is one of each.</p>
+<figure class="scroll">
+<svg class="wide" viewBox="0 0 1000 300" role="img" aria-label="The proposer linked a CoreWeave default to public credit shutting. The challenger removed that link, arguing both follow from market-wide de-risking, and added a link from a CoreWeave default to peers losing funding.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="a3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+<marker id="a3x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker></defs>
+<text class="tAg" x="20" y="24">Proposer's version</text>
+<rect class="box" x="20" y="50" width="170" height="44" rx="8"/><text class="tx" x="105" y="77" text-anchor="middle">Market-wide de-risking</text>
+<rect class="box" x="20" y="150" width="170" height="44" rx="8"/><text class="tx" x="105" y="177" text-anchor="middle">CoreWeave defaults</text>
+<rect class="box" x="280" y="50" width="170" height="44" rx="8"/><text class="tx" x="365" y="77" text-anchor="middle">Public credit shut</text>
+<rect class="box" x="280" y="230" width="170" height="44" rx="8"/><text class="tx" x="365" y="257" text-anchor="middle">Peers lose funding</text>
+<path class="ln" d="M190,72 H278" marker-end="url(#a3)"/><path class="ln" d="M105,94 V148" marker-end="url(#a3)"/>
+<path class="lnX" d="M190,165 C240,165 240,90 280,84" marker-end="url(#a3x)"/><text class="tX" x="292" y="140">removed by the challenger</text>
+<line x1="500" y1="20" x2="500" y2="285" stroke="var(--line)" stroke-width="1"/>
+<text class="tAg" x="540" y="24">Challenger's version (the judge picked this one)</text>
+<rect class="box" x="540" y="50" width="170" height="44" rx="8"/><text class="tx" x="625" y="77" text-anchor="middle">Market-wide de-risking</text>
+<rect class="box" x="540" y="150" width="170" height="44" rx="8"/><text class="tx" x="625" y="177" text-anchor="middle">CoreWeave defaults</text>
+<rect class="box" x="800" y="50" width="170" height="44" rx="8"/><text class="tx" x="885" y="77" text-anchor="middle">Public credit shut</text>
+<rect class="box" x="800" y="230" width="170" height="44" rx="8"/><text class="tx" x="885" y="257" text-anchor="middle">Peers lose funding</text>
+<path class="ln" d="M710,72 H798" marker-end="url(#a3)"/><path class="ln" d="M625,94 V148" marker-end="url(#a3)"/>
+<path class="lnA" d="M710,180 C760,180 760,245 798,250" marker-end="url(#a3a)"/><text class="tA" x="560" y="228">added by</text><text class="tA" x="560" y="243">the challenger</text>
+</svg>
+<figcaption>Only the four boxes involved are shown. The challenger's argument for the removal: a CoreWeave default and a shut credit market share a cause (a broad sell-off), so the direct link is not needed; and the public high-yield market is spread over many issuers, so one default would not shut it.</figcaption>
+</figure>
+<p>Across the three debates the challengers behaved alike in one respect: all three added a link from "AI demand falls short" to "Private credit pulls back", and all three judges accepted it.</p>
+</section>
+
+<section>
+<h2><span class="num">4</span>Three debates become one network</h2>
+<p>The same debate was run three times from scratch. Code then checks each final graph (no loops, every box connected, at most three causes per box) and counts the votes. A link is kept if at least two of three graphs have it, in the same direction.</p>
+<div class="scroll"><table>
+<tr><th>Link</th><th>Debate 1</th><th>Debate 2</th><th>Debate 3</th><th>Votes</th><th>Result</th></tr>
+<tr><td>AI demand falls short &rarr; Nebius revenue shortfall</td><td>yes</td><td>yes</td><td>yes</td><td>3 of 3</td><td class="kept">Kept</td></tr>
+<tr><td>Nebius defaults &rarr; Peers lose funding</td><td>yes</td><td>yes</td><td>yes</td><td>3 of 3</td><td class="kept">Kept</td></tr>
+<tr><td>CoreWeave defaults &rarr; Peers lose funding</td><td>yes</td><td>no</td><td>yes</td><td>2 of 3</td><td class="kept">Kept</td></tr>
+<tr><td>Public credit shut &rarr; CoreWeave defaults</td><td>no</td><td>yes</td><td>yes</td><td>2 of 3</td><td class="kept">Kept</td></tr>
+<tr><td>Market-wide de-risking &rarr; CoreWeave defaults</td><td>yes</td><td>no</td><td>no</td><td>1 of 3</td><td class="dropped">Dropped</td></tr>
+<tr><td>CoreWeave defaults &rarr; Nebius loses funding</td><td>no</td><td>no</td><td>yes</td><td>1 of 3</td><td class="dropped">Dropped</td></tr>
+</table></div>
+<p style="margin-top:10px">Outcome: all three graphs passed the checks. The three final graphs contained 27 distinct links between them: 17 were in all three, 5 were in two, and 5 were in one only. The network has the 22 that got at least two votes.</p>
+</section>
+
+<section>
+<h2><span class="num">5</span>Setting the probabilities: a second debate, then a median</h2>
+<p>With the links fixed, three more debates fill in every number. The roles are the same. The proposer fills in all 55 rows with a reason for each, the challenger revises the ones it disputes, and the judge chooses, box by box, which version to keep. The paper has no such step; this part is an extension, and its numbers are judgement.</p>
+<h3>Example: how likely is "AI demand falls short" in a given month?</h3>
+<figure class="scroll">
+<svg class="wide" viewBox="0 0 1000 220" role="img" aria-label="Proposers said 10, 15 and 7 percent. Challengers said 5, 10 and 5 percent and the judges picked the challengers each time. The median is 5 percent.">
+<line class="ln" x1="120" y1="170" x2="940" y2="170"/>
+<g class="ts"><line class="ln" x1="120" y1="166" x2="120" y2="174"/><text x="120" y="192" text-anchor="middle">0%</text><line class="ln" x1="325" y1="166" x2="325" y2="174"/><text x="325" y="192" text-anchor="middle">5%</text><line class="ln" x1="530" y1="166" x2="530" y2="174"/><text x="530" y="192" text-anchor="middle">10%</text><line class="ln" x1="735" y1="166" x2="735" y2="174"/><text x="735" y="192" text-anchor="middle">15%</text><line class="ln" x1="940" y1="166" x2="940" y2="174"/><text x="940" y="192" text-anchor="middle">20%</text></g>
+<text class="tx" x="14" y="54">Proposers</text><circle class="dA" cx="530" cy="50" r="8"/><circle class="dA" cx="735" cy="50" r="8"/><circle class="dA" cx="407" cy="50" r="8"/>
+<text class="ts" x="530" y="32" text-anchor="middle">debate 1</text><text class="ts" x="735" y="32" text-anchor="middle">debate 2</text><text class="ts" x="407" y="32" text-anchor="middle">debate 3</text>
+<text class="tx" x="14" y="104">Challengers</text><circle class="dN" cx="318" cy="100" r="8"/><circle class="dN" cx="530" cy="100" r="8"/><circle class="dN" cx="334" cy="100" r="8"/>
+<text class="ts" x="326" y="84" text-anchor="middle">debates 1 and 3</text><text class="ts" x="530" y="84" text-anchor="middle">debate 2</text>
+<text class="tx" x="14" y="146">Starting value</text><rect class="dM" x="317" y="134" width="16" height="16" rx="3"/><text class="tx" x="342" y="147">median 5%, shown with its range of 5% to 10%</text>
+</svg>
+<figcaption>All three judges picked the challenger's number. One challenger's argument: 15% a month would mean a sector-wide shortfall appearing in about 86% of years, which does not fit a company that is raising its spending plans.</figcaption>
+</figure>
+<div class="grid2">
+<div class="card"><h3>Where the agents had data to lean on</h3><p style="margin:0">Nine past defaults of comparable companies: the market reaction was contained in 5, showed credit stress in 2 and was severe in 2. The agents were told to respect this, and tuned their tables until the network reproduced it.</p></div>
+<div class="card"><h3>Where they did not</h3><p style="margin:0">None of those nine defaults happened during a market-wide funding freeze, and no neocloud has defaulted. Numbers for those branches are judgement only.</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">6</span>From the network to an answer</h2>
+<p>The default is a box in the middle, not the starting point. Marking it "Yes" makes the arithmetic run in both directions.</p>
+<figure class="scroll">
+<svg class="wide" viewBox="0 0 1000 250" role="img" aria-label="Marking the default as given lets the network reason backward to the likely causes and forward to the consequences, the market reaction and the measured asset moves.">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="a6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<rect class="soft" x="10" y="60" width="230" height="130" rx="10"/><text class="tb" x="125" y="84" text-anchor="middle">Causes</text>
+<text class="ts" x="125" y="106" text-anchor="middle">AI demand, market-wide de-risking,</text><text class="ts" x="125" y="122" text-anchor="middle">public and private credit,</text><text class="ts" x="125" y="138" text-anchor="middle">CoreWeave, Nebius revenue,</text><text class="ts" x="125" y="154" text-anchor="middle">Nebius funding</text>
+<rect class="agent" x="300" y="95" width="150" height="60" rx="10"/><text class="tb" x="375" y="121" text-anchor="middle">Nebius defaults</text><text class="tA" x="375" y="140" text-anchor="middle">marked Yes</text>
+<rect class="soft" x="510" y="60" width="170" height="130" rx="10"/><text class="tb" x="595" y="84" text-anchor="middle">Consequences</text><text class="ts" x="595" y="112" text-anchor="middle">peers lose funding,</text><text class="ts" x="595" y="128" text-anchor="middle">AI spending doubt</text>
+<rect class="box" x="730" y="60" width="120" height="130" rx="10"/><text class="tb" x="790" y="84" text-anchor="middle">Market</text><text class="tb" x="790" y="100" text-anchor="middle">reaction</text><text class="ts" x="790" y="126" text-anchor="middle">contained</text><text class="ts" x="790" y="142" text-anchor="middle">credit stress</text><text class="ts" x="790" y="158" text-anchor="middle">severe</text>
+<rect class="box" x="890" y="60" width="100" height="130" rx="10" style="stroke:var(--ok);stroke-width:2.2"/><text class="tb" x="940" y="96" text-anchor="middle">Asset</text><text class="tb" x="940" y="112" text-anchor="middle">moves</text><text class="ts" x="940" y="138" text-anchor="middle">measured</text>
+<path class="ln" d="M240,125 H298" marker-end="url(#a6)"/><path class="ln" d="M450,125 H508" marker-end="url(#a6)"/><path class="ln" d="M680,125 H728" marker-end="url(#a6)"/><path class="ln" d="M850,125 H888" marker-end="url(#a6)"/>
+<path class="ln" d="M125,60 C125,20 790,20 790,58" marker-end="url(#a6)"/><text class="ts" x="460" y="18" text-anchor="middle">market-wide de-risking also acts on the market reaction directly</text>
+<path class="lnA" d="M360,160 C340,215 190,215 150,192" marker-end="url(#a6a)"/><text class="tA" x="255" y="232" text-anchor="middle">backward: which causes are likely</text>
+<path class="lnA" d="M400,160 C460,215 720,215 770,192" marker-end="url(#a6a)"/><text class="tA" x="600" y="232" text-anchor="middle">forward: what follows</text>
+</svg>
+<figcaption>Thin arrows are the causal links. Thick blue arrows show how the calculation runs once the default is taken as given.</figcaption>
+</figure>
+<div class="scroll"><table>
+<tr><th>Scenario marked on the page</th><th>Contained</th><th>Credit stress</th><th>Severe</th><th>S&amp;P 500</th></tr>
+<tr><td>Nebius defaults, cause left open</td><td>56%</td><td>24%</td><td>20%</td><td>&minus;1.1%</td></tr>
+<tr><td>Market-wide funding freeze</td><td>18%</td><td>36%</td><td>47%</td><td>&minus;3.9%</td></tr>
+<tr><td>Nebius-specific revenue shortfall</td><td>68%</td><td>21%</td><td>11%</td><td>&minus;0.3%</td></tr>
+<tr><td>No default (baseline)</td><td>75%</td><td>19%</td><td>5%</td><td>+0.3%</td></tr>
+</table></div>
+<p class="sub" style="margin-top:8px">Results with the starting numbers. The S&amp;P 500 figure is the measured average move for each market reaction, weighted by the probabilities in that row.</p>
+</section>
+
+<section>
+<h2><span class="num">7</span>Who decides what</h2>
+<div class="scroll"><table>
+<tr><th>Part of the network</th><th>Decided by</th><th>How to challenge it</th></tr>
+<tr><td>Which boxes exist</td><td><span class="tag t-you">People</span></td><td>Add or remove a box and rerun the debates</td></tr>
+<tr><td>Which boxes are linked</td><td><span class="tag t-agent">Agents propose</span> <span class="tag t-code">vote by rule</span></td><td>Read the three debates; a link with 2 of 3 votes is weaker than one with 3</td></tr>
+<tr><td>Every probability</td><td><span class="tag t-agent">Agents propose</span> <span class="tag t-code">median by rule</span></td><td>Change it on the page; the range from the three debates is shown beside it</td></tr>
+<tr><td>Asset move for each market reaction</td><td><span class="tag t-data">Measured</span></td><td>Nine past defaults, chosen by a rule written before any price was looked at</td></tr>
+<tr><td>The final arithmetic</td><td><span class="tag t-code">Code</span></td><td>Recomputed by a second, independent script; the two agree</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2><span class="num">8</span>What to keep in mind</h2>
+<ul>
+<li><b>The probabilities are judgement.</b> Three debates agreeing is not three independent experts: all agents are the same model and may share the same blind spots.</li>
+<li><b>The match with past defaults is by construction.</b> The agents tuned their tables to reproduce the 5 / 2 / 2 split, so that agreement is not a test.</li>
+<li><b>Only one box sits at the top.</b> "AI demand falls short" is the only box with no cause above it. Other starting causes, such as a rate shock or a problem inside Nebius, are not yet boxes of their own.</li>
+<li><b>The paper covers the links only.</b> Its full method also runs a statistical algorithm on data, which cannot be done for events that have no data table. The probability debate is an addition.</li>
+<li><b>Runs were not perfectly sealed.</b> In the probability debates two agents overwrote each other's helper file in a shared folder; both reported it.</li>
+<li><b>Agents were Claude Fable 5.2 at high effort.</b> The paper used other models with randomness switched off, which could not be done here.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
