@@ -69,3 +69,28 @@ independent of the debates, because each debate started from one of them.
    judge chose.
 
 All results are reported, whichever way they come out.
+
+## Addendum: a control, added after the single-agent results were seen
+
+By the rules above, the three single-agent graphs differ from the debate
+graphs. But they also differ from the debates' first speakers, who worked
+alone on almost the same prompt eight days earlier. All three first speakers
+placed the CoreWeave default before the Nebius default; all three single
+agents placed it after. A debate cannot explain a difference between agents
+that never debated. Either the prompt wording or the setup (date, session
+environment) does.
+
+So the debate is repeated today in the same setup as the single agents:
+
+1. Three new first speakers with the original prompt
+   (`../mac_event/prompts/s1_affirmative.md`; only the folder names change),
+   each in its own folder outside the repository.
+2. If all three place CoreWeave before Nebius, as on 23 December, the setup
+   is not the cause, the wording is, and the comparison above stands.
+3. If any does not, the setup matters. The challenger and judge stages are
+   then run as well, with the original prompts, and the comparison of
+   today's debates with today's single agents, by the same rules, becomes
+   the main result. The comparison across dates is still reported.
+
+"Before" means the graph has a path from CRWV_DEF to NBIS_DEF; "after" means
+a path from NBIS_DEF to CRWV_DEF.
