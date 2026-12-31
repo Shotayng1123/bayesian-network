@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 21 December 2026.
+Last updated: 31 December 2026.
 
 ## Done
 
@@ -74,6 +74,11 @@ Last updated: 21 December 2026.
   `neocloud/mac_event/README.md`. Structure from three agent debates (22
   links, 17 unanimous); probabilities are the agents' judgement; asset
   moves are measured.
+- **Debate tested against a single agent** (31 December 2026):
+  `neocloud/single_agent_test/README.md`. The single agent was more
+  repeatable (83% against 52% of links) at a third of the sessions, and the
+  debate did not reproduce its own 23 December network. Most disagreement is
+  about whether two boxes come before or after the default.
 - Not done: edge grading by agents, Nebius-specific channels (lenders,
   customers), comparison with the six-agent engine.
 

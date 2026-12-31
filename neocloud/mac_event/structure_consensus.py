@@ -7,7 +7,13 @@ def edges_from_answer(path):
     t = open(path).read(); m = re.findall(r"#answer#(.*?)#answer#", t, re.S)
     return [tuple(x.strip() for x in e.split("->")) for e in re.findall(r"\(([^()]+->[^()]+)\)", m[-1])] if m else None
 def edges_from_list(path):
-    return sorted(set(re.findall(r"^\s*-\s*\(?\s*([A-Z_]+)\s*->\s*([A-Z_]+)", open(path).read(), re.M)))
+    """The last unbroken list of bare "- A -> B" lines. Earlier lines can quote links that the speaker removes."""
+    blocks, cur = [], []
+    for line in open(path).read().splitlines() + ["end"]:
+        m = re.fullmatch(r"\s*-\s*\(?\s*([A-Z_]+)\s*->\s*([A-Z_]+)\s*\)?\s*", line)
+        if m: cur.append(m.groups())
+        elif cur and line.strip(): blocks.append(cur); cur = []
+    return sorted(set(blocks[-1])) if blocks else []
 def desc(E, v):
     out, st = set(), [v]
     while st:

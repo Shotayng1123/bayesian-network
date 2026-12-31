@@ -3,7 +3,7 @@
 | Run | Proposed / after challenge | Judge picked | Final links | Valid | Problems |
 |---|---|---|---|---|---|
 | 1 | 22 / 22 | negative | 22 | yes | none |
-| 2 | 21 / 23 | neither exactly | 22 | yes | none |
+| 2 | 21 / 22 | negative | 22 | yes | none |
 | 3 | 21 / 22 | negative | 22 | yes | none |
 
 A link needs 2 of 3 valid runs.
