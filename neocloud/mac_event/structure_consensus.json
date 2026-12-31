@@ -204,8 +204,8 @@
    "problems": [],
    "valid": true,
    "n_aff": 21,
-   "n_neg": 23,
-   "judge_took": "neither exactly"
+   "n_neg": 22,
+   "judge_took": "negative"
   },
   "3": {
    "edges": [

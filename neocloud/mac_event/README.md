@@ -26,6 +26,10 @@ All agents were Claude Fable 5.2 at high effort.
 
 ## Structure result
 
+**Repeated on 31 December 2026 with the same prompts, the debate gave a
+different network: 15 of these 22 links came back.** See
+`../single_agent_test/README.md`.
+
 All three graphs were valid. 22 links in the consensus: 17 were in all
 three graphs and 5 in two. Five other links appeared in one graph only and
 were left out (`structure_consensus.md`).
@@ -76,8 +80,10 @@ credit pulling back is at 30%, AI demand at 20%, market-wide de-risking at
 - Only the paper's Meta-Debate Module applies, because the event nodes
   have no data table. The paper's data module was run separately on market
   prices (`../mac_strict/`).
-- The paper's judge selects one of the two graphs. In structure run 2 the
-  judge returned a graph that matched neither exactly.
+- The judge selected the challenger's graph in all three structure runs. An
+  earlier version of this page said that run 2 matched neither graph; that
+  was a counting error in `structure_consensus.py`, corrected on 31 December
+  2026. The network did not change.
 - In the probability debates, several agents wrote helper scripts to a
   shared scratch folder at the same time and two of them overwrote each
   other's file. Both reported it and say they recomputed their figures in
